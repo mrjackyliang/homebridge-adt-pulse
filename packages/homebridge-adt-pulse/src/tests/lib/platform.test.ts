@@ -6,7 +6,7 @@ import {
   vi,
 } from 'vitest';
 
-import { ADTPulsePlatform } from '../../lib/platform.js';
+import { Runner as ADTPulsePlatform } from '../../lib/platform.js';
 
 import type {
   API,
@@ -14,8 +14,8 @@ import type {
   PlatformConfig,
 } from 'homebridge';
 import type {
-  Lib_Platform_ADTPulsePlatform_Accessory,
-  Lib_Platform_ADTPulsePlatform_ConfigureAccessory_Accessory,
+  Lib_Platform_Runner_Accessory,
+  Lib_Platform_Runner_ConfigureAccessory_Accessory,
 } from '../../types/lib/platform.d.ts';
 
 const apiConstructor = vi.hoisted(() => vi.fn());
@@ -31,11 +31,11 @@ const platformUtilityMocks = vi.hoisted(() => ({
 const unknownSensorDetector = vi.hoisted(() => vi.fn().mockResolvedValue(false));
 
 vi.mock('../../lib/api.js', () => ({
-  ADTPulseAPI: apiConstructor,
+  Runner: apiConstructor,
 }));
 
 vi.mock('../../lib/accessory.js', () => ({
-  ADTPulseAccessory: accessoryMocks.constructor,
+  Runner: accessoryMocks.constructor,
 }));
 
 vi.mock('../../lib/detect.js', () => ({
@@ -322,7 +322,7 @@ describe('ADTPulsePlatform', () => {
     );
     const accessory = {
       context: createDevice(),
-    } as unknown as Lib_Platform_ADTPulsePlatform_Accessory;
+    } as unknown as Lib_Platform_Runner_Accessory;
 
     platform.configureAccessory(accessory);
     platform.removeAccessory(accessory, 'fixture cleanup');
@@ -425,7 +425,7 @@ describe('ADTPulsePlatform', () => {
     const cachedAccessory = {
       context: createDevice(),
       displayName: 'Old Front Door',
-    } as unknown as Lib_Platform_ADTPulsePlatform_ConfigureAccessory_Accessory;
+    } as unknown as Lib_Platform_Runner_ConfigureAccessory_Accessory;
     platform.configureAccessory(cachedAccessory);
     const didFinishLaunching = apiMock.getDidFinishLaunching();
 
@@ -459,7 +459,7 @@ describe('ADTPulsePlatform', () => {
     const device = createDevice();
     platform.configureAccessory({
       context: device,
-    } as unknown as Lib_Platform_ADTPulsePlatform_ConfigureAccessory_Accessory);
+    } as unknown as Lib_Platform_Runner_ConfigureAccessory_Accessory);
 
     platform.addAccessory(device);
 
@@ -724,7 +724,7 @@ describe('ADTPulsePlatform', () => {
     const platform = new ADTPulsePlatform(loggerMock.logger, config, apiMock.api);
     const firstAccessory = {
       context: createDevice(),
-    } as unknown as Lib_Platform_ADTPulsePlatform_ConfigureAccessory_Accessory;
+    } as unknown as Lib_Platform_Runner_ConfigureAccessory_Accessory;
     const secondAccessory = {
       context: {
         ...createDevice(),
@@ -732,7 +732,7 @@ describe('ADTPulsePlatform', () => {
         name: 'Back Door',
         uuid: 'fixture-uuid-2',
       },
-    } as unknown as Lib_Platform_ADTPulsePlatform_ConfigureAccessory_Accessory;
+    } as unknown as Lib_Platform_Runner_ConfigureAccessory_Accessory;
     platform.configureAccessory(firstAccessory);
     platform.configureAccessory(secondAccessory);
     const didFinishLaunching = apiMock.getDidFinishLaunching();
@@ -776,7 +776,7 @@ describe('ADTPulsePlatform', () => {
     const platform = new ADTPulsePlatform(loggerMock.logger, createPausedConfig(), apiMock.api);
     platform.configureAccessory({
       context: createDevice(),
-    } as unknown as Lib_Platform_ADTPulsePlatform_ConfigureAccessory_Accessory);
+    } as unknown as Lib_Platform_Runner_ConfigureAccessory_Accessory);
 
     platform.updateAccessory(createDevice());
 
@@ -1163,7 +1163,7 @@ describe('ADTPulsePlatform', () => {
         uuid: 'uuid-adt-device-1-switch',
         zone: null,
       },
-    } as unknown as Lib_Platform_ADTPulsePlatform_ConfigureAccessory_Accessory);
+    } as unknown as Lib_Platform_Runner_ConfigureAccessory_Accessory);
     launched.platform.configureAccessory({
       context: {
         ...createDevice(),
@@ -1173,7 +1173,7 @@ describe('ADTPulsePlatform', () => {
         uuid: 'uuid-orphan',
         zone: 99,
       },
-    } as unknown as Lib_Platform_ADTPulsePlatform_ConfigureAccessory_Accessory);
+    } as unknown as Lib_Platform_Runner_ConfigureAccessory_Accessory);
 
     await launched.intervalCallbacks[0]!();
     await vi.waitFor(() => expect(launched.apiMock.methods.unregisterPlatformAccessories).toHaveBeenCalledTimes(2));

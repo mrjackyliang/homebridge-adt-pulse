@@ -2,16 +2,16 @@ import _ from 'lodash';
 import React, { useEffect, useState } from 'react';
 
 import type {
-  SettingsPluginInformation,
-  SettingsPluginInformationState,
-  SettingsPluginProps,
-  SettingsPluginProps_Homebridge,
-  SettingsPluginProps_SetView,
-  SettingsPluginReturns,
-  SettingsPluginRunning,
-  SettingsPluginRunningNames,
-  SettingsPluginSetInformation,
-} from '../types/config-ui.d.ts';
+  Pages_SettingsPlugin_SettingsPlugin_Information,
+  Pages_SettingsPlugin_SettingsPlugin_InformationState,
+  Pages_SettingsPlugin_SettingsPlugin_Props,
+  Pages_SettingsPlugin_SettingsPlugin_Props_Homebridge,
+  Pages_SettingsPlugin_SettingsPlugin_Props_SetView,
+  Pages_SettingsPlugin_SettingsPlugin_Returns,
+  Pages_SettingsPlugin_SettingsPlugin_Running,
+  Pages_SettingsPlugin_SettingsPlugin_RunningNames,
+  Pages_SettingsPlugin_SettingsPlugin_SetInformation,
+} from '../types/pages/settings-plugin.d.ts';
 
 /**
  * Pages - Settings Plugin - Settings Plugin.
@@ -22,15 +22,15 @@ import type {
  *
  * @constructor
  *
- * @returns {SettingsPluginReturns}
+ * @returns {Pages_SettingsPlugin_SettingsPlugin_Returns}
  *
  * @since 1.0.0
  */
-function SettingsPlugin(props: SettingsPluginProps): SettingsPluginReturns {
-  const homebridge: SettingsPluginProps_Homebridge = props['homebridge'];
-  const setView: SettingsPluginProps_SetView = props['setView'];
+function SettingsPlugin(props: Pages_SettingsPlugin_SettingsPlugin_Props): Pages_SettingsPlugin_SettingsPlugin_Returns {
+  const homebridge: Pages_SettingsPlugin_SettingsPlugin_Props_Homebridge = props['homebridge'];
+  const setView: Pages_SettingsPlugin_SettingsPlugin_Props_SetView = props['setView'];
 
-  const informationState: SettingsPluginInformationState = useState<SettingsPluginInformation>({
+  const informationState: Pages_SettingsPlugin_SettingsPlugin_InformationState = useState<Pages_SettingsPlugin_SettingsPlugin_Information>({
     name: 'homebridge-adt-pulse',
     version: '1.0.0',
     verified: false,
@@ -41,8 +41,8 @@ function SettingsPlugin(props: SettingsPluginProps): SettingsPluginReturns {
     platform: 'Unknown',
     runningOn: 'Unknown',
   });
-  const information: SettingsPluginInformation = informationState[0];
-  const setInformation: SettingsPluginSetInformation = informationState[1];
+  const information: Pages_SettingsPlugin_SettingsPlugin_Information = informationState[0];
+  const setInformation: Pages_SettingsPlugin_SettingsPlugin_SetInformation = informationState[1];
 
   useEffect(() => {
     (async () => {
@@ -50,7 +50,7 @@ function SettingsPlugin(props: SettingsPluginProps): SettingsPluginReturns {
         return;
       }
 
-      const runningNames: SettingsPluginRunningNames = {
+      const runningNames: Pages_SettingsPlugin_SettingsPlugin_RunningNames = {
         runningInDocker: 'Docker',
         runningInFreeBSD: 'FreeBSD',
         runningInLinux: 'Linux',
@@ -58,7 +58,7 @@ function SettingsPlugin(props: SettingsPluginProps): SettingsPluginReturns {
         runningInSynologyPackage: 'Synology Package',
         runningOnRaspberryPi: 'Raspberry Pi',
       };
-      const running: SettingsPluginRunning = Object.entries(homebridge.serverEnv.env)
+      const running: Pages_SettingsPlugin_SettingsPlugin_Running = Object.entries(homebridge.serverEnv.env)
         .filter((envEntry) => envEntry[0].startsWith('running') && envEntry[1] === true)
         .map((envEntry) => _.get(runningNames, [envEntry[0]], ''));
 

@@ -1,5 +1,10 @@
 # homebridge-adt-pulse
 
+## 3.5.13 - 2026-12-09
+
+### UPDATED
+- Nova 0.61.1, which points the support request form at the `SPONSOR_EXEMPT` file and refreshes GitHub workflows, ignore rules, and repository conventions.
+
 ## 3.5.12 - 2026-11-27
 
 ### UPDATED

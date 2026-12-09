@@ -4,10 +4,10 @@ import SetupLogo from '../assets/setup-logo.png';
 import { styles } from '../styles/pages/setup-welcome.js';
 
 import type {
-  SetupWelcomeProps,
-  SetupWelcomeProps_SetCurrentPage,
-  SetupWelcomeReturns,
-} from '../types/config-ui.d.ts';
+  Pages_SetupWelcome_SetupWelcome_Props,
+  Pages_SetupWelcome_SetupWelcome_Props_SetCurrentPage,
+  Pages_SetupWelcome_SetupWelcome_Returns,
+} from '../types/pages/setup-welcome.d.ts';
 
 /**
  * Pages - Setup Welcome - Setup Welcome.
@@ -18,12 +18,12 @@ import type {
  *
  * @constructor
  *
- * @returns {SetupWelcomeReturns}
+ * @returns {Pages_SetupWelcome_SetupWelcome_Returns}
  *
  * @since 1.0.0
  */
-function SetupWelcome(props: SetupWelcomeProps): SetupWelcomeReturns {
-  const setCurrentPage: SetupWelcomeProps_SetCurrentPage = props['setCurrentPage'];
+function SetupWelcome(props: Pages_SetupWelcome_SetupWelcome_Props): Pages_SetupWelcome_SetupWelcome_Returns {
+  const setCurrentPage: Pages_SetupWelcome_SetupWelcome_Props_SetCurrentPage = props['setCurrentPage'];
 
   return (
     <div className="text-center">

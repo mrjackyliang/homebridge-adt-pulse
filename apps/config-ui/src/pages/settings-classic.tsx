@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react';
 
 import type {
-  SettingsClassicProps,
-  SettingsClassicProps_Homebridge,
-  SettingsClassicProps_SetView,
-  SettingsClassicReady,
-  SettingsClassicReadyState,
-  SettingsClassicReturns,
-  SettingsClassicSetReady,
-} from '../types/config-ui.d.ts';
+  Pages_SettingsClassic_SettingsClassic_Props,
+  Pages_SettingsClassic_SettingsClassic_Props_Homebridge,
+  Pages_SettingsClassic_SettingsClassic_Props_SetView,
+  Pages_SettingsClassic_SettingsClassic_Ready,
+  Pages_SettingsClassic_SettingsClassic_ReadyState,
+  Pages_SettingsClassic_SettingsClassic_Returns,
+  Pages_SettingsClassic_SettingsClassic_SetReady,
+} from '../types/pages/settings-classic.d.ts';
 
 /**
  * Pages - Settings Classic - Settings Classic.
@@ -19,17 +19,17 @@ import type {
  *
  * @constructor
  *
- * @returns {SettingsClassicReturns}
+ * @returns {Pages_SettingsClassic_SettingsClassic_Returns}
  *
  * @since 1.0.0
  */
-function SettingsClassic(props: SettingsClassicProps): SettingsClassicReturns {
-  const homebridge: SettingsClassicProps_Homebridge = props['homebridge'];
-  const setView: SettingsClassicProps_SetView = props['setView'];
+function SettingsClassic(props: Pages_SettingsClassic_SettingsClassic_Props): Pages_SettingsClassic_SettingsClassic_Returns {
+  const homebridge: Pages_SettingsClassic_SettingsClassic_Props_Homebridge = props['homebridge'];
+  const setView: Pages_SettingsClassic_SettingsClassic_Props_SetView = props['setView'];
 
-  const readyState: SettingsClassicReadyState = useState<SettingsClassicReady>(false);
-  const ready: SettingsClassicReady = readyState[0];
-  const setReady: SettingsClassicSetReady = readyState[1];
+  const readyState: Pages_SettingsClassic_SettingsClassic_ReadyState = useState<Pages_SettingsClassic_SettingsClassic_Ready>(false);
+  const ready: Pages_SettingsClassic_SettingsClassic_Ready = readyState[0];
+  const setReady: Pages_SettingsClassic_SettingsClassic_SetReady = readyState[1];
 
   useEffect(() => {
     (async () => {

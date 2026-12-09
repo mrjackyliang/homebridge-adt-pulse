@@ -2,17 +2,17 @@ import React from 'react';
 import { Controller } from 'react-hook-form';
 
 import type {
-  SettingsLoginProps,
-  SettingsLoginProps_Control,
-  SettingsLoginProps_GetValues,
-  SettingsLoginRenderPasswordField,
-  SettingsLoginRenderPasswordFieldState,
-  SettingsLoginRenderSubdomainField,
-  SettingsLoginRenderSubdomainFieldState,
-  SettingsLoginRenderUsernameField,
-  SettingsLoginRenderUsernameFieldState,
-  SettingsLoginReturns,
-} from '../types/config-ui.d.ts';
+  Pages_SettingsLogin_SettingsLogin_Props,
+  Pages_SettingsLogin_SettingsLogin_Props_Control,
+  Pages_SettingsLogin_SettingsLogin_Props_GetValues,
+  Pages_SettingsLogin_SettingsLogin_RenderPassword_Field,
+  Pages_SettingsLogin_SettingsLogin_RenderPassword_FieldState,
+  Pages_SettingsLogin_SettingsLogin_RenderSubdomain_Field,
+  Pages_SettingsLogin_SettingsLogin_RenderSubdomain_FieldState,
+  Pages_SettingsLogin_SettingsLogin_RenderUsername_Field,
+  Pages_SettingsLogin_SettingsLogin_RenderUsername_FieldState,
+  Pages_SettingsLogin_SettingsLogin_Returns,
+} from '../types/pages/settings-login.d.ts';
 
 /**
  * Pages - Settings Login - Settings Login.
@@ -23,13 +23,13 @@ import type {
  *
  * @constructor
  *
- * @returns {SettingsLoginReturns}
+ * @returns {Pages_SettingsLogin_SettingsLogin_Returns}
  *
  * @since 1.0.0
  */
-function SettingsLogin(props: SettingsLoginProps): SettingsLoginReturns {
-  const control: SettingsLoginProps_Control = props['control'];
-  const getValues: SettingsLoginProps_GetValues = props['getValues'];
+function SettingsLogin(props: Pages_SettingsLogin_SettingsLogin_Props): Pages_SettingsLogin_SettingsLogin_Returns {
+  const control: Pages_SettingsLogin_SettingsLogin_Props_Control = props['control'];
+  const getValues: Pages_SettingsLogin_SettingsLogin_Props_GetValues = props['getValues'];
 
   return (
     <>
@@ -39,8 +39,8 @@ function SettingsLogin(props: SettingsLoginProps): SettingsLoginReturns {
           control={control}
           defaultValue={getValues('subdomain')}
           render={(renderProps) => {
-            const field: SettingsLoginRenderSubdomainField = renderProps.field;
-            const fieldState: SettingsLoginRenderSubdomainFieldState = renderProps.fieldState;
+            const field: Pages_SettingsLogin_SettingsLogin_RenderSubdomain_Field = renderProps.field;
+            const fieldState: Pages_SettingsLogin_SettingsLogin_RenderSubdomain_FieldState = renderProps.fieldState;
 
             return (
               <>
@@ -78,8 +78,8 @@ function SettingsLogin(props: SettingsLoginProps): SettingsLoginReturns {
               control={control}
               defaultValue={getValues('username')}
               render={(renderProps) => {
-                const field: SettingsLoginRenderUsernameField = renderProps.field;
-                const fieldState: SettingsLoginRenderUsernameFieldState = renderProps.fieldState;
+                const field: Pages_SettingsLogin_SettingsLogin_RenderUsername_Field = renderProps.field;
+                const fieldState: Pages_SettingsLogin_SettingsLogin_RenderUsername_FieldState = renderProps.fieldState;
 
                 return (
                   <>
@@ -118,8 +118,8 @@ function SettingsLogin(props: SettingsLoginProps): SettingsLoginReturns {
               control={control}
               defaultValue={getValues('password')}
               render={(renderProps) => {
-                const field: SettingsLoginRenderPasswordField = renderProps.field;
-                const fieldState: SettingsLoginRenderPasswordFieldState = renderProps.fieldState;
+                const field: Pages_SettingsLogin_SettingsLogin_RenderPassword_Field = renderProps.field;
+                const fieldState: Pages_SettingsLogin_SettingsLogin_RenderPassword_FieldState = renderProps.fieldState;
 
                 return (
                   <>

@@ -7,14 +7,14 @@ import Router from './router';
 import pluginStyles from './styles/config-ui.css?inline';
 
 import type {
-  AdtPulseConfigInterfaceHomebridge,
-  AdtPulseConfigInterfaceLink,
-  AdtPulseConfigInterfaceMount,
-  AdtPulseConfigInterfaceRoot,
-  AdtPulseConfigInterfaceShadow,
-  AdtPulseConfigInterfaceStartFrontendReturns,
-  AdtPulseConfigInterfaceStyle,
-} from './types/config-ui.d.ts';
+  Index_Runner_Homebridge,
+  Index_Runner_Root,
+  Index_Runner_StartFrontend_Link,
+  Index_Runner_StartFrontend_Mount,
+  Index_Runner_StartFrontend_Returns,
+  Index_Runner_StartFrontend_Shadow,
+  Index_Runner_StartFrontend_Style,
+} from './types/index.d.ts';
 
 /**
  * Index.
@@ -25,7 +25,7 @@ import type {
  *
  * @since 1.0.0
  */
-class ADTPulseConfigInterface {
+class Runner {
   /**
    * ADT Pulse Config Interface - Homebridge.
    *
@@ -36,7 +36,7 @@ class ADTPulseConfigInterface {
    *
    * @since 1.0.0
    */
-  #homebridge: AdtPulseConfigInterfaceHomebridge;
+  #homebridge: Index_Runner_Homebridge;
 
   /**
    * ADT Pulse Config Interface - Root.
@@ -48,7 +48,7 @@ class ADTPulseConfigInterface {
    *
    * @since 1.0.0
    */
-  #root: AdtPulseConfigInterfaceRoot;
+  #root: Index_Runner_Root;
 
   /**
    * Index - Start Frontend.
@@ -56,11 +56,11 @@ class ADTPulseConfigInterface {
    * Bootstraps the configuration interface inside its own styling boundary.
    * This keeps Homebridge's CSS from changing the plugin's form controls.
    *
-   * @returns {AdtPulseConfigInterfaceStartFrontendReturns}
+   * @returns {Index_Runner_StartFrontend_Returns}
    *
    * @since 1.0.0
    */
-  public startFrontend(): AdtPulseConfigInterfaceStartFrontendReturns {
+  public startFrontend(): Index_Runner_StartFrontend_Returns {
     this.#homebridge = window['homebridge'];
     this.#root = document.getElementById('root') ?? undefined;
 
@@ -73,10 +73,10 @@ class ADTPulseConfigInterface {
       throw new Error('The "#root" element does not exist');
     }
 
-    const shadow: AdtPulseConfigInterfaceShadow = this.#root.attachShadow({ mode: 'open' });
-    const link: AdtPulseConfigInterfaceLink = document.createElement('link');
-    const style: AdtPulseConfigInterfaceStyle = document.createElement('style');
-    const mount: AdtPulseConfigInterfaceMount = document.createElement('main');
+    const shadow: Index_Runner_StartFrontend_Shadow = this.#root.attachShadow({ mode: 'open' });
+    const link: Index_Runner_StartFrontend_Link = document.createElement('link');
+    const style: Index_Runner_StartFrontend_Style = document.createElement('style');
+    const mount: Index_Runner_StartFrontend_Mount = document.createElement('main');
 
     link.rel = 'stylesheet';
     link.href = bootstrapStylesheetUrl;
@@ -108,6 +108,6 @@ class ADTPulseConfigInterface {
  *
  * @since 1.0.0
  */
-const instance = new ADTPulseConfigInterface();
+const instance = new Runner();
 
 instance.startFrontend();

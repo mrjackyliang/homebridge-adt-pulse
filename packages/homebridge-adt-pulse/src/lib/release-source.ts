@@ -2,18 +2,18 @@ import axios from 'axios';
 
 import type {
   Lib_ReleaseSource_DefaultReleaseSource,
-  Lib_ReleaseSource_HttpReleaseSource_Constructor_RegistryUrl,
-  Lib_ReleaseSource_HttpReleaseSource_Feeds,
-  Lib_ReleaseSource_HttpReleaseSource_FetchBrowserFeed_Body,
-  Lib_ReleaseSource_HttpReleaseSource_FetchBrowserFeed_Feed,
-  Lib_ReleaseSource_HttpReleaseSource_FetchBrowserFeed_Response,
-  Lib_ReleaseSource_HttpReleaseSource_FetchBrowserFeed_Returns,
-  Lib_ReleaseSource_HttpReleaseSource_FetchLatestPluginVersion_FetchedVersion,
-  Lib_ReleaseSource_HttpReleaseSource_FetchLatestPluginVersion_Response,
-  Lib_ReleaseSource_HttpReleaseSource_FetchLatestPluginVersion_ResponseData,
-  Lib_ReleaseSource_HttpReleaseSource_FetchLatestPluginVersion_Returns,
-  Lib_ReleaseSource_HttpReleaseSource_RegistryUrl,
-  Lib_ReleaseSource_HttpReleaseSource_ReleaseSource,
+  Lib_ReleaseSource_Runner_Constructor_RegistryUrl,
+  Lib_ReleaseSource_Runner_Feeds,
+  Lib_ReleaseSource_Runner_FetchBrowserFeed_Body,
+  Lib_ReleaseSource_Runner_FetchBrowserFeed_Feed,
+  Lib_ReleaseSource_Runner_FetchBrowserFeed_Response,
+  Lib_ReleaseSource_Runner_FetchBrowserFeed_Returns,
+  Lib_ReleaseSource_Runner_FetchLatestPluginVersion_FetchedVersion,
+  Lib_ReleaseSource_Runner_FetchLatestPluginVersion_Response,
+  Lib_ReleaseSource_Runner_FetchLatestPluginVersion_ResponseData,
+  Lib_ReleaseSource_Runner_FetchLatestPluginVersion_Returns,
+  Lib_ReleaseSource_Runner_RegistryUrl,
+  Lib_ReleaseSource_Runner_ReleaseSource,
 } from '../types/lib/release-source.d.ts';
 
 /**
@@ -24,7 +24,7 @@ import type {
  *
  * @since 3.5.11
  */
-export class HttpReleaseSource implements Lib_ReleaseSource_HttpReleaseSource_ReleaseSource {
+export class Runner implements Lib_ReleaseSource_Runner_ReleaseSource {
   /**
    * Http Release Source - Feeds.
    *
@@ -35,7 +35,7 @@ export class HttpReleaseSource implements Lib_ReleaseSource_HttpReleaseSource_Re
    *
    * @since 3.5.11
    */
-  readonly #feeds: Lib_ReleaseSource_HttpReleaseSource_Feeds;
+  readonly #feeds: Lib_ReleaseSource_Runner_Feeds;
 
   /**
    * Http Release Source - Registry Url.
@@ -47,7 +47,7 @@ export class HttpReleaseSource implements Lib_ReleaseSource_HttpReleaseSource_Re
    *
    * @since 3.5.11
    */
-  readonly #registryUrl: Lib_ReleaseSource_HttpReleaseSource_RegistryUrl;
+  readonly #registryUrl: Lib_ReleaseSource_Runner_RegistryUrl;
 
   /**
    * Lib - Release Source - Constructor.
@@ -55,11 +55,11 @@ export class HttpReleaseSource implements Lib_ReleaseSource_HttpReleaseSource_Re
    * Sets the registry and vendor feed endpoints this source reads. Keeping them
    * here means an upstream address change only touches this one adapter.
    *
-   * @param {Lib_ReleaseSource_HttpReleaseSource_Constructor_RegistryUrl} registryUrl - Registry url.
+   * @param {Lib_ReleaseSource_Runner_Constructor_RegistryUrl} registryUrl - Registry url.
    *
    * @since 3.5.11
    */
-  public constructor(registryUrl: Lib_ReleaseSource_HttpReleaseSource_Constructor_RegistryUrl = 'https://registry.npmjs.org/homebridge-adt-pulse/latest') {
+  public constructor(registryUrl: Lib_ReleaseSource_Runner_Constructor_RegistryUrl = 'https://registry.npmjs.org/homebridge-adt-pulse/latest') {
     this.#feeds = {
       chrome: 'https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions.json',
       edge: 'https://edgeupdates.microsoft.com/api/products?view=enterprise',
@@ -78,14 +78,14 @@ export class HttpReleaseSource implements Lib_ReleaseSource_HttpReleaseSource_Re
    * Downloads one vendor release feed and hands back its status and body. The
    * caller parses the body, so an unavailable feed is reported, never guessed.
    *
-   * @param {Lib_ReleaseSource_HttpReleaseSource_FetchBrowserFeed_Feed} feed - Feed.
+   * @param {Lib_ReleaseSource_Runner_FetchBrowserFeed_Feed} feed - Feed.
    *
-   * @returns {Lib_ReleaseSource_HttpReleaseSource_FetchBrowserFeed_Returns}
+   * @returns {Lib_ReleaseSource_Runner_FetchBrowserFeed_Returns}
    *
    * @since 3.5.11
    */
-  public async fetchBrowserFeed(feed: Lib_ReleaseSource_HttpReleaseSource_FetchBrowserFeed_Feed): Lib_ReleaseSource_HttpReleaseSource_FetchBrowserFeed_Returns {
-    const response: Lib_ReleaseSource_HttpReleaseSource_FetchBrowserFeed_Response = await fetch(this.#feeds[feed], { signal: AbortSignal.timeout(10000) });
+  public async fetchBrowserFeed(feed: Lib_ReleaseSource_Runner_FetchBrowserFeed_Feed): Lib_ReleaseSource_Runner_FetchBrowserFeed_Returns {
+    const response: Lib_ReleaseSource_Runner_FetchBrowserFeed_Response = await fetch(this.#feeds[feed], { signal: AbortSignal.timeout(10000) });
 
     // A failed feed is reported by status only, so its body is never read.
     if (response.ok === false) {
@@ -96,7 +96,7 @@ export class HttpReleaseSource implements Lib_ReleaseSource_HttpReleaseSource_Re
       };
     }
 
-    const body: Lib_ReleaseSource_HttpReleaseSource_FetchBrowserFeed_Body = await response.text();
+    const body: Lib_ReleaseSource_Runner_FetchBrowserFeed_Body = await response.text();
 
     return {
       ok: true,
@@ -111,21 +111,21 @@ export class HttpReleaseSource implements Lib_ReleaseSource_HttpReleaseSource_Re
    * Reads the latest published plugin version from the npm registry. A missing
    * or malformed version comes back as "undefined" for the caller to handle.
    *
-   * @returns {Lib_ReleaseSource_HttpReleaseSource_FetchLatestPluginVersion_Returns}
+   * @returns {Lib_ReleaseSource_Runner_FetchLatestPluginVersion_Returns}
    *
    * @since 3.5.11
    */
-  public async fetchLatestPluginVersion(): Lib_ReleaseSource_HttpReleaseSource_FetchLatestPluginVersion_Returns {
-    const response: Lib_ReleaseSource_HttpReleaseSource_FetchLatestPluginVersion_Response = await axios.get(
+  public async fetchLatestPluginVersion(): Lib_ReleaseSource_Runner_FetchLatestPluginVersion_Returns {
+    const response: Lib_ReleaseSource_Runner_FetchLatestPluginVersion_Response = await axios.get(
       this.#registryUrl,
       {
         family: 4,
         timeout: 5000,
       },
     );
-    const responseData: Lib_ReleaseSource_HttpReleaseSource_FetchLatestPluginVersion_ResponseData = response.data;
+    const responseData: Lib_ReleaseSource_Runner_FetchLatestPluginVersion_ResponseData = response.data;
 
-    const fetchedVersion: Lib_ReleaseSource_HttpReleaseSource_FetchLatestPluginVersion_FetchedVersion = (responseData !== undefined && responseData !== null) ? responseData['version'] : undefined;
+    const fetchedVersion: Lib_ReleaseSource_Runner_FetchLatestPluginVersion_FetchedVersion = (responseData !== undefined && responseData !== null) ? responseData['version'] : undefined;
 
     if (typeof fetchedVersion !== 'string') {
       return undefined;
@@ -143,4 +143,4 @@ export class HttpReleaseSource implements Lib_ReleaseSource_HttpReleaseSource_Re
  *
  * @since 3.5.11
  */
-export const defaultReleaseSource: Lib_ReleaseSource_DefaultReleaseSource = new HttpReleaseSource();
+export const defaultReleaseSource: Lib_ReleaseSource_DefaultReleaseSource = new Runner();

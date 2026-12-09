@@ -31,12 +31,12 @@
     "./apps/*",
     "./packages/*"
   ],
-  "packageManager": "npm@11.18.0",
+  "packageManager": "npm@11.21.3",
   "engines": {
     "node": "^22 || ^24 || ^26"
   },
   "dependencies": {
-    "@cbnventures/nova": "0.54.0"
+    "@cbnventures/nova": "0.61.1"
   },
   "devDependencies": {
     "@types/node": "24.9.1",

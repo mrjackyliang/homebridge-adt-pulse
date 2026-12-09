@@ -6,7 +6,7 @@ import {
 } from 'vitest';
 
 import initialize from '../index.js';
-import { ADTPulsePlatform } from '../lib/platform.js';
+import { Runner as ADTPulsePlatform } from '../lib/platform.js';
 
 import type { Index_Initialize_Api } from '../types/index.d.ts';
 

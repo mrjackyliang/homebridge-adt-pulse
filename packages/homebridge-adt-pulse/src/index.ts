@@ -1,4 +1,4 @@
-import { ADTPulsePlatform } from './lib/platform.js';
+import { Runner as ADTPulsePlatform } from './lib/platform.js';
 
 import type { Index_Initialize_Api, Index_Initialize_Returns } from './types/index.d.ts';
 

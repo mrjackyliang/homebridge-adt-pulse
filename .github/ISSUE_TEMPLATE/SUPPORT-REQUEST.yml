@@ -11,7 +11,7 @@ labels: [ "question" ]
 body:
   - type: "markdown"
     attributes:
-      value: "Please note that support requests are __granted solely to members__ who are my sponsors or have heavily contributed to this project (these contributors will be listed in the [documentation](https://mrjackyliang.github.io/homebridge-adt-pulse/)). If you would like to sponsor me, please consider checking out my [GitHub Sponsors](https://github.com/sponsors/mrjackyliang) page."
+      value: "Please note that support requests are __granted solely to members__ who are my sponsors or have heavily contributed to this project (these contributors are listed in the [documentation](https://mrjackyliang.github.io/homebridge-adt-pulse/) and in the `SPONSOR_EXEMPT` file at the repository root). If you would like to sponsor me, please consider checking out my [GitHub Sponsors](https://github.com/sponsors/mrjackyliang) page."
   - type: "markdown"
     attributes:
       value: "Please __fill out the form with as much detail as possible__ to help me understand your request. Thank you!"

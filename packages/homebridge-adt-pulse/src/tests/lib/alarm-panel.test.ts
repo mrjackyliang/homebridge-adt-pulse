@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { createAlarmPanel } from '../../lib/alarm-panel.js';
-import { ADTPulseAPI } from '../../lib/api.js';
+import { Runner as ADTPulseAPI } from '../../lib/api.js';
 
 describe('alarm panel factory', () => {
   it('builds the portal driver behind the alarm panel contract', () => {

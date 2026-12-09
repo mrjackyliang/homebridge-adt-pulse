@@ -15,7 +15,7 @@ import type {
   Shared_OrbSecurityButtons,
   Shared_Uuid,
 } from '../shared.d.ts';
-import type { Lib_Api_ADTPulseAPI_Session_IsCleanState } from './api.d.ts';
+import type { Lib_Api_Runner_Session_IsCleanState } from './api.d.ts';
 
 /**
  * Lib - Fake - Generate Fake Dynatrace Pc Header Value.
@@ -385,7 +385,7 @@ export type Lib_Fake_GenerateFakeLoginFingerprint_FakeFingerprint = {
  */
 export type Lib_Fake_GenerateFakeReadyButtons_Buttons = Shared_OrbSecurityButtons;
 
-export type Lib_Fake_GenerateFakeReadyButtons_IsCleanState = Lib_Api_ADTPulseAPI_Session_IsCleanState;
+export type Lib_Fake_GenerateFakeReadyButtons_IsCleanState = Lib_Api_Runner_Session_IsCleanState;
 
 export type Lib_Fake_GenerateFakeReadyButtons_Options_RelativeUrl = Constant_PortalPanelArmButtonRelativeUrl;
 

@@ -5,22 +5,22 @@ import { Controller, useForm } from 'react-hook-form';
 import { configUiLogin, configUiLoginResponse } from '../../../../packages/homebridge-adt-pulse/src/lib/schema';
 
 import type {
-  SetupLoginControl,
-  SetupLoginForm,
-  SetupLoginFormState,
-  SetupLoginHandleSubmit,
-  SetupLoginOnFormSubmit,
-  SetupLoginOnFormSubmitInitializeResponse,
-  SetupLoginOnFormSubmitMethodsResponse,
-  SetupLoginOnFormSubmitParsedMethodsResponse,
-  SetupLoginOnFormSubmitReturns,
-  SetupLoginOnFormSubmitValues,
-  SetupLoginProps,
-  SetupLoginProps_Homebridge,
-  SetupLoginProps_SetAvailableMethods,
-  SetupLoginProps_SetCurrentPage,
-  SetupLoginReturns,
-} from '../types/config-ui.d.ts';
+  Pages_SetupLogin_SetupLogin_Control,
+  Pages_SetupLogin_SetupLogin_Form,
+  Pages_SetupLogin_SetupLogin_FormState,
+  Pages_SetupLogin_SetupLogin_HandleSubmit,
+  Pages_SetupLogin_SetupLogin_OnFormSubmit,
+  Pages_SetupLogin_SetupLogin_OnFormSubmit_InitializeResponse,
+  Pages_SetupLogin_SetupLogin_OnFormSubmit_MethodsResponse,
+  Pages_SetupLogin_SetupLogin_OnFormSubmit_ParsedMethodsResponse,
+  Pages_SetupLogin_SetupLogin_OnFormSubmit_Returns,
+  Pages_SetupLogin_SetupLogin_OnFormSubmit_Values,
+  Pages_SetupLogin_SetupLogin_Props,
+  Pages_SetupLogin_SetupLogin_Props_Homebridge,
+  Pages_SetupLogin_SetupLogin_Props_SetAvailableMethods,
+  Pages_SetupLogin_SetupLogin_Props_SetCurrentPage,
+  Pages_SetupLogin_SetupLogin_Returns,
+} from '../types/pages/setup-login.d.ts';
 
 /**
  * Pages - Setup Login - Setup Login.
@@ -30,16 +30,16 @@ import type {
  *
  * @constructor
  *
- * @returns {SetupLoginReturns}
+ * @returns {Pages_SetupLogin_SetupLogin_Returns}
  *
  * @since 1.0.0
  */
-function SetupLogin(props: SetupLoginProps): SetupLoginReturns {
-  const homebridge: SetupLoginProps_Homebridge = props['homebridge'];
-  const setAvailableMethods: SetupLoginProps_SetAvailableMethods = props['setAvailableMethods'];
-  const setCurrentPage: SetupLoginProps_SetCurrentPage = props['setCurrentPage'];
+function SetupLogin(props: Pages_SetupLogin_SetupLogin_Props): Pages_SetupLogin_SetupLogin_Returns {
+  const homebridge: Pages_SetupLogin_SetupLogin_Props_Homebridge = props['homebridge'];
+  const setAvailableMethods: Pages_SetupLogin_SetupLogin_Props_SetAvailableMethods = props['setAvailableMethods'];
+  const setCurrentPage: Pages_SetupLogin_SetupLogin_Props_SetCurrentPage = props['setCurrentPage'];
 
-  const form: SetupLoginForm = useForm({
+  const form: Pages_SetupLogin_SetupLogin_Form = useForm({
     mode: 'onTouched',
     defaultValues: {
       subdomain: '',
@@ -49,9 +49,9 @@ function SetupLogin(props: SetupLoginProps): SetupLoginReturns {
 
     resolver: zodResolver(configUiLogin),
   });
-  const control: SetupLoginControl = form.control;
-  const formState: SetupLoginFormState = form.formState;
-  const handleSubmit: SetupLoginHandleSubmit = form.handleSubmit;
+  const control: Pages_SetupLogin_SetupLogin_Control = form.control;
+  const formState: Pages_SetupLogin_SetupLogin_FormState = form.formState;
+  const handleSubmit: Pages_SetupLogin_SetupLogin_HandleSubmit = form.handleSubmit;
 
   /**
    * Pages - Setup Login - Setup Login - On Form Submit.
@@ -59,13 +59,13 @@ function SetupLogin(props: SetupLoginProps): SetupLoginReturns {
    * Sends the entered credentials to the plugin backend to initialize the session,
    * then loads the available verification methods to decide which page comes next.
    *
-   * @param {SetupLoginOnFormSubmitValues} values - Values.
+   * @param {Pages_SetupLogin_SetupLogin_OnFormSubmit_Values} values - Values.
    *
-   * @returns {SetupLoginOnFormSubmitReturns}
+   * @returns {Pages_SetupLogin_SetupLogin_OnFormSubmit_Returns}
    *
    * @since 1.0.0
    */
-  const onFormSubmit: SetupLoginOnFormSubmit = async (values: SetupLoginOnFormSubmitValues): SetupLoginOnFormSubmitReturns => {
+  const onFormSubmit: Pages_SetupLogin_SetupLogin_OnFormSubmit = async (values: Pages_SetupLogin_SetupLogin_OnFormSubmit_Values): Pages_SetupLogin_SetupLogin_OnFormSubmit_Returns => {
     if (homebridge === undefined) {
       setCurrentPage((previousPage) => previousPage + 1);
 
@@ -75,7 +75,7 @@ function SetupLogin(props: SetupLoginProps): SetupLoginReturns {
     try {
       homebridge.showSpinner();
 
-      const initializeResponse: SetupLoginOnFormSubmitInitializeResponse = await homebridge.request('/initialize', {
+      const initializeResponse: Pages_SetupLogin_SetupLogin_OnFormSubmit_InitializeResponse = await homebridge.request('/initialize', {
         subdomain: values['subdomain'],
         username: values['username'],
         password: values['password'],
@@ -88,8 +88,8 @@ function SetupLogin(props: SetupLoginProps): SetupLoginReturns {
         return;
       }
 
-      const methodsResponse: SetupLoginOnFormSubmitMethodsResponse = await homebridge.request('/get-methods');
-      const parsedMethodsResponse: SetupLoginOnFormSubmitParsedMethodsResponse = configUiLoginResponse.safeParse(methodsResponse);
+      const methodsResponse: Pages_SetupLogin_SetupLogin_OnFormSubmit_MethodsResponse = await homebridge.request('/get-methods');
+      const parsedMethodsResponse: Pages_SetupLogin_SetupLogin_OnFormSubmit_ParsedMethodsResponse = configUiLoginResponse.safeParse(methodsResponse);
 
       // If response is not successful, stop here.
       if (methodsResponse.success === false || parsedMethodsResponse.success === false) {

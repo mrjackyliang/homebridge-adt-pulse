@@ -5,20 +5,20 @@ import { Controller, useForm } from 'react-hook-form';
 import { configUiValidateCode } from '../../../../packages/homebridge-adt-pulse/src/lib/schema';
 
 import type {
-  SetupValidateControl,
-  SetupValidateForm,
-  SetupValidateFormState,
-  SetupValidateHandleSubmit,
-  SetupValidateOnFormSubmit,
-  SetupValidateOnFormSubmitReturns,
-  SetupValidateOnFormSubmitValidateResponse,
-  SetupValidateOnFormSubmitValues,
-  SetupValidateProps,
-  SetupValidateProps_Homebridge,
-  SetupValidateProps_SelectedMethod,
-  SetupValidateProps_SetCurrentPage,
-  SetupValidateReturns,
-} from '../types/config-ui.d.ts';
+  Pages_SetupValidate_SetupValidate_Control,
+  Pages_SetupValidate_SetupValidate_Form,
+  Pages_SetupValidate_SetupValidate_FormState,
+  Pages_SetupValidate_SetupValidate_HandleSubmit,
+  Pages_SetupValidate_SetupValidate_OnFormSubmit,
+  Pages_SetupValidate_SetupValidate_OnFormSubmit_Returns,
+  Pages_SetupValidate_SetupValidate_OnFormSubmit_ValidateResponse,
+  Pages_SetupValidate_SetupValidate_OnFormSubmit_Values,
+  Pages_SetupValidate_SetupValidate_Props,
+  Pages_SetupValidate_SetupValidate_Props_Homebridge,
+  Pages_SetupValidate_SetupValidate_Props_SelectedMethod,
+  Pages_SetupValidate_SetupValidate_Props_SetCurrentPage,
+  Pages_SetupValidate_SetupValidate_Returns,
+} from '../types/pages/setup-validate.d.ts';
 
 /**
  * Pages - Setup Validate - Setup Validate.
@@ -28,16 +28,16 @@ import type {
  *
  * @constructor
  *
- * @returns {SetupValidateReturns}
+ * @returns {Pages_SetupValidate_SetupValidate_Returns}
  *
  * @since 1.0.0
  */
-function SetupValidate(props: SetupValidateProps): SetupValidateReturns {
-  const homebridge: SetupValidateProps_Homebridge = props['homebridge'];
-  const selectedMethod: SetupValidateProps_SelectedMethod = props['selectedMethod'];
-  const setCurrentPage: SetupValidateProps_SetCurrentPage = props['setCurrentPage'];
+function SetupValidate(props: Pages_SetupValidate_SetupValidate_Props): Pages_SetupValidate_SetupValidate_Returns {
+  const homebridge: Pages_SetupValidate_SetupValidate_Props_Homebridge = props['homebridge'];
+  const selectedMethod: Pages_SetupValidate_SetupValidate_Props_SelectedMethod = props['selectedMethod'];
+  const setCurrentPage: Pages_SetupValidate_SetupValidate_Props_SetCurrentPage = props['setCurrentPage'];
 
-  const form: SetupValidateForm = useForm({
+  const form: Pages_SetupValidate_SetupValidate_Form = useForm({
     mode: 'onTouched',
     defaultValues: {
       otpCode: '',
@@ -45,9 +45,9 @@ function SetupValidate(props: SetupValidateProps): SetupValidateReturns {
 
     resolver: zodResolver(configUiValidateCode),
   });
-  const control: SetupValidateControl = form.control;
-  const formState: SetupValidateFormState = form.formState;
-  const handleSubmit: SetupValidateHandleSubmit = form.handleSubmit;
+  const control: Pages_SetupValidate_SetupValidate_Control = form.control;
+  const formState: Pages_SetupValidate_SetupValidate_FormState = form.formState;
+  const handleSubmit: Pages_SetupValidate_SetupValidate_HandleSubmit = form.handleSubmit;
 
   /**
    * Pages - Setup Validate - Setup Validate - On Form Submit.
@@ -55,13 +55,13 @@ function SetupValidate(props: SetupValidateProps): SetupValidateReturns {
    * Sends the entered verification code to the plugin backend for validation,
    * then advances the wizard to the next page once the portal accepts the code.
    *
-   * @param {SetupValidateOnFormSubmitValues} values - Values.
+   * @param {Pages_SetupValidate_SetupValidate_OnFormSubmit_Values} values - Values.
    *
-   * @returns {SetupValidateOnFormSubmitReturns}
+   * @returns {Pages_SetupValidate_SetupValidate_OnFormSubmit_Returns}
    *
    * @since 1.0.0
    */
-  const onFormSubmit: SetupValidateOnFormSubmit = async (values: SetupValidateOnFormSubmitValues): SetupValidateOnFormSubmitReturns => {
+  const onFormSubmit: Pages_SetupValidate_SetupValidate_OnFormSubmit = async (values: Pages_SetupValidate_SetupValidate_OnFormSubmit_Values): Pages_SetupValidate_SetupValidate_OnFormSubmit_Returns => {
     if (homebridge === undefined) {
       setCurrentPage((previousPage) => previousPage + 1);
 
@@ -71,7 +71,7 @@ function SetupValidate(props: SetupValidateProps): SetupValidateReturns {
     try {
       homebridge.showSpinner();
 
-      const validateResponse: SetupValidateOnFormSubmitValidateResponse = await homebridge.request('/validate', {
+      const validateResponse: Pages_SetupValidate_SetupValidate_OnFormSubmit_ValidateResponse = await homebridge.request('/validate', {
         instanceName: homebridge.serverEnv.env.homebridgeInstanceName,
         otpCode: values['otpCode'],
       });

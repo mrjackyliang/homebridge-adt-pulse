@@ -6,18 +6,18 @@ import {
   vi,
 } from 'vitest';
 
-import { ADTPulseAccessory } from '../../lib/accessory.js';
+import { Runner as ADTPulseAccessory } from '../../lib/accessory.js';
 import { platformConfig } from '../../lib/schema.js';
 
 import type { CharacteristicValue } from 'homebridge';
 import type {
-  Lib_Accessory_ADTPulseAccessory_Constructor_Accessory,
-  Lib_Accessory_ADTPulseAccessory_Constructor_Api,
-  Lib_Accessory_ADTPulseAccessory_Constructor_Characteristic,
-  Lib_Accessory_ADTPulseAccessory_Constructor_Instance,
-  Lib_Accessory_ADTPulseAccessory_Constructor_Log,
-  Lib_Accessory_ADTPulseAccessory_Constructor_Service,
-  Lib_Accessory_ADTPulseAccessory_Constructor_State,
+  Lib_Accessory_Runner_Constructor_Accessory,
+  Lib_Accessory_Runner_Constructor_Api,
+  Lib_Accessory_Runner_Constructor_Characteristic,
+  Lib_Accessory_Runner_Constructor_Instance,
+  Lib_Accessory_Runner_Constructor_Log,
+  Lib_Accessory_Runner_Constructor_Service,
+  Lib_Accessory_Runner_Constructor_State,
 } from '../../types/lib/accessory.d.ts';
 import type { Shared_Device_Type } from '../../types/shared.d.ts';
 import type {
@@ -196,7 +196,7 @@ function createHarness(type: Tests_Lib_Accessory_CreateHarness_Type, options: Te
       zone: type === 'panel' || type === 'panelSwitch' || type === 'gateway' ? null : 1,
     },
     getService: vi.fn(() => undefined),
-  } as unknown as Lib_Accessory_ADTPulseAccessory_Constructor_Accessory;
+  } as unknown as Lib_Accessory_Runner_Constructor_Accessory;
   const state = {
     activity: {
       isAdtKeepingAlive: false,
@@ -240,7 +240,7 @@ function createHarness(type: Tests_Lib_Accessory_CreateHarness_Type, options: Te
       adtSyncCheck: 0,
     },
     reportedHashes: [],
-  } as unknown as Lib_Accessory_ADTPulseAccessory_Constructor_State;
+  } as unknown as Lib_Accessory_Runner_Constructor_State;
   const instanceMethods = {
     setPanelStatus: vi.fn().mockImplementation((_armFrom, armTo) => Promise.resolve({
       info: {
@@ -272,16 +272,16 @@ function createHarness(type: Tests_Lib_Accessory_CreateHarness_Type, options: Te
       subdomain: 'portal',
       username: 'fixture-user',
     }),
-    instanceMethods as unknown as Lib_Accessory_ADTPulseAccessory_Constructor_Instance,
-    service as unknown as Lib_Accessory_ADTPulseAccessory_Constructor_Service,
-    characteristic as unknown as Lib_Accessory_ADTPulseAccessory_Constructor_Characteristic,
+    instanceMethods as unknown as Lib_Accessory_Runner_Constructor_Instance,
+    service as unknown as Lib_Accessory_Runner_Constructor_Service,
+    characteristic as unknown as Lib_Accessory_Runner_Constructor_Characteristic,
     {
       hap: {
         HAPStatus: hapStatus,
         HapStatusError: MockHapStatusError,
       },
-    } as unknown as Lib_Accessory_ADTPulseAccessory_Constructor_Api,
-    loggerMethods as unknown as Lib_Accessory_ADTPulseAccessory_Constructor_Log,
+    } as unknown as Lib_Accessory_Runner_Constructor_Api,
+    loggerMethods as unknown as Lib_Accessory_Runner_Constructor_Log,
   );
 
   const recordFor = (key: unknown): Tests_Lib_Accessory_CreateHarness_RecordFor_Returns => {

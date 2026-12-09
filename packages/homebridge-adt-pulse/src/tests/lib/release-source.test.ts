@@ -7,7 +7,7 @@ import {
   vi,
 } from 'vitest';
 
-import { defaultReleaseSource, HttpReleaseSource } from '../../lib/release-source.js';
+import { defaultReleaseSource, Runner as HttpReleaseSource } from '../../lib/release-source.js';
 
 afterEach(() => {
   vi.unstubAllGlobals();

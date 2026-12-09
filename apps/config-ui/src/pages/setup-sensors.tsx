@@ -2,20 +2,20 @@ import _ from 'lodash';
 import React, { useEffect, useState } from 'react';
 
 import type {
-  SetupSensorsConfig,
-  SetupSensorsConfigs,
-  SetupSensorsHasExistingSensors,
-  SetupSensorsHasExistingSensorsState,
-  SetupSensorsOnSubmit,
-  SetupSensorsOnSubmitReturns,
-  SetupSensorsOnSubmitUpdateSensors,
-  SetupSensorsProps,
-  SetupSensorsProps_Homebridge,
-  SetupSensorsProps_SetCurrentPage,
-  SetupSensorsProps_SetUpdateSensors,
-  SetupSensorsReturns,
-  SetupSensorsSetHasExistingSensors,
-} from '../types/config-ui.d.ts';
+  Pages_SetupSensors_SetupSensors_Config,
+  Pages_SetupSensors_SetupSensors_Configs,
+  Pages_SetupSensors_SetupSensors_HasExistingSensors,
+  Pages_SetupSensors_SetupSensors_HasExistingSensorsState,
+  Pages_SetupSensors_SetupSensors_OnSubmit,
+  Pages_SetupSensors_SetupSensors_OnSubmit_Returns,
+  Pages_SetupSensors_SetupSensors_OnSubmit_UpdateSensors,
+  Pages_SetupSensors_SetupSensors_Props,
+  Pages_SetupSensors_SetupSensors_Props_Homebridge,
+  Pages_SetupSensors_SetupSensors_Props_SetCurrentPage,
+  Pages_SetupSensors_SetupSensors_Props_SetUpdateSensors,
+  Pages_SetupSensors_SetupSensors_Returns,
+  Pages_SetupSensors_SetupSensors_SetHasExistingSensors,
+} from '../types/pages/setup-sensors.d.ts';
 
 /**
  * Pages - Setup Sensors - Setup Sensors.
@@ -25,18 +25,18 @@ import type {
  *
  * @constructor
  *
- * @returns {SetupSensorsReturns}
+ * @returns {Pages_SetupSensors_SetupSensors_Returns}
  *
  * @since 1.0.0
  */
-function SetupSensors(props: SetupSensorsProps): SetupSensorsReturns {
-  const homebridge: SetupSensorsProps_Homebridge = props['homebridge'];
-  const setCurrentPage: SetupSensorsProps_SetCurrentPage = props['setCurrentPage'];
-  const setUpdateSensors: SetupSensorsProps_SetUpdateSensors = props['setUpdateSensors'];
+function SetupSensors(props: Pages_SetupSensors_SetupSensors_Props): Pages_SetupSensors_SetupSensors_Returns {
+  const homebridge: Pages_SetupSensors_SetupSensors_Props_Homebridge = props['homebridge'];
+  const setCurrentPage: Pages_SetupSensors_SetupSensors_Props_SetCurrentPage = props['setCurrentPage'];
+  const setUpdateSensors: Pages_SetupSensors_SetupSensors_Props_SetUpdateSensors = props['setUpdateSensors'];
 
-  const hasExistingSensorsState: SetupSensorsHasExistingSensorsState = useState<SetupSensorsHasExistingSensors>(false);
-  const hasExistingSensors: SetupSensorsHasExistingSensors = hasExistingSensorsState[0];
-  const setHasExistingSensors: SetupSensorsSetHasExistingSensors = hasExistingSensorsState[1];
+  const hasExistingSensorsState: Pages_SetupSensors_SetupSensors_HasExistingSensorsState = useState<Pages_SetupSensors_SetupSensors_HasExistingSensors>(false);
+  const hasExistingSensors: Pages_SetupSensors_SetupSensors_HasExistingSensors = hasExistingSensorsState[0];
+  const setHasExistingSensors: Pages_SetupSensors_SetupSensors_SetHasExistingSensors = hasExistingSensorsState[1];
 
   /**
    * Pages - Setup Sensors - Setup Sensors - On Submit.
@@ -44,13 +44,13 @@ function SetupSensors(props: SetupSensorsProps): SetupSensorsReturns {
    * Records whether the user chose to download sensor data for the parent
    * wizard, then advances to the next page even when Homebridge is unavailable.
    *
-   * @param {SetupSensorsOnSubmitUpdateSensors} updateSensors - Update sensors.
+   * @param {Pages_SetupSensors_SetupSensors_OnSubmit_UpdateSensors} updateSensors - Update sensors.
    *
-   * @returns {SetupSensorsOnSubmitReturns}
+   * @returns {Pages_SetupSensors_SetupSensors_OnSubmit_Returns}
    *
    * @since 1.0.0
    */
-  const onSubmit: SetupSensorsOnSubmit = async (updateSensors: SetupSensorsOnSubmitUpdateSensors): SetupSensorsOnSubmitReturns => {
+  const onSubmit: Pages_SetupSensors_SetupSensors_OnSubmit = async (updateSensors: Pages_SetupSensors_SetupSensors_OnSubmit_UpdateSensors): Pages_SetupSensors_SetupSensors_OnSubmit_Returns => {
     if (homebridge === undefined) {
       setCurrentPage((previousPage) => previousPage + 1);
 
@@ -71,8 +71,8 @@ function SetupSensors(props: SetupSensorsProps): SetupSensorsReturns {
         return;
       }
 
-      const configs: SetupSensorsConfigs = await homebridge.getPluginConfig();
-      const config: SetupSensorsConfig = configs[0] ?? {};
+      const configs: Pages_SetupSensors_SetupSensors_Configs = await homebridge.getPluginConfig();
+      const config: Pages_SetupSensors_SetupSensors_Config = configs[0] ?? {};
 
       // For user experience purposes.
       if (_.get(config, ['sensors'], []).length > 0) {

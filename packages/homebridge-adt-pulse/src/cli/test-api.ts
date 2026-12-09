@@ -8,34 +8,34 @@ import { CLIHeader } from '@cbnventures/nova/toolkit';
 import chalk from 'chalk';
 import _ from 'lodash';
 
-import { ADTPulseAPI } from '../lib/api.js';
+import { Runner as ADTPulseAPI } from '../lib/api.js';
 import { platformConfig } from '../lib/schema.js';
 import { debugLog, isForwardSlashOS, stackTracer } from '../lib/utility.js';
 import { resolveCliIdentity } from './identity.js';
 
 import type {
-  Cli_TestApi_ADTPulseTest_AskQuestion_Identity,
-  Cli_TestApi_ADTPulseTest_AskQuestion_Mode,
-  Cli_TestApi_ADTPulseTest_AskQuestion_Questions,
-  Cli_TestApi_ADTPulseTest_AskQuestion_Returns,
-  Cli_TestApi_ADTPulseTest_AskQuestion_RlInterface,
-  Cli_TestApi_ADTPulseTest_Constructor_ConfigFoundAndSet,
-  Cli_TestApi_ADTPulseTest_Constructor_Instance,
-  Cli_TestApi_ADTPulseTest_Constructor_InstanceFunctions,
-  Cli_TestApi_ADTPulseTest_Constructor_Response,
-  Cli_TestApi_ADTPulseTest_Constructor_UserAcceptedDisclaimer,
-  Cli_TestApi_ADTPulseTest_FindConfig_AdtPlatform,
-  Cli_TestApi_ADTPulseTest_FindConfig_ParsedFile,
-  Cli_TestApi_ADTPulseTest_FindConfig_Platforms,
-  Cli_TestApi_ADTPulseTest_FindConfig_PossibleLocations,
-  Cli_TestApi_ADTPulseTest_FindConfig_RawFile,
-  Cli_TestApi_ADTPulseTest_FindConfig_Returns,
-  Cli_TestApi_ADTPulseTest_FindConfig_ValidAdtPlatform,
-  Cli_TestApi_ADTPulseTest_PrintTestOutput_IsSuccess,
-  Cli_TestApi_ADTPulseTest_PrintTestOutput_Returns,
-  Cli_TestApi_ADTPulseTest_SelectedConfigLocation,
-  Cli_TestApi_ADTPulseTest_SelectedPlatform,
-  Cli_TestApi_ADTPulseTest_ZodParseResponse,
+  Cli_TestApi_Runner_AskQuestion_Identity,
+  Cli_TestApi_Runner_AskQuestion_Mode,
+  Cli_TestApi_Runner_AskQuestion_Questions,
+  Cli_TestApi_Runner_AskQuestion_Returns,
+  Cli_TestApi_Runner_AskQuestion_RlInterface,
+  Cli_TestApi_Runner_Constructor_ConfigFoundAndSet,
+  Cli_TestApi_Runner_Constructor_Instance,
+  Cli_TestApi_Runner_Constructor_InstanceFunctions,
+  Cli_TestApi_Runner_Constructor_Response,
+  Cli_TestApi_Runner_Constructor_UserAcceptedDisclaimer,
+  Cli_TestApi_Runner_FindConfig_AdtPlatform,
+  Cli_TestApi_Runner_FindConfig_ParsedFile,
+  Cli_TestApi_Runner_FindConfig_Platforms,
+  Cli_TestApi_Runner_FindConfig_PossibleLocations,
+  Cli_TestApi_Runner_FindConfig_RawFile,
+  Cli_TestApi_Runner_FindConfig_Returns,
+  Cli_TestApi_Runner_FindConfig_ValidAdtPlatform,
+  Cli_TestApi_Runner_PrintTestOutput_IsSuccess,
+  Cli_TestApi_Runner_PrintTestOutput_Returns,
+  Cli_TestApi_Runner_SelectedConfigLocation,
+  Cli_TestApi_Runner_SelectedPlatform,
+  Cli_TestApi_Runner_ZodParseResponse,
 } from '../types/cli/test-api.d.ts';
 
 /**
@@ -47,7 +47,7 @@ import type {
  *
  * @since 1.0.0
  */
-class ADTPulseTest {
+class Runner {
   /**
    * CLI - Test API - Selected Config Location.
    *
@@ -59,7 +59,7 @@ class ADTPulseTest {
    *
    * @since 1.0.0
    */
-  #selectedConfigLocation: Cli_TestApi_ADTPulseTest_SelectedConfigLocation;
+  #selectedConfigLocation: Cli_TestApi_Runner_SelectedConfigLocation;
 
   /**
    * CLI - Test API - Selected Platform.
@@ -72,7 +72,7 @@ class ADTPulseTest {
    *
    * @since 1.0.0
    */
-  #selectedPlatform: Cli_TestApi_ADTPulseTest_SelectedPlatform;
+  #selectedPlatform: Cli_TestApi_Runner_SelectedPlatform;
 
   /**
    * CLI - Test API - Zod Parse Response.
@@ -84,7 +84,7 @@ class ADTPulseTest {
    *
    * @since 1.0.0
    */
-  #zodParseResponse: Cli_TestApi_ADTPulseTest_ZodParseResponse;
+  #zodParseResponse: Cli_TestApi_Runner_ZodParseResponse;
 
   /**
    * CLI - Test API - Constructor.
@@ -98,7 +98,7 @@ class ADTPulseTest {
   public constructor() {
     (async () => {
       try {
-        const userAcceptedDisclaimer: Cli_TestApi_ADTPulseTest_Constructor_UserAcceptedDisclaimer = await ADTPulseTest.askQuestion('disclaimer');
+        const userAcceptedDisclaimer: Cli_TestApi_Runner_Constructor_UserAcceptedDisclaimer = await Runner.askQuestion('disclaimer');
 
         if (userAcceptedDisclaimer === false) {
           exit(0);
@@ -107,15 +107,15 @@ class ADTPulseTest {
         // Used to pad the user input to the next line.
         console.info('\r');
 
-        const configFoundAndSet: Cli_TestApi_ADTPulseTest_Constructor_ConfigFoundAndSet = this.findConfig();
+        const configFoundAndSet: Cli_TestApi_Runner_Constructor_ConfigFoundAndSet = this.findConfig();
 
         if (configFoundAndSet === false || this.#selectedPlatform === undefined) {
-          ADTPulseTest.printTestOutput(false);
+          Runner.printTestOutput(false);
 
           exit(1);
         }
 
-        const instance: Cli_TestApi_ADTPulseTest_Constructor_Instance = new ADTPulseAPI(
+        const instance: Cli_TestApi_Runner_Constructor_Instance = new ADTPulseAPI(
           this.#selectedPlatform,
           {
             debug: true,
@@ -124,7 +124,7 @@ class ADTPulseTest {
             },
           },
         );
-        const instanceFunctions: Cli_TestApi_ADTPulseTest_Constructor_InstanceFunctions = [
+        const instanceFunctions: Cli_TestApi_Runner_Constructor_InstanceFunctions = [
           instance.login.bind(instance),
           instance.getGatewayInformation.bind(instance),
           instance.getPanelInformation.bind(instance),
@@ -142,7 +142,7 @@ class ADTPulseTest {
         ];
 
         for (const instanceFunction of instanceFunctions) {
-          const response: Cli_TestApi_ADTPulseTest_Constructor_Response = await instanceFunction();
+          const response: Cli_TestApi_Runner_Constructor_Response = await instanceFunction();
 
           // If response is not successful, print why and end the test.
           if (response['success'] !== true) {
@@ -152,7 +152,7 @@ class ADTPulseTest {
               colors: true,
             }));
 
-            ADTPulseTest.printTestOutput(false);
+            Runner.printTestOutput(false);
 
             exit(1);
           }
@@ -165,11 +165,11 @@ class ADTPulseTest {
           }));
         }
 
-        ADTPulseTest.printTestOutput(true);
+        Runner.printTestOutput(true);
 
         return exit(0);
       } catch {
-        ADTPulseTest.printTestOutput(false);
+        Runner.printTestOutput(false);
 
         return exit(1);
       }
@@ -187,12 +187,12 @@ class ADTPulseTest {
    *
    * @private
    *
-   * @returns {Cli_TestApi_ADTPulseTest_FindConfig_Returns}
+   * @returns {Cli_TestApi_Runner_FindConfig_Returns}
    *
    * @since 1.0.0
    */
-  private findConfig(): Cli_TestApi_ADTPulseTest_FindConfig_Returns {
-    const possibleLocations: Cli_TestApi_ADTPulseTest_FindConfig_PossibleLocations = [
+  private findConfig(): Cli_TestApi_Runner_FindConfig_Returns {
+    const possibleLocations: Cli_TestApi_Runner_FindConfig_PossibleLocations = [
       ...(isForwardSlashOS() === true) ? [
         '/homebridge/config.json', // "homebridge" Docker.
         '/var/lib/homebridge/config.json', // Debian or Raspbian.
@@ -207,16 +207,16 @@ class ADTPulseTest {
         break;
       }
 
-      debugLog(null, 'test-api.ts / ADTPulseTest.findConfig()', 'info', `Attempt ${i + 1}: Finding the Homebridge config file in "${possibleLocations[i]}"`);
+      debugLog(null, 'test-api.ts / Runner.findConfig()', 'info', `Attempt ${i + 1}: Finding the Homebridge config file in "${possibleLocations[i]}"`);
 
       try {
-        const rawFile: Cli_TestApi_ADTPulseTest_FindConfig_RawFile = readFileSync(possibleLocations[i]!, 'utf-8');
-        const parsedFile: Cli_TestApi_ADTPulseTest_FindConfig_ParsedFile = JSON.parse(rawFile);
-        const platforms: Cli_TestApi_ADTPulseTest_FindConfig_Platforms = _.get(parsedFile, ['platforms']);
-        const adtPlatform: Cli_TestApi_ADTPulseTest_FindConfig_AdtPlatform = _.find(platforms, (platform) => _.get(platform, ['platform']) === 'ADTPulse');
+        const rawFile: Cli_TestApi_Runner_FindConfig_RawFile = readFileSync(possibleLocations[i]!, 'utf-8');
+        const parsedFile: Cli_TestApi_Runner_FindConfig_ParsedFile = JSON.parse(rawFile);
+        const platforms: Cli_TestApi_Runner_FindConfig_Platforms = _.get(parsedFile, ['platforms']);
+        const adtPlatform: Cli_TestApi_Runner_FindConfig_AdtPlatform = _.find(platforms, (platform) => _.get(platform, ['platform']) === 'ADTPulse');
 
         if (adtPlatform !== undefined) {
-          const validAdtPlatform: Cli_TestApi_ADTPulseTest_FindConfig_ValidAdtPlatform = platformConfig.safeParse(adtPlatform);
+          const validAdtPlatform: Cli_TestApi_Runner_FindConfig_ValidAdtPlatform = platformConfig.safeParse(adtPlatform);
 
           // Set this to the instance in case "zod" parse failed.
           this.#zodParseResponse = validAdtPlatform;
@@ -233,18 +233,18 @@ class ADTPulseTest {
     }
 
     if (this.#selectedConfigLocation === undefined || this.#selectedPlatform === undefined) {
-      debugLog(null, 'test-api.ts / ADTPulseTest.findConfig()', 'error', 'Unable to find a parsable Homebridge config file with a validated "ADTPulse" platform');
+      debugLog(null, 'test-api.ts / Runner.findConfig()', 'error', 'Unable to find a parsable Homebridge config file with a validated "ADTPulse" platform');
 
       if (this.#zodParseResponse !== undefined) {
-        debugLog(null, 'test-api.ts / ADTPulseTest.findConfig()', 'warn', 'If you just upgraded from "v2 to v3" or from "v3 to v3.1", please update your configuration');
-        debugLog(null, 'test-api.ts / ADTPulseTest.findConfig()', 'warn', 'Carefully observe the error below. The answer you are looking for is there');
+        debugLog(null, 'test-api.ts / Runner.findConfig()', 'warn', 'If you just upgraded from "v2 to v3" or from "v3 to v3.1", please update your configuration');
+        debugLog(null, 'test-api.ts / Runner.findConfig()', 'warn', 'Carefully observe the error below. The answer you are looking for is there');
         stackTracer('zod-error', this.#zodParseResponse);
       }
 
       return false;
     }
 
-    debugLog(null, 'test-api.ts / ADTPulseTest.findConfig()', 'success', `Found valid Homebridge config in "${this.#selectedConfigLocation}"`);
+    debugLog(null, 'test-api.ts / Runner.findConfig()', 'success', `Found valid Homebridge config in "${this.#selectedConfigLocation}"`);
 
     return true;
   }
@@ -255,21 +255,21 @@ class ADTPulseTest {
    * Prompts the user through the terminal and waits for their response, which
    * gates the test run behind an explicit disclaimer acknowledgment.
    *
-   * @param {Cli_TestApi_ADTPulseTest_AskQuestion_Mode} mode - Mode.
+   * @param {Cli_TestApi_Runner_AskQuestion_Mode} mode - Mode.
    *
    * @private
    *
-   * @returns {Cli_TestApi_ADTPulseTest_AskQuestion_Returns}
+   * @returns {Cli_TestApi_Runner_AskQuestion_Returns}
    *
    * @since 1.0.0
    */
-  private static async askQuestion(mode: Cli_TestApi_ADTPulseTest_AskQuestion_Mode): Cli_TestApi_ADTPulseTest_AskQuestion_Returns {
-    const rlInterface: Cli_TestApi_ADTPulseTest_AskQuestion_RlInterface = readline.createInterface({
+  private static async askQuestion(mode: Cli_TestApi_Runner_AskQuestion_Mode): Cli_TestApi_Runner_AskQuestion_Returns {
+    const rlInterface: Cli_TestApi_Runner_AskQuestion_RlInterface = readline.createInterface({
       input: stdin,
       output: stdout,
     });
-    const identity: Cli_TestApi_ADTPulseTest_AskQuestion_Identity = resolveCliIdentity();
-    const questions: Cli_TestApi_ADTPulseTest_AskQuestion_Questions = {
+    const identity: Cli_TestApi_Runner_AskQuestion_Identity = resolveCliIdentity();
+    const questions: Cli_TestApi_Runner_AskQuestion_Questions = {
       disclaimer: [
         CLIHeader.render([
           chalk.cyanBright('ADT Pulse for Homebridge Plugin Test'),
@@ -324,15 +324,15 @@ class ADTPulseTest {
    * Prints a banner summarizing whether the test run passed or failed so the
    * result is obvious at the end of the console output.
    *
-   * @param {Cli_TestApi_ADTPulseTest_PrintTestOutput_IsSuccess} isSuccess - Is success.
+   * @param {Cli_TestApi_Runner_PrintTestOutput_IsSuccess} isSuccess - Is success.
    *
    * @private
    *
-   * @returns {Cli_TestApi_ADTPulseTest_PrintTestOutput_Returns}
+   * @returns {Cli_TestApi_Runner_PrintTestOutput_Returns}
    *
    * @since 1.0.0
    */
-  private static printTestOutput(isSuccess: Cli_TestApi_ADTPulseTest_PrintTestOutput_IsSuccess): Cli_TestApi_ADTPulseTest_PrintTestOutput_Returns {
+  private static printTestOutput(isSuccess: Cli_TestApi_Runner_PrintTestOutput_IsSuccess): Cli_TestApi_Runner_PrintTestOutput_Returns {
     if (isSuccess === false) {
       console.info([
         '',
@@ -375,6 +375,6 @@ class ADTPulseTest {
  *
  * @since 1.0.0
  */
-const adtPulseTest = new ADTPulseTest();
+const adtPulseTest = new Runner();
 
 export default adtPulseTest;

@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 
+import chalk from 'chalk';
 import {
   beforeEach,
   describe,
@@ -10,11 +11,11 @@ import {
 
 import type { Logger } from 'homebridge';
 
-import { ADTPulseAPI } from '../../lib/api.js';
+import { Runner as ADTPulseAPI } from '../../lib/api.js';
 
 import type {
-  Lib_Api_ADTPulseAPI_Constructor_Config,
-  Lib_Api_ADTPulseAPI_Constructor_InternalConfig,
+  Lib_Api_Runner_Constructor_Config,
+  Lib_Api_Runner_Constructor_InternalConfig,
 } from '../../types/lib/api.d.ts';
 
 const httpMocks = vi.hoisted(() => ({
@@ -76,14 +77,14 @@ type Tests_Lib_Api_CreateApi_Options = {
   debug?: boolean;
   logger?: Logger | null;
   speed?: 0.25 | 0.5 | 0.75 | 1;
-  testMode?: Lib_Api_ADTPulseAPI_Constructor_InternalConfig['testMode'];
+  testMode?: Lib_Api_Runner_Constructor_InternalConfig['testMode'];
 };
 
 type Tests_Lib_Api_CreateApi_Returns = ADTPulseAPI;
 
-type Tests_Lib_Api_CreateApi_Config = Lib_Api_ADTPulseAPI_Constructor_Config;
+type Tests_Lib_Api_CreateApi_Config = Lib_Api_Runner_Constructor_Config;
 
-type Tests_Lib_Api_CreateApi_InternalConfig = Lib_Api_ADTPulseAPI_Constructor_InternalConfig;
+type Tests_Lib_Api_CreateApi_InternalConfig = Lib_Api_Runner_Constructor_InternalConfig;
 
 type Tests_Lib_Api_ApiCall = (api: ADTPulseAPI) => Promise<unknown>;
 
@@ -212,6 +213,8 @@ async function authenticateApi(signInData = '<a href="?networkid=1234567890"></a
 
 describe('ADTPulseAPI', () => {
   beforeEach(() => {
+    chalk.level = 0;
+
     httpMocks.create.mockClear();
     httpMocks.get.mockReset();
     httpMocks.post.mockReset();

@@ -4,16 +4,16 @@ import CompleteLogo from '../assets/setup-complete-logo.png';
 import { styles } from '../styles/pages/setup-complete.js';
 
 import type {
-  SetupCompleteOnSubmit,
-  SetupCompleteOnSubmitConfig,
-  SetupCompleteOnSubmitConfigs,
-  SetupCompleteOnSubmitGenerateConfigResponse,
-  SetupCompleteOnSubmitReturns,
-  SetupCompleteProps,
-  SetupCompleteProps_Homebridge,
-  SetupCompleteProps_UpdateSensors,
-  SetupCompleteReturns,
-} from '../types/config-ui.d.ts';
+  Pages_SetupComplete_SetupComplete_OnSubmit,
+  Pages_SetupComplete_SetupComplete_OnSubmit_Config,
+  Pages_SetupComplete_SetupComplete_OnSubmit_Configs,
+  Pages_SetupComplete_SetupComplete_OnSubmit_GenerateConfigResponse,
+  Pages_SetupComplete_SetupComplete_OnSubmit_Returns,
+  Pages_SetupComplete_SetupComplete_Props,
+  Pages_SetupComplete_SetupComplete_Props_Homebridge,
+  Pages_SetupComplete_SetupComplete_Props_UpdateSensors,
+  Pages_SetupComplete_SetupComplete_Returns,
+} from '../types/pages/setup-complete.d.ts';
 
 /**
  * Pages - Setup Complete - Setup Complete.
@@ -23,13 +23,13 @@ import type {
  *
  * @constructor
  *
- * @returns {SetupCompleteReturns}
+ * @returns {Pages_SetupComplete_SetupComplete_Returns}
  *
  * @since 1.0.0
  */
-function SetupComplete(props: SetupCompleteProps): SetupCompleteReturns {
-  const homebridge: SetupCompleteProps_Homebridge = props['homebridge'];
-  const updateSensors: SetupCompleteProps_UpdateSensors = props['updateSensors'];
+function SetupComplete(props: Pages_SetupComplete_SetupComplete_Props): Pages_SetupComplete_SetupComplete_Returns {
+  const homebridge: Pages_SetupComplete_SetupComplete_Props_Homebridge = props['homebridge'];
+  const updateSensors: Pages_SetupComplete_SetupComplete_Props_UpdateSensors = props['updateSensors'];
 
   /**
    * Pages - Setup Complete - Setup Complete - On Submit.
@@ -37,11 +37,11 @@ function SetupComplete(props: SetupCompleteProps): SetupCompleteReturns {
    * Generates the finished plugin configuration, writes it back into the
    * Homebridge config, then closes the settings modal to end the setup flow.
    *
-   * @returns {SetupCompleteOnSubmitReturns}
+   * @returns {Pages_SetupComplete_SetupComplete_OnSubmit_Returns}
    *
    * @since 1.0.0
    */
-  const onSubmit: SetupCompleteOnSubmit = async (): SetupCompleteOnSubmitReturns => {
+  const onSubmit: Pages_SetupComplete_SetupComplete_OnSubmit = async (): Pages_SetupComplete_SetupComplete_OnSubmit_Returns => {
     if (homebridge === undefined) {
       return;
     }
@@ -50,9 +50,9 @@ function SetupComplete(props: SetupCompleteProps): SetupCompleteReturns {
     homebridge.showSpinner();
 
     try {
-      const configs: SetupCompleteOnSubmitConfigs = await homebridge.getPluginConfig();
-      const config: SetupCompleteOnSubmitConfig = configs[0] ?? {};
-      const generateConfigResponse: SetupCompleteOnSubmitGenerateConfigResponse = await homebridge.request('/generate-config', {
+      const configs: Pages_SetupComplete_SetupComplete_OnSubmit_Configs = await homebridge.getPluginConfig();
+      const config: Pages_SetupComplete_SetupComplete_OnSubmit_Config = configs[0] ?? {};
+      const generateConfigResponse: Pages_SetupComplete_SetupComplete_OnSubmit_GenerateConfigResponse = await homebridge.request('/generate-config', {
         oldConfig: config,
         updateSensors,
       });

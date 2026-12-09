@@ -7,7 +7,7 @@ import {
   vi,
 } from 'vitest';
 
-import { ADTPulseAuth } from '../../lib/auth.js';
+import { Runner as ADTPulseAuth } from '../../lib/auth.js';
 
 const httpMocks = vi.hoisted(() => ({
   create: vi.fn(() => ({})),

@@ -7,7 +7,7 @@ import {
   vi,
 } from 'vitest';
 
-import { detectReportSink, NtfyReportSink } from '../../lib/report-sink.js';
+import { detectReportSink, Runner as NtfyReportSink } from '../../lib/report-sink.js';
 
 afterEach(() => {
   vi.unstubAllGlobals();

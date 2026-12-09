@@ -4,28 +4,28 @@ import React, { useEffect, useState } from 'react';
 import { styles } from '../styles/components/fingerprint-table.js';
 
 import type {
-  FingerprintTableParsedObject,
-  FingerprintTableParsedObjectState,
-  FingerprintTableProps,
-  FingerprintTableProps_Fingerprint,
-  FingerprintTableRenderTable,
-  FingerprintTableRenderTableData,
-  FingerprintTableRenderTableProperty,
-  FingerprintTableRenderTablePropertyProperties,
-  FingerprintTableRenderTablePropertyProperty,
-  FingerprintTableRenderTablePropertyReturns,
-  FingerprintTableRenderTableReturns,
-  FingerprintTableRenderTableValue,
-  FingerprintTableRenderTableValueItems,
-  FingerprintTableRenderTableValueProperty,
-  FingerprintTableRenderTableValueReturns,
-  FingerprintTableRenderTableValueValue,
-  FingerprintTableReturns,
-  FingerprintTableSetParsedObject,
-  FingerprintTableSetStatus,
-  FingerprintTableStatus,
-  FingerprintTableStatusState,
-} from '../types/config-ui.d.ts';
+  Components_FingerprintTable_FingerprintTable_ParsedObject,
+  Components_FingerprintTable_FingerprintTable_ParsedObjectState,
+  Components_FingerprintTable_FingerprintTable_Props,
+  Components_FingerprintTable_FingerprintTable_Props_Fingerprint,
+  Components_FingerprintTable_FingerprintTable_RenderTable,
+  Components_FingerprintTable_FingerprintTable_RenderTable_Data,
+  Components_FingerprintTable_FingerprintTable_RenderTable_Returns,
+  Components_FingerprintTable_FingerprintTable_RenderTableProperty,
+  Components_FingerprintTable_FingerprintTable_RenderTableProperty_Properties,
+  Components_FingerprintTable_FingerprintTable_RenderTableProperty_Property,
+  Components_FingerprintTable_FingerprintTable_RenderTableProperty_Returns,
+  Components_FingerprintTable_FingerprintTable_RenderTableValue,
+  Components_FingerprintTable_FingerprintTable_RenderTableValue_Items,
+  Components_FingerprintTable_FingerprintTable_RenderTableValue_Property,
+  Components_FingerprintTable_FingerprintTable_RenderTableValue_Returns,
+  Components_FingerprintTable_FingerprintTable_RenderTableValue_Value,
+  Components_FingerprintTable_FingerprintTable_Returns,
+  Components_FingerprintTable_FingerprintTable_SetParsedObject,
+  Components_FingerprintTable_FingerprintTable_SetStatus,
+  Components_FingerprintTable_FingerprintTable_Status,
+  Components_FingerprintTable_FingerprintTable_StatusState,
+} from '../types/components/fingerprint-table.d.ts';
 
 /**
  * Components - Fingerprint Table - Fingerprint Table.
@@ -36,19 +36,19 @@ import type {
  *
  * @constructor
  *
- * @returns {FingerprintTableReturns}
+ * @returns {Components_FingerprintTable_FingerprintTable_Returns}
  *
  * @since 1.0.0
  */
-function FingerprintTable(props: FingerprintTableProps): FingerprintTableReturns {
-  const fingerprint: FingerprintTableProps_Fingerprint = props['fingerprint'];
+function FingerprintTable(props: Components_FingerprintTable_FingerprintTable_Props): Components_FingerprintTable_FingerprintTable_Returns {
+  const fingerprint: Components_FingerprintTable_FingerprintTable_Props_Fingerprint = props['fingerprint'];
 
-  const parsedObjectState: FingerprintTableParsedObjectState = useState<FingerprintTableParsedObject>({});
-  const parsedObject: FingerprintTableParsedObject = parsedObjectState[0];
-  const setParsedObject: FingerprintTableSetParsedObject = parsedObjectState[1];
-  const statusState: FingerprintTableStatusState = useState<FingerprintTableStatus>('loading');
-  const status: FingerprintTableStatus = statusState[0];
-  const setStatus: FingerprintTableSetStatus = statusState[1];
+  const parsedObjectState: Components_FingerprintTable_FingerprintTable_ParsedObjectState = useState<Components_FingerprintTable_FingerprintTable_ParsedObject>({});
+  const parsedObject: Components_FingerprintTable_FingerprintTable_ParsedObject = parsedObjectState[0];
+  const setParsedObject: Components_FingerprintTable_FingerprintTable_SetParsedObject = parsedObjectState[1];
+  const statusState: Components_FingerprintTable_FingerprintTable_StatusState = useState<Components_FingerprintTable_FingerprintTable_Status>('loading');
+  const status: Components_FingerprintTable_FingerprintTable_Status = statusState[0];
+  const setStatus: Components_FingerprintTable_FingerprintTable_SetStatus = statusState[1];
 
   /**
    * Components - Fingerprint Table - Fingerprint Table - Render Table Property.
@@ -56,14 +56,14 @@ function FingerprintTable(props: FingerprintTableProps): FingerprintTableReturns
    * Maps raw fingerprint property keys to human readable labels so the table
    * stays understandable, falling back to the original key when no label exists.
    *
-   * @param {FingerprintTableRenderTablePropertyProperty} property - Property.
+   * @param {Components_FingerprintTable_FingerprintTable_RenderTableProperty_Property} property - Property.
    *
-   * @returns {FingerprintTableRenderTablePropertyReturns}
+   * @returns {Components_FingerprintTable_FingerprintTable_RenderTableProperty_Returns}
    *
    * @since 1.0.0
    */
-  const renderTableProperty: FingerprintTableRenderTableProperty = (property: FingerprintTableRenderTablePropertyProperty): FingerprintTableRenderTablePropertyReturns => {
-    const properties: FingerprintTableRenderTablePropertyProperties = {
+  const renderTableProperty: Components_FingerprintTable_FingerprintTable_RenderTableProperty = (property: Components_FingerprintTable_FingerprintTable_RenderTableProperty_Property): Components_FingerprintTable_FingerprintTable_RenderTableProperty_Returns => {
+    const properties: Components_FingerprintTable_FingerprintTable_RenderTableProperty_Properties = {
       adBlock: 'Blocking Ads',
       addBehavior: 'Add Behaviour Support (IE only)',
       architecture: 'Architecture',
@@ -118,21 +118,21 @@ function FingerprintTable(props: FingerprintTableProps): FingerprintTableReturns
    * Formats raw fingerprint values for display, expanding comma-delimited lists
    * into list groups and translating null and boolean values into friendly text.
    *
-   * @param {FingerprintTableRenderTableValueProperty} property - Property.
-   * @param {FingerprintTableRenderTableValueValue}    value    - Value.
+   * @param {Components_FingerprintTable_FingerprintTable_RenderTableValue_Property} property - Property.
+   * @param {Components_FingerprintTable_FingerprintTable_RenderTableValue_Value}    value    - Value.
    *
-   * @returns {FingerprintTableRenderTableValueReturns}
+   * @returns {Components_FingerprintTable_FingerprintTable_RenderTableValue_Returns}
    *
    * @since 1.0.0
    */
-  const renderTableValue: FingerprintTableRenderTableValue = (property: FingerprintTableRenderTableValueProperty, value: FingerprintTableRenderTableValueValue): FingerprintTableRenderTableValueReturns => {
+  const renderTableValue: Components_FingerprintTable_FingerprintTable_RenderTableValue = (property: Components_FingerprintTable_FingerprintTable_RenderTableValue_Property, value: Components_FingerprintTable_FingerprintTable_RenderTableValue_Value): Components_FingerprintTable_FingerprintTable_RenderTableValue_Returns => {
     if (typeof value === 'string') {
       // If the selected properties have a comma-delimited list.
       if ([
         'fonts',
         'plugins',
       ].includes(property) === true) {
-        const items: FingerprintTableRenderTableValueItems = value.split(',').map((item) => item.trim()).filter((item) => item.length > 0);
+        const items: Components_FingerprintTable_FingerprintTable_RenderTableValue_Items = value.split(',').map((item) => item.trim()).filter((item) => item.length > 0);
 
         return (
           <ul className="list-group">
@@ -172,13 +172,13 @@ function FingerprintTable(props: FingerprintTableProps): FingerprintTableReturns
    * Recursively builds nested tables from the parsed fingerprint object so that
    * deeply nested device details remain organized instead of being shown as JSON.
    *
-   * @param {FingerprintTableRenderTableData} data - Data.
+   * @param {Components_FingerprintTable_FingerprintTable_RenderTable_Data} data - Data.
    *
-   * @returns {FingerprintTableRenderTableReturns}
+   * @returns {Components_FingerprintTable_FingerprintTable_RenderTable_Returns}
    *
    * @since 1.0.0
    */
-  const renderTable: FingerprintTableRenderTable = (data: FingerprintTableRenderTableData): FingerprintTableRenderTableReturns => {
+  const renderTable: Components_FingerprintTable_FingerprintTable_RenderTable = (data: Components_FingerprintTable_FingerprintTable_RenderTable_Data): Components_FingerprintTable_FingerprintTable_RenderTable_Returns => {
     if (typeof data !== 'object' || data === null) {
       return <td>{data}</td>;
     }
@@ -209,7 +209,7 @@ function FingerprintTable(props: FingerprintTableProps): FingerprintTableReturns
 
   useEffect(() => {
     try {
-      const parsedFingerprint: FingerprintTableParsedObject = JSON.parse(atob(fingerprint));
+      const parsedFingerprint: Components_FingerprintTable_FingerprintTable_ParsedObject = JSON.parse(atob(fingerprint));
 
       // Valid fingerprints are always a plain object.
       if (_.isPlainObject(parsedFingerprint) === false) {

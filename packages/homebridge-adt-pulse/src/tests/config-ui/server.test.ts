@@ -54,7 +54,7 @@ vi.mock('@homebridge/plugin-ui-utils', () => ({
 }));
 
 vi.mock('../../lib/auth.js', () => ({
-  ADTPulseAuth: class {
+  Runner: class {
     public async getSensors() {
       const sensors = authHarness.sensorResponses.shift();
 

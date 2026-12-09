@@ -3,10 +3,10 @@ import React from 'react';
 import FingerprintTable from '../components/fingerprint-table';
 
 import type {
-  SettingsFingerprintProps,
-  SettingsFingerprintProps_Fingerprint,
-  SettingsFingerprintReturns,
-} from '../types/config-ui.d.ts';
+  Pages_SettingsFingerprint_SettingsFingerprint_Props,
+  Pages_SettingsFingerprint_SettingsFingerprint_Props_Fingerprint,
+  Pages_SettingsFingerprint_SettingsFingerprint_Returns,
+} from '../types/pages/settings-fingerprint.d.ts';
 
 /**
  * Pages - Settings Fingerprint - Settings Fingerprint.
@@ -17,12 +17,12 @@ import type {
  *
  * @constructor
  *
- * @returns {SettingsFingerprintReturns}
+ * @returns {Pages_SettingsFingerprint_SettingsFingerprint_Returns}
  *
  * @since 1.0.0
  */
-function SettingsFingerprint(props: SettingsFingerprintProps): SettingsFingerprintReturns {
-  const fingerprint: SettingsFingerprintProps_Fingerprint = props['fingerprint'];
+function SettingsFingerprint(props: Pages_SettingsFingerprint_SettingsFingerprint_Props): Pages_SettingsFingerprint_SettingsFingerprint_Returns {
+  const fingerprint: Pages_SettingsFingerprint_SettingsFingerprint_Props_Fingerprint = props['fingerprint'];
 
   if (fingerprint !== '' || import.meta.env.DEV === true) {
     return (

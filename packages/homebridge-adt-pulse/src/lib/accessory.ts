@@ -9,119 +9,119 @@ import {
 } from './utility.js';
 
 import type {
-  Lib_Accessory_ADTPulseAccessory_Accessory,
-  Lib_Accessory_ADTPulseAccessory_Activity,
-  Lib_Accessory_ADTPulseAccessory_Api,
-  Lib_Accessory_ADTPulseAccessory_Characteristic,
-  Lib_Accessory_ADTPulseAccessory_Config,
-  Lib_Accessory_ADTPulseAccessory_Constructor_Accessory,
-  Lib_Accessory_ADTPulseAccessory_Constructor_Api,
-  Lib_Accessory_ADTPulseAccessory_Constructor_Characteristic,
-  Lib_Accessory_ADTPulseAccessory_Constructor_Config,
-  Lib_Accessory_ADTPulseAccessory_Constructor_Context,
-  Lib_Accessory_ADTPulseAccessory_Constructor_Firmware,
-  Lib_Accessory_ADTPulseAccessory_Constructor_Hardware,
-  Lib_Accessory_ADTPulseAccessory_Constructor_Instance,
-  Lib_Accessory_ADTPulseAccessory_Constructor_Log,
-  Lib_Accessory_ADTPulseAccessory_Constructor_Manufacturer,
-  Lib_Accessory_ADTPulseAccessory_Constructor_Model,
-  Lib_Accessory_ADTPulseAccessory_Constructor_Name,
-  Lib_Accessory_ADTPulseAccessory_Constructor_Serial,
-  Lib_Accessory_ADTPulseAccessory_Constructor_Service,
-  Lib_Accessory_ADTPulseAccessory_Constructor_Software,
-  Lib_Accessory_ADTPulseAccessory_Constructor_State,
-  Lib_Accessory_ADTPulseAccessory_Constructor_Type,
-  Lib_Accessory_ADTPulseAccessory_GetPanelCharacteristicValues_ArmValue,
-  Lib_Accessory_ADTPulseAccessory_GetPanelCharacteristicValues_Returns,
-  Lib_Accessory_ADTPulseAccessory_GetPanelStatus_Context,
-  Lib_Accessory_ADTPulseAccessory_GetPanelStatus_HapStatus,
-  Lib_Accessory_ADTPulseAccessory_GetPanelStatus_Id,
-  Lib_Accessory_ADTPulseAccessory_GetPanelStatus_Mode,
-  Lib_Accessory_ADTPulseAccessory_GetPanelStatus_Name,
-  Lib_Accessory_ADTPulseAccessory_GetPanelStatus_PanelStates,
-  Lib_Accessory_ADTPulseAccessory_GetPanelStatus_PanelStatuses,
-  Lib_Accessory_ADTPulseAccessory_GetPanelStatus_Returns,
-  Lib_Accessory_ADTPulseAccessory_GetPanelStatus_Type,
-  Lib_Accessory_ADTPulseAccessory_GetPanelStatus_Uuid,
-  Lib_Accessory_ADTPulseAccessory_GetPanelSwitchStatus_Context,
-  Lib_Accessory_ADTPulseAccessory_GetPanelSwitchStatus_HapStatus,
-  Lib_Accessory_ADTPulseAccessory_GetPanelSwitchStatus_Id,
-  Lib_Accessory_ADTPulseAccessory_GetPanelSwitchStatus_Name,
-  Lib_Accessory_ADTPulseAccessory_GetPanelSwitchStatus_PanelStatuses,
-  Lib_Accessory_ADTPulseAccessory_GetPanelSwitchStatus_Returns,
-  Lib_Accessory_ADTPulseAccessory_GetPanelSwitchStatus_Uuid,
-  Lib_Accessory_ADTPulseAccessory_GetSensorStatus_Context,
-  Lib_Accessory_ADTPulseAccessory_GetSensorStatus_HapStatus,
-  Lib_Accessory_ADTPulseAccessory_GetSensorStatus_Icon,
-  Lib_Accessory_ADTPulseAccessory_GetSensorStatus_Id,
-  Lib_Accessory_ADTPulseAccessory_GetSensorStatus_MatchedSensorStatus,
-  Lib_Accessory_ADTPulseAccessory_GetSensorStatus_Mode,
-  Lib_Accessory_ADTPulseAccessory_GetSensorStatus_Name,
-  Lib_Accessory_ADTPulseAccessory_GetSensorStatus_OriginalName,
-  Lib_Accessory_ADTPulseAccessory_GetSensorStatus_Returns,
-  Lib_Accessory_ADTPulseAccessory_GetSensorStatus_Statuses,
-  Lib_Accessory_ADTPulseAccessory_GetSensorStatus_Type,
-  Lib_Accessory_ADTPulseAccessory_GetSensorStatus_Uuid,
-  Lib_Accessory_ADTPulseAccessory_GetSensorStatus_Zone,
-  Lib_Accessory_ADTPulseAccessory_Instance,
-  Lib_Accessory_ADTPulseAccessory_Log,
-  Lib_Accessory_ADTPulseAccessory_PanelRequestRevision,
-  Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_ArmFrom,
-  Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_ArmTo,
-  Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_CharacteristicValues,
-  Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_ConfirmedArmValue,
-  Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_Context,
-  Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_HapStatus,
-  Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_Id,
-  Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_IsAlarmActive,
-  Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_Name,
-  Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_RequestRevision,
-  Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_ResponseMessage,
-  Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_Result,
-  Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_Returns,
-  Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_TargetValue,
-  Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_Uuid,
-  Lib_Accessory_ADTPulseAccessory_ReconcilePanelStatusFailure_CurrentCharacteristic,
-  Lib_Accessory_ADTPulseAccessory_ReconcilePanelStatusFailure_CurrentValue,
-  Lib_Accessory_ADTPulseAccessory_ReconcilePanelStatusFailure_ErrorMessage,
-  Lib_Accessory_ADTPulseAccessory_ReconcilePanelStatusFailure_HapStatus,
-  Lib_Accessory_ADTPulseAccessory_ReconcilePanelStatusFailure_Returns,
-  Lib_Accessory_ADTPulseAccessory_ReconcilePanelStatusFailure_TargetCharacteristic,
-  Lib_Accessory_ADTPulseAccessory_ReconcilePanelStatusFailure_TargetValue,
-  Lib_Accessory_ADTPulseAccessory_Services,
-  Lib_Accessory_ADTPulseAccessory_SetPanelStatus_Arm,
-  Lib_Accessory_ADTPulseAccessory_SetPanelStatus_BackgroundErrorMessage,
-  Lib_Accessory_ADTPulseAccessory_SetPanelStatus_CondensedPanelStates,
-  Lib_Accessory_ADTPulseAccessory_SetPanelStatus_Context,
-  Lib_Accessory_ADTPulseAccessory_SetPanelStatus_HapStatus,
-  Lib_Accessory_ADTPulseAccessory_SetPanelStatus_Id,
-  Lib_Accessory_ADTPulseAccessory_SetPanelStatus_IsAlarmActive,
-  Lib_Accessory_ADTPulseAccessory_SetPanelStatus_Name,
-  Lib_Accessory_ADTPulseAccessory_SetPanelStatus_PanelStates,
-  Lib_Accessory_ADTPulseAccessory_SetPanelStatus_RequestedCurrentValue,
-  Lib_Accessory_ADTPulseAccessory_SetPanelStatus_Returns,
-  Lib_Accessory_ADTPulseAccessory_SetPanelStatus_Type,
-  Lib_Accessory_ADTPulseAccessory_SetPanelStatus_Uuid,
-  Lib_Accessory_ADTPulseAccessory_SetPanelSwitchStatus_CondensedPanelStates,
-  Lib_Accessory_ADTPulseAccessory_SetPanelSwitchStatus_Context,
-  Lib_Accessory_ADTPulseAccessory_SetPanelSwitchStatus_HapStatus,
-  Lib_Accessory_ADTPulseAccessory_SetPanelSwitchStatus_Id,
-  Lib_Accessory_ADTPulseAccessory_SetPanelSwitchStatus_IsAlarmActive,
-  Lib_Accessory_ADTPulseAccessory_SetPanelSwitchStatus_Name,
-  Lib_Accessory_ADTPulseAccessory_SetPanelSwitchStatus_On,
-  Lib_Accessory_ADTPulseAccessory_SetPanelSwitchStatus_PanelStates,
-  Lib_Accessory_ADTPulseAccessory_SetPanelSwitchStatus_Result,
-  Lib_Accessory_ADTPulseAccessory_SetPanelSwitchStatus_Returns,
-  Lib_Accessory_ADTPulseAccessory_SetPanelSwitchStatus_Type,
-  Lib_Accessory_ADTPulseAccessory_SetPanelSwitchStatus_UnknownArmValue,
-  Lib_Accessory_ADTPulseAccessory_SetPanelSwitchStatus_Uuid,
-  Lib_Accessory_ADTPulseAccessory_State,
-  Lib_Accessory_ADTPulseAccessory_Updater_Context,
-  Lib_Accessory_ADTPulseAccessory_Updater_Id,
-  Lib_Accessory_ADTPulseAccessory_Updater_Name,
-  Lib_Accessory_ADTPulseAccessory_Updater_Returns,
-  Lib_Accessory_ADTPulseAccessory_Updater_Type,
-  Lib_Accessory_ADTPulseAccessory_Updater_Uuid,
+  Lib_Accessory_Runner_Accessory,
+  Lib_Accessory_Runner_Activity,
+  Lib_Accessory_Runner_Api,
+  Lib_Accessory_Runner_Characteristic,
+  Lib_Accessory_Runner_Config,
+  Lib_Accessory_Runner_Constructor_Accessory,
+  Lib_Accessory_Runner_Constructor_Api,
+  Lib_Accessory_Runner_Constructor_Characteristic,
+  Lib_Accessory_Runner_Constructor_Config,
+  Lib_Accessory_Runner_Constructor_Context,
+  Lib_Accessory_Runner_Constructor_Firmware,
+  Lib_Accessory_Runner_Constructor_Hardware,
+  Lib_Accessory_Runner_Constructor_Instance,
+  Lib_Accessory_Runner_Constructor_Log,
+  Lib_Accessory_Runner_Constructor_Manufacturer,
+  Lib_Accessory_Runner_Constructor_Model,
+  Lib_Accessory_Runner_Constructor_Name,
+  Lib_Accessory_Runner_Constructor_Serial,
+  Lib_Accessory_Runner_Constructor_Service,
+  Lib_Accessory_Runner_Constructor_Software,
+  Lib_Accessory_Runner_Constructor_State,
+  Lib_Accessory_Runner_Constructor_Type,
+  Lib_Accessory_Runner_GetPanelCharacteristicValues_ArmValue,
+  Lib_Accessory_Runner_GetPanelCharacteristicValues_Returns,
+  Lib_Accessory_Runner_GetPanelStatus_Context,
+  Lib_Accessory_Runner_GetPanelStatus_HapStatus,
+  Lib_Accessory_Runner_GetPanelStatus_Id,
+  Lib_Accessory_Runner_GetPanelStatus_Mode,
+  Lib_Accessory_Runner_GetPanelStatus_Name,
+  Lib_Accessory_Runner_GetPanelStatus_PanelStates,
+  Lib_Accessory_Runner_GetPanelStatus_PanelStatuses,
+  Lib_Accessory_Runner_GetPanelStatus_Returns,
+  Lib_Accessory_Runner_GetPanelStatus_Type,
+  Lib_Accessory_Runner_GetPanelStatus_Uuid,
+  Lib_Accessory_Runner_GetPanelSwitchStatus_Context,
+  Lib_Accessory_Runner_GetPanelSwitchStatus_HapStatus,
+  Lib_Accessory_Runner_GetPanelSwitchStatus_Id,
+  Lib_Accessory_Runner_GetPanelSwitchStatus_Name,
+  Lib_Accessory_Runner_GetPanelSwitchStatus_PanelStatuses,
+  Lib_Accessory_Runner_GetPanelSwitchStatus_Returns,
+  Lib_Accessory_Runner_GetPanelSwitchStatus_Uuid,
+  Lib_Accessory_Runner_GetSensorStatus_Context,
+  Lib_Accessory_Runner_GetSensorStatus_HapStatus,
+  Lib_Accessory_Runner_GetSensorStatus_Icon,
+  Lib_Accessory_Runner_GetSensorStatus_Id,
+  Lib_Accessory_Runner_GetSensorStatus_MatchedSensorStatus,
+  Lib_Accessory_Runner_GetSensorStatus_Mode,
+  Lib_Accessory_Runner_GetSensorStatus_Name,
+  Lib_Accessory_Runner_GetSensorStatus_OriginalName,
+  Lib_Accessory_Runner_GetSensorStatus_Returns,
+  Lib_Accessory_Runner_GetSensorStatus_Statuses,
+  Lib_Accessory_Runner_GetSensorStatus_Type,
+  Lib_Accessory_Runner_GetSensorStatus_Uuid,
+  Lib_Accessory_Runner_GetSensorStatus_Zone,
+  Lib_Accessory_Runner_Instance,
+  Lib_Accessory_Runner_Log,
+  Lib_Accessory_Runner_PanelRequestRevision,
+  Lib_Accessory_Runner_ProcessPanelStatus_ArmFrom,
+  Lib_Accessory_Runner_ProcessPanelStatus_ArmTo,
+  Lib_Accessory_Runner_ProcessPanelStatus_CharacteristicValues,
+  Lib_Accessory_Runner_ProcessPanelStatus_ConfirmedArmValue,
+  Lib_Accessory_Runner_ProcessPanelStatus_Context,
+  Lib_Accessory_Runner_ProcessPanelStatus_HapStatus,
+  Lib_Accessory_Runner_ProcessPanelStatus_Id,
+  Lib_Accessory_Runner_ProcessPanelStatus_IsAlarmActive,
+  Lib_Accessory_Runner_ProcessPanelStatus_Name,
+  Lib_Accessory_Runner_ProcessPanelStatus_RequestRevision,
+  Lib_Accessory_Runner_ProcessPanelStatus_ResponseMessage,
+  Lib_Accessory_Runner_ProcessPanelStatus_Result,
+  Lib_Accessory_Runner_ProcessPanelStatus_Returns,
+  Lib_Accessory_Runner_ProcessPanelStatus_TargetValue,
+  Lib_Accessory_Runner_ProcessPanelStatus_Uuid,
+  Lib_Accessory_Runner_ReconcilePanelStatusFailure_CurrentCharacteristic,
+  Lib_Accessory_Runner_ReconcilePanelStatusFailure_CurrentValue,
+  Lib_Accessory_Runner_ReconcilePanelStatusFailure_ErrorMessage,
+  Lib_Accessory_Runner_ReconcilePanelStatusFailure_HapStatus,
+  Lib_Accessory_Runner_ReconcilePanelStatusFailure_Returns,
+  Lib_Accessory_Runner_ReconcilePanelStatusFailure_TargetCharacteristic,
+  Lib_Accessory_Runner_ReconcilePanelStatusFailure_TargetValue,
+  Lib_Accessory_Runner_Services,
+  Lib_Accessory_Runner_SetPanelStatus_Arm,
+  Lib_Accessory_Runner_SetPanelStatus_BackgroundErrorMessage,
+  Lib_Accessory_Runner_SetPanelStatus_CondensedPanelStates,
+  Lib_Accessory_Runner_SetPanelStatus_Context,
+  Lib_Accessory_Runner_SetPanelStatus_HapStatus,
+  Lib_Accessory_Runner_SetPanelStatus_Id,
+  Lib_Accessory_Runner_SetPanelStatus_IsAlarmActive,
+  Lib_Accessory_Runner_SetPanelStatus_Name,
+  Lib_Accessory_Runner_SetPanelStatus_PanelStates,
+  Lib_Accessory_Runner_SetPanelStatus_RequestedCurrentValue,
+  Lib_Accessory_Runner_SetPanelStatus_Returns,
+  Lib_Accessory_Runner_SetPanelStatus_Type,
+  Lib_Accessory_Runner_SetPanelStatus_Uuid,
+  Lib_Accessory_Runner_SetPanelSwitchStatus_CondensedPanelStates,
+  Lib_Accessory_Runner_SetPanelSwitchStatus_Context,
+  Lib_Accessory_Runner_SetPanelSwitchStatus_HapStatus,
+  Lib_Accessory_Runner_SetPanelSwitchStatus_Id,
+  Lib_Accessory_Runner_SetPanelSwitchStatus_IsAlarmActive,
+  Lib_Accessory_Runner_SetPanelSwitchStatus_Name,
+  Lib_Accessory_Runner_SetPanelSwitchStatus_On,
+  Lib_Accessory_Runner_SetPanelSwitchStatus_PanelStates,
+  Lib_Accessory_Runner_SetPanelSwitchStatus_Result,
+  Lib_Accessory_Runner_SetPanelSwitchStatus_Returns,
+  Lib_Accessory_Runner_SetPanelSwitchStatus_Type,
+  Lib_Accessory_Runner_SetPanelSwitchStatus_UnknownArmValue,
+  Lib_Accessory_Runner_SetPanelSwitchStatus_Uuid,
+  Lib_Accessory_Runner_State,
+  Lib_Accessory_Runner_Updater_Context,
+  Lib_Accessory_Runner_Updater_Id,
+  Lib_Accessory_Runner_Updater_Name,
+  Lib_Accessory_Runner_Updater_Returns,
+  Lib_Accessory_Runner_Updater_Type,
+  Lib_Accessory_Runner_Updater_Uuid,
 } from '../types/lib/accessory.d.ts';
 
 /**
@@ -132,7 +132,7 @@ import type {
  *
  * @since 1.0.0
  */
-export class ADTPulseAccessory {
+export class Runner {
   /**
    * Lib - Accessory - Accessory.
    *
@@ -143,7 +143,7 @@ export class ADTPulseAccessory {
    *
    * @since 1.0.0
    */
-  readonly #accessory: Lib_Accessory_ADTPulseAccessory_Accessory;
+  readonly #accessory: Lib_Accessory_Runner_Accessory;
 
   /**
    * Lib - Accessory - Activity.
@@ -155,7 +155,7 @@ export class ADTPulseAccessory {
    *
    * @since 3.5.8
    */
-  #activity: Lib_Accessory_ADTPulseAccessory_Activity;
+  #activity: Lib_Accessory_Runner_Activity;
 
   /**
    * Lib - Accessory - Api.
@@ -167,7 +167,7 @@ export class ADTPulseAccessory {
    *
    * @since 1.0.0
    */
-  readonly #api: Lib_Accessory_ADTPulseAccessory_Api;
+  readonly #api: Lib_Accessory_Runner_Api;
 
   /**
    * Lib - Accessory - Characteristic.
@@ -179,7 +179,7 @@ export class ADTPulseAccessory {
    *
    * @since 1.0.0
    */
-  readonly #characteristic: Lib_Accessory_ADTPulseAccessory_Characteristic;
+  readonly #characteristic: Lib_Accessory_Runner_Characteristic;
 
   /**
    * Lib - Accessory - Config.
@@ -191,7 +191,7 @@ export class ADTPulseAccessory {
    *
    * @since 1.0.0
    */
-  readonly #config: Lib_Accessory_ADTPulseAccessory_Config;
+  readonly #config: Lib_Accessory_Runner_Config;
 
   /**
    * Lib - Accessory - Instance.
@@ -203,7 +203,7 @@ export class ADTPulseAccessory {
    *
    * @since 1.0.0
    */
-  readonly #instance: Lib_Accessory_ADTPulseAccessory_Instance;
+  readonly #instance: Lib_Accessory_Runner_Instance;
 
   /**
    * Lib - Accessory - Log.
@@ -215,7 +215,7 @@ export class ADTPulseAccessory {
    *
    * @since 1.0.0
    */
-  readonly #log: Lib_Accessory_ADTPulseAccessory_Log;
+  readonly #log: Lib_Accessory_Runner_Log;
 
   /**
    * Lib - Accessory - Panel Request Revision.
@@ -227,7 +227,7 @@ export class ADTPulseAccessory {
    *
    * @since 3.5.8
    */
-  #panelRequestRevision: Lib_Accessory_ADTPulseAccessory_PanelRequestRevision;
+  #panelRequestRevision: Lib_Accessory_Runner_PanelRequestRevision;
 
   /**
    * Lib - Accessory - Services.
@@ -239,7 +239,7 @@ export class ADTPulseAccessory {
    *
    * @since 1.0.0
    */
-  readonly #services: Lib_Accessory_ADTPulseAccessory_Services;
+  readonly #services: Lib_Accessory_Runner_Services;
 
   /**
    * Lib - Accessory - State.
@@ -251,7 +251,7 @@ export class ADTPulseAccessory {
    *
    * @since 1.0.0
    */
-  readonly #state: Lib_Accessory_ADTPulseAccessory_State;
+  readonly #state: Lib_Accessory_Runner_State;
 
   /**
    * Lib - Accessory - Constructor.
@@ -259,18 +259,18 @@ export class ADTPulseAccessory {
    * Stores the injected dependencies, fills in the accessory information
    * service, and registers the primary service that matches the device type.
    *
-   * @param {Lib_Accessory_ADTPulseAccessory_Constructor_Accessory}      accessory      - Accessory.
-   * @param {Lib_Accessory_ADTPulseAccessory_Constructor_State}          state          - State.
-   * @param {Lib_Accessory_ADTPulseAccessory_Constructor_Config}         config         - Config.
-   * @param {Lib_Accessory_ADTPulseAccessory_Constructor_Instance}       instance       - Instance.
-   * @param {Lib_Accessory_ADTPulseAccessory_Constructor_Service}        service        - Service.
-   * @param {Lib_Accessory_ADTPulseAccessory_Constructor_Characteristic} characteristic - Characteristic.
-   * @param {Lib_Accessory_ADTPulseAccessory_Constructor_Api}            api            - Api.
-   * @param {Lib_Accessory_ADTPulseAccessory_Constructor_Log}            log            - Log.
+   * @param {Lib_Accessory_Runner_Constructor_Accessory}      accessory      - Accessory.
+   * @param {Lib_Accessory_Runner_Constructor_State}          state          - State.
+   * @param {Lib_Accessory_Runner_Constructor_Config}         config         - Config.
+   * @param {Lib_Accessory_Runner_Constructor_Instance}       instance       - Instance.
+   * @param {Lib_Accessory_Runner_Constructor_Service}        service        - Service.
+   * @param {Lib_Accessory_Runner_Constructor_Characteristic} characteristic - Characteristic.
+   * @param {Lib_Accessory_Runner_Constructor_Api}            api            - Api.
+   * @param {Lib_Accessory_Runner_Constructor_Log}            log            - Log.
    *
    * @since 1.0.0
    */
-  public constructor(accessory: Lib_Accessory_ADTPulseAccessory_Constructor_Accessory, state: Lib_Accessory_ADTPulseAccessory_Constructor_State, config: Lib_Accessory_ADTPulseAccessory_Constructor_Config, instance: Lib_Accessory_ADTPulseAccessory_Constructor_Instance, service: Lib_Accessory_ADTPulseAccessory_Constructor_Service, characteristic: Lib_Accessory_ADTPulseAccessory_Constructor_Characteristic, api: Lib_Accessory_ADTPulseAccessory_Constructor_Api, log: Lib_Accessory_ADTPulseAccessory_Constructor_Log) {
+  public constructor(accessory: Lib_Accessory_Runner_Constructor_Accessory, state: Lib_Accessory_Runner_Constructor_State, config: Lib_Accessory_Runner_Constructor_Config, instance: Lib_Accessory_Runner_Constructor_Instance, service: Lib_Accessory_Runner_Constructor_Service, characteristic: Lib_Accessory_Runner_Constructor_Characteristic, api: Lib_Accessory_Runner_Constructor_Api, log: Lib_Accessory_Runner_Constructor_Log) {
     this.#accessory = accessory;
     this.#activity = {
       isBusy: false,
@@ -287,15 +287,15 @@ export class ADTPulseAccessory {
     this.#services = {};
     this.#state = state;
 
-    const context: Lib_Accessory_ADTPulseAccessory_Constructor_Context = this.#accessory['context'];
-    const firmware: Lib_Accessory_ADTPulseAccessory_Constructor_Firmware = context['firmware'];
-    const hardware: Lib_Accessory_ADTPulseAccessory_Constructor_Hardware = context['hardware'];
-    const manufacturer: Lib_Accessory_ADTPulseAccessory_Constructor_Manufacturer = context['manufacturer'];
-    const model: Lib_Accessory_ADTPulseAccessory_Constructor_Model = context['model'];
-    const name: Lib_Accessory_ADTPulseAccessory_Constructor_Name = context['name'];
-    const serial: Lib_Accessory_ADTPulseAccessory_Constructor_Serial = context['serial'];
-    const software: Lib_Accessory_ADTPulseAccessory_Constructor_Software = context['software'];
-    const type: Lib_Accessory_ADTPulseAccessory_Constructor_Type = context['type'];
+    const context: Lib_Accessory_Runner_Constructor_Context = this.#accessory['context'];
+    const firmware: Lib_Accessory_Runner_Constructor_Firmware = context['firmware'];
+    const hardware: Lib_Accessory_Runner_Constructor_Hardware = context['hardware'];
+    const manufacturer: Lib_Accessory_Runner_Constructor_Manufacturer = context['manufacturer'];
+    const model: Lib_Accessory_Runner_Constructor_Model = context['model'];
+    const name: Lib_Accessory_Runner_Constructor_Name = context['name'];
+    const serial: Lib_Accessory_Runner_Constructor_Serial = context['serial'];
+    const software: Lib_Accessory_Runner_Constructor_Software = context['software'];
+    const type: Lib_Accessory_Runner_Constructor_Type = context['type'];
 
     // Set the "AccessoryInformation" service.
     this.#services.Information = this.#accessory.getService(service.AccessoryInformation) ?? this.#accessory.addService(service.AccessoryInformation);
@@ -405,16 +405,16 @@ export class ADTPulseAccessory {
    * Refreshes every characteristic on the accessory from the latest polled
    * state and attaches the setter hooks for panel and panel switch devices.
    *
-   * @returns {Lib_Accessory_ADTPulseAccessory_Updater_Returns}
+   * @returns {Lib_Accessory_Runner_Updater_Returns}
    *
    * @since 1.0.0
    */
-  public updater(): Lib_Accessory_ADTPulseAccessory_Updater_Returns {
-    const context: Lib_Accessory_ADTPulseAccessory_Updater_Context = this.#accessory['context'];
-    const id: Lib_Accessory_ADTPulseAccessory_Updater_Id = context['id'];
-    const name: Lib_Accessory_ADTPulseAccessory_Updater_Name = context['name'];
-    const type: Lib_Accessory_ADTPulseAccessory_Updater_Type = context['type'];
-    const uuid: Lib_Accessory_ADTPulseAccessory_Updater_Uuid = context['uuid'];
+  public updater(): Lib_Accessory_Runner_Updater_Returns {
+    const context: Lib_Accessory_Runner_Updater_Context = this.#accessory['context'];
+    const id: Lib_Accessory_Runner_Updater_Id = context['id'];
+    const name: Lib_Accessory_Runner_Updater_Name = context['name'];
+    const type: Lib_Accessory_Runner_Updater_Type = context['type'];
+    const uuid: Lib_Accessory_Runner_Updater_Uuid = context['uuid'];
 
     // Check for missing services.
     if (this.#services['Primary'] === undefined) {
@@ -601,30 +601,30 @@ export class ADTPulseAccessory {
    * Translates the polled sensor information into the HomeKit characteristic
    * value that matches the requested mode and the accessory's sensor type.
    *
-   * @param {Lib_Accessory_ADTPulseAccessory_GetSensorStatus_Mode} mode - Mode.
+   * @param {Lib_Accessory_Runner_GetSensorStatus_Mode} mode - Mode.
    *
    * @private
    *
-   * @returns {Lib_Accessory_ADTPulseAccessory_GetSensorStatus_Returns}
+   * @returns {Lib_Accessory_Runner_GetSensorStatus_Returns}
    *
    * @since 1.0.0
    */
-  private getSensorStatus(mode: Lib_Accessory_ADTPulseAccessory_GetSensorStatus_Mode): Lib_Accessory_ADTPulseAccessory_GetSensorStatus_Returns {
-    const context: Lib_Accessory_ADTPulseAccessory_GetSensorStatus_Context = this.#accessory['context'];
-    const id: Lib_Accessory_ADTPulseAccessory_GetSensorStatus_Id = context['id'];
-    const name: Lib_Accessory_ADTPulseAccessory_GetSensorStatus_Name = context['name'];
-    const originalName: Lib_Accessory_ADTPulseAccessory_GetSensorStatus_OriginalName = context['originalName'];
-    const type: Lib_Accessory_ADTPulseAccessory_GetSensorStatus_Type = context['type'];
-    const uuid: Lib_Accessory_ADTPulseAccessory_GetSensorStatus_Uuid = context['uuid'];
-    const zone: Lib_Accessory_ADTPulseAccessory_GetSensorStatus_Zone = context['zone'];
+  private getSensorStatus(mode: Lib_Accessory_Runner_GetSensorStatus_Mode): Lib_Accessory_Runner_GetSensorStatus_Returns {
+    const context: Lib_Accessory_Runner_GetSensorStatus_Context = this.#accessory['context'];
+    const id: Lib_Accessory_Runner_GetSensorStatus_Id = context['id'];
+    const name: Lib_Accessory_Runner_GetSensorStatus_Name = context['name'];
+    const originalName: Lib_Accessory_Runner_GetSensorStatus_OriginalName = context['originalName'];
+    const type: Lib_Accessory_Runner_GetSensorStatus_Type = context['type'];
+    const uuid: Lib_Accessory_Runner_GetSensorStatus_Uuid = context['uuid'];
+    const zone: Lib_Accessory_Runner_GetSensorStatus_Zone = context['zone'];
 
-    const matchedSensorStatus: Lib_Accessory_ADTPulseAccessory_GetSensorStatus_MatchedSensorStatus = this.#state['data']['sensorsStatus'].find((sensorStatus) => (
+    const matchedSensorStatus: Lib_Accessory_Runner_GetSensorStatus_MatchedSensorStatus = this.#state['data']['sensorsStatus'].find((sensorStatus) => (
       originalName === sensorStatus['name']
       && zone !== null
       && sensorStatus['zone'] === zone
     ));
 
-    let hapStatus: Lib_Accessory_ADTPulseAccessory_GetSensorStatus_HapStatus = undefined;
+    let hapStatus: Lib_Accessory_Runner_GetSensorStatus_HapStatus = undefined;
 
     // If sensor is not found or sensor type is not supported.
     if (
@@ -641,8 +641,8 @@ export class ADTPulseAccessory {
       return hapStatus;
     }
 
-    const icon: Lib_Accessory_ADTPulseAccessory_GetSensorStatus_Icon = matchedSensorStatus['icon'];
-    const statuses: Lib_Accessory_ADTPulseAccessory_GetSensorStatus_Statuses = matchedSensorStatus['statuses'];
+    const icon: Lib_Accessory_Runner_GetSensorStatus_Icon = matchedSensorStatus['icon'];
+    const statuses: Lib_Accessory_Runner_GetSensorStatus_Statuses = matchedSensorStatus['statuses'];
 
     // Find the state for "Status Active" (optional characteristic).
     if (mode === 'active') {
@@ -844,15 +844,15 @@ export class ADTPulseAccessory {
    * Converts a portal-confirmed arm value into the matching HomeKit current
    * and target values used to reconcile the two security characteristics.
    *
-   * @param {Lib_Accessory_ADTPulseAccessory_GetPanelCharacteristicValues_ArmValue} armValue - Arm value.
+   * @param {Lib_Accessory_Runner_GetPanelCharacteristicValues_ArmValue} armValue - Arm value.
    *
    * @private
    *
-   * @returns {Lib_Accessory_ADTPulseAccessory_GetPanelCharacteristicValues_Returns}
+   * @returns {Lib_Accessory_Runner_GetPanelCharacteristicValues_Returns}
    *
    * @since 3.5.8
    */
-  private getPanelCharacteristicValues(armValue: Lib_Accessory_ADTPulseAccessory_GetPanelCharacteristicValues_ArmValue): Lib_Accessory_ADTPulseAccessory_GetPanelCharacteristicValues_Returns {
+  private getPanelCharacteristicValues(armValue: Lib_Accessory_Runner_GetPanelCharacteristicValues_ArmValue): Lib_Accessory_Runner_GetPanelCharacteristicValues_Returns {
     switch (armValue) {
       case 'away': {
         return {
@@ -898,22 +898,22 @@ export class ADTPulseAccessory {
    * Translates the polled panel state into the HomeKit security system value
    * while keeping accepted targets separate from ADT-confirmed current state.
    *
-   * @param {Lib_Accessory_ADTPulseAccessory_GetPanelStatus_Mode} mode - Mode.
+   * @param {Lib_Accessory_Runner_GetPanelStatus_Mode} mode - Mode.
    *
    * @private
    *
-   * @returns {Lib_Accessory_ADTPulseAccessory_GetPanelStatus_Returns}
+   * @returns {Lib_Accessory_Runner_GetPanelStatus_Returns}
    *
    * @since 3.5.8
    */
-  private getPanelStatus(mode: Lib_Accessory_ADTPulseAccessory_GetPanelStatus_Mode): Lib_Accessory_ADTPulseAccessory_GetPanelStatus_Returns {
-    const context: Lib_Accessory_ADTPulseAccessory_GetPanelStatus_Context = this.#accessory['context'];
-    const id: Lib_Accessory_ADTPulseAccessory_GetPanelStatus_Id = context['id'];
-    const name: Lib_Accessory_ADTPulseAccessory_GetPanelStatus_Name = context['name'];
-    const type: Lib_Accessory_ADTPulseAccessory_GetPanelStatus_Type = context['type'];
-    const uuid: Lib_Accessory_ADTPulseAccessory_GetPanelStatus_Uuid = context['uuid'];
+  private getPanelStatus(mode: Lib_Accessory_Runner_GetPanelStatus_Mode): Lib_Accessory_Runner_GetPanelStatus_Returns {
+    const context: Lib_Accessory_Runner_GetPanelStatus_Context = this.#accessory['context'];
+    const id: Lib_Accessory_Runner_GetPanelStatus_Id = context['id'];
+    const name: Lib_Accessory_Runner_GetPanelStatus_Name = context['name'];
+    const type: Lib_Accessory_Runner_GetPanelStatus_Type = context['type'];
+    const uuid: Lib_Accessory_Runner_GetPanelStatus_Uuid = context['uuid'];
 
-    let hapStatus: Lib_Accessory_ADTPulseAccessory_GetPanelStatus_HapStatus = undefined;
+    let hapStatus: Lib_Accessory_Runner_GetPanelStatus_HapStatus = undefined;
 
     // If device is not a security panel.
     if (type !== 'panel') {
@@ -937,8 +937,8 @@ export class ADTPulseAccessory {
       return hapStatus;
     }
 
-    const panelStates: Lib_Accessory_ADTPulseAccessory_GetPanelStatus_PanelStates = this.#state['data']['panelStatus']['panelStates'];
-    const panelStatuses: Lib_Accessory_ADTPulseAccessory_GetPanelStatus_PanelStatuses = this.#state['data']['panelStatus']['panelStatuses'];
+    const panelStates: Lib_Accessory_Runner_GetPanelStatus_PanelStates = this.#state['data']['panelStatus']['panelStates'];
+    const panelStatuses: Lib_Accessory_Runner_GetPanelStatus_PanelStatuses = this.#state['data']['panelStatus']['panelStatuses'];
 
     // Find the state for "Security System Alarm Type" (optional characteristic).
     if (mode === 'alarmType') {
@@ -1078,17 +1078,17 @@ export class ADTPulseAccessory {
    *
    * @private
    *
-   * @returns {Lib_Accessory_ADTPulseAccessory_GetPanelSwitchStatus_Returns}
+   * @returns {Lib_Accessory_Runner_GetPanelSwitchStatus_Returns}
    *
    * @since 1.0.0
    */
-  private getPanelSwitchStatus(): Lib_Accessory_ADTPulseAccessory_GetPanelSwitchStatus_Returns {
-    const context: Lib_Accessory_ADTPulseAccessory_GetPanelSwitchStatus_Context = this.#accessory['context'];
-    const id: Lib_Accessory_ADTPulseAccessory_GetPanelSwitchStatus_Id = context['id'];
-    const name: Lib_Accessory_ADTPulseAccessory_GetPanelSwitchStatus_Name = context['name'];
-    const uuid: Lib_Accessory_ADTPulseAccessory_GetPanelSwitchStatus_Uuid = context['uuid'];
+  private getPanelSwitchStatus(): Lib_Accessory_Runner_GetPanelSwitchStatus_Returns {
+    const context: Lib_Accessory_Runner_GetPanelSwitchStatus_Context = this.#accessory['context'];
+    const id: Lib_Accessory_Runner_GetPanelSwitchStatus_Id = context['id'];
+    const name: Lib_Accessory_Runner_GetPanelSwitchStatus_Name = context['name'];
+    const uuid: Lib_Accessory_Runner_GetPanelSwitchStatus_Uuid = context['uuid'];
 
-    let hapStatus: Lib_Accessory_ADTPulseAccessory_GetPanelSwitchStatus_HapStatus = undefined;
+    let hapStatus: Lib_Accessory_Runner_GetPanelSwitchStatus_HapStatus = undefined;
 
     // If panel status has not been retrieved yet.
     if (this.#state['data']['panelStatus'] === null || this.#state['data']['panelStatus']['panelStatuses'].length === 0) {
@@ -1099,7 +1099,7 @@ export class ADTPulseAccessory {
       return hapStatus;
     }
 
-    const panelStatuses: Lib_Accessory_ADTPulseAccessory_GetPanelSwitchStatus_PanelStatuses = this.#state['data']['panelStatus']['panelStatuses'];
+    const panelStatuses: Lib_Accessory_Runner_GetPanelSwitchStatus_PanelStatuses = this.#state['data']['panelStatus']['panelStatuses'];
 
     // If system is busy setting the state.
     if (this.#activity['isBusy'] === true && this.#activity['setValue'] !== null) {
@@ -1120,22 +1120,22 @@ export class ADTPulseAccessory {
    * Runs one accepted target against ADT and recursively handles the latest
    * queued target so portal operations remain strictly serialized.
    *
-   * @param {Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_ArmFrom}       armFrom       - Arm from.
-   * @param {Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_IsAlarmActive} isAlarmActive - Is alarm active.
+   * @param {Lib_Accessory_Runner_ProcessPanelStatus_ArmFrom}       armFrom       - Arm from.
+   * @param {Lib_Accessory_Runner_ProcessPanelStatus_IsAlarmActive} isAlarmActive - Is alarm active.
    *
    * @private
    *
-   * @returns {Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_Returns}
+   * @returns {Lib_Accessory_Runner_ProcessPanelStatus_Returns}
    *
    * @since 3.5.8
    */
-  private async processPanelStatus(armFrom: Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_ArmFrom, isAlarmActive: Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_IsAlarmActive): Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_Returns {
-    const context: Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_Context = this.#accessory['context'];
-    const id: Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_Id = context['id'];
-    const name: Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_Name = context['name'];
-    const uuid: Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_Uuid = context['uuid'];
-    const requestRevision: Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_RequestRevision = this.#panelRequestRevision;
-    const targetValue: Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_TargetValue = this.#activity['setTargetValue'];
+  private async processPanelStatus(armFrom: Lib_Accessory_Runner_ProcessPanelStatus_ArmFrom, isAlarmActive: Lib_Accessory_Runner_ProcessPanelStatus_IsAlarmActive): Lib_Accessory_Runner_ProcessPanelStatus_Returns {
+    const context: Lib_Accessory_Runner_ProcessPanelStatus_Context = this.#accessory['context'];
+    const id: Lib_Accessory_Runner_ProcessPanelStatus_Id = context['id'];
+    const name: Lib_Accessory_Runner_ProcessPanelStatus_Name = context['name'];
+    const uuid: Lib_Accessory_Runner_ProcessPanelStatus_Uuid = context['uuid'];
+    const requestRevision: Lib_Accessory_Runner_ProcessPanelStatus_RequestRevision = this.#panelRequestRevision;
+    const targetValue: Lib_Accessory_Runner_ProcessPanelStatus_TargetValue = this.#activity['setTargetValue'];
 
     if (targetValue === null) {
       this.#activity = {
@@ -1148,8 +1148,8 @@ export class ADTPulseAccessory {
       return;
     }
 
-    let armTo: Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_ArmTo = undefined;
-    let hapStatus: Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_HapStatus = undefined;
+    let armTo: Lib_Accessory_Runner_ProcessPanelStatus_ArmTo = undefined;
+    let hapStatus: Lib_Accessory_Runner_ProcessPanelStatus_HapStatus = undefined;
 
     switch (targetValue) {
       case this.#characteristic.SecuritySystemTargetState.AWAY_ARM: {
@@ -1187,9 +1187,9 @@ export class ADTPulseAccessory {
       return;
     }
 
-    const result: Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_Result = await this.#instance.setPanelStatus(armFrom, armTo, isAlarmActive);
-    const confirmedArmValue: Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_ConfirmedArmValue = (result['info'] !== undefined) ? result['info']['confirmedArmValue'] : undefined;
-    let characteristicValues: Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_CharacteristicValues = undefined;
+    const result: Lib_Accessory_Runner_ProcessPanelStatus_Result = await this.#instance.setPanelStatus(armFrom, armTo, isAlarmActive);
+    const confirmedArmValue: Lib_Accessory_Runner_ProcessPanelStatus_ConfirmedArmValue = (result['info'] !== undefined) ? result['info']['confirmedArmValue'] : undefined;
+    let characteristicValues: Lib_Accessory_Runner_ProcessPanelStatus_CharacteristicValues = undefined;
 
     if (confirmedArmValue !== undefined) {
       characteristicValues = this.getPanelCharacteristicValues(confirmedArmValue);
@@ -1221,7 +1221,7 @@ export class ADTPulseAccessory {
       result['success'] === false
     ) {
       hapStatus = new this.#api.hap.HapStatusError(this.#api.hap.HAPStatus.OPERATION_TIMED_OUT);
-      const responseMessage: Lib_Accessory_ADTPulseAccessory_ProcessPanelStatus_ResponseMessage = (result['info'] !== undefined && result['info']['message'] !== undefined) ? result['info']['message'] : 'Unknown ADT response';
+      const responseMessage: Lib_Accessory_Runner_ProcessPanelStatus_ResponseMessage = (result['info'] !== undefined && result['info']['message'] !== undefined) ? result['info']['message'] : 'Unknown ADT response';
 
       this.#log.error(`Attempted to set panel status on ${chalk.underline(name)} (id: ${id}, uuid: ${uuid}) accessory but ADT did not confirm the requested state: ${responseMessage}.`);
 
@@ -1268,22 +1268,22 @@ export class ADTPulseAccessory {
    * Restores the last confirmed values, marks both panel characteristics as
    * errored for HomeKit reads, and clears all queued or in-flight activity.
    *
-   * @param {Lib_Accessory_ADTPulseAccessory_ReconcilePanelStatusFailure_HapStatus} hapStatus - Hap status.
+   * @param {Lib_Accessory_Runner_ReconcilePanelStatusFailure_HapStatus} hapStatus - Hap status.
    *
    * @private
    *
-   * @returns {Lib_Accessory_ADTPulseAccessory_ReconcilePanelStatusFailure_Returns}
+   * @returns {Lib_Accessory_Runner_ReconcilePanelStatusFailure_Returns}
    *
    * @since 3.5.8
    */
-  private reconcilePanelStatusFailure(hapStatus: Lib_Accessory_ADTPulseAccessory_ReconcilePanelStatusFailure_HapStatus): Lib_Accessory_ADTPulseAccessory_ReconcilePanelStatusFailure_Returns {
+  private reconcilePanelStatusFailure(hapStatus: Lib_Accessory_Runner_ReconcilePanelStatusFailure_HapStatus): Lib_Accessory_Runner_ReconcilePanelStatusFailure_Returns {
     try {
-      const currentCharacteristic: Lib_Accessory_ADTPulseAccessory_ReconcilePanelStatusFailure_CurrentCharacteristic = this.#services['Primary']!.getCharacteristic(this.#characteristic.SecuritySystemCurrentState);
-      const targetCharacteristic: Lib_Accessory_ADTPulseAccessory_ReconcilePanelStatusFailure_TargetCharacteristic = this.#services['Primary']!.getCharacteristic(this.#characteristic.SecuritySystemTargetState);
-      const currentValue: Lib_Accessory_ADTPulseAccessory_ReconcilePanelStatusFailure_CurrentValue = this.#activity['setCurrentValue'];
+      const currentCharacteristic: Lib_Accessory_Runner_ReconcilePanelStatusFailure_CurrentCharacteristic = this.#services['Primary']!.getCharacteristic(this.#characteristic.SecuritySystemCurrentState);
+      const targetCharacteristic: Lib_Accessory_Runner_ReconcilePanelStatusFailure_TargetCharacteristic = this.#services['Primary']!.getCharacteristic(this.#characteristic.SecuritySystemTargetState);
+      const currentValue: Lib_Accessory_Runner_ReconcilePanelStatusFailure_CurrentValue = this.#activity['setCurrentValue'];
 
       if (currentValue !== null) {
-        const targetValue: Lib_Accessory_ADTPulseAccessory_ReconcilePanelStatusFailure_TargetValue = convertPanelCharacteristicValue('current-to-target', this.#characteristic, currentValue);
+        const targetValue: Lib_Accessory_Runner_ReconcilePanelStatusFailure_TargetValue = convertPanelCharacteristicValue('current-to-target', this.#characteristic, currentValue);
 
         currentCharacteristic.updateValue(currentValue);
 
@@ -1296,7 +1296,7 @@ export class ADTPulseAccessory {
 
       targetCharacteristic.updateValue(hapStatus);
     } catch (error) {
-      const errorMessage: Lib_Accessory_ADTPulseAccessory_ReconcilePanelStatusFailure_ErrorMessage = (error instanceof Error) ? error.message : 'Unknown error';
+      const errorMessage: Lib_Accessory_Runner_ReconcilePanelStatusFailure_ErrorMessage = (error instanceof Error) ? error.message : 'Unknown error';
 
       this.#log.error(`Failed to reconcile HomeKit panel characteristics after an ADT error: ${errorMessage}.`);
     } finally {
@@ -1317,22 +1317,22 @@ export class ADTPulseAccessory {
    * Validates and accepts a HomeKit target promptly, then starts or updates a
    * serialized background request without treating the target as confirmed.
    *
-   * @param {Lib_Accessory_ADTPulseAccessory_SetPanelStatus_Arm} arm - Arm.
+   * @param {Lib_Accessory_Runner_SetPanelStatus_Arm} arm - Arm.
    *
    * @private
    *
-   * @returns {Lib_Accessory_ADTPulseAccessory_SetPanelStatus_Returns}
+   * @returns {Lib_Accessory_Runner_SetPanelStatus_Returns}
    *
    * @since 3.5.8
    */
-  private async setPanelStatus(arm: Lib_Accessory_ADTPulseAccessory_SetPanelStatus_Arm): Lib_Accessory_ADTPulseAccessory_SetPanelStatus_Returns {
-    const context: Lib_Accessory_ADTPulseAccessory_SetPanelStatus_Context = this.#accessory['context'];
-    const id: Lib_Accessory_ADTPulseAccessory_SetPanelStatus_Id = context['id'];
-    const name: Lib_Accessory_ADTPulseAccessory_SetPanelStatus_Name = context['name'];
-    const type: Lib_Accessory_ADTPulseAccessory_SetPanelStatus_Type = context['type'];
-    const uuid: Lib_Accessory_ADTPulseAccessory_SetPanelStatus_Uuid = context['uuid'];
+  private async setPanelStatus(arm: Lib_Accessory_Runner_SetPanelStatus_Arm): Lib_Accessory_Runner_SetPanelStatus_Returns {
+    const context: Lib_Accessory_Runner_SetPanelStatus_Context = this.#accessory['context'];
+    const id: Lib_Accessory_Runner_SetPanelStatus_Id = context['id'];
+    const name: Lib_Accessory_Runner_SetPanelStatus_Name = context['name'];
+    const type: Lib_Accessory_Runner_SetPanelStatus_Type = context['type'];
+    const uuid: Lib_Accessory_Runner_SetPanelStatus_Uuid = context['uuid'];
 
-    let hapStatus: Lib_Accessory_ADTPulseAccessory_SetPanelStatus_HapStatus = undefined;
+    let hapStatus: Lib_Accessory_Runner_SetPanelStatus_HapStatus = undefined;
 
     // If device is not a security panel.
     if (type !== 'panel') {
@@ -1343,7 +1343,7 @@ export class ADTPulseAccessory {
       throw hapStatus;
     }
 
-    const requestedCurrentValue: Lib_Accessory_ADTPulseAccessory_SetPanelStatus_RequestedCurrentValue = convertPanelCharacteristicValue('target-to-current', this.#characteristic, arm);
+    const requestedCurrentValue: Lib_Accessory_Runner_SetPanelStatus_RequestedCurrentValue = convertPanelCharacteristicValue('target-to-current', this.#characteristic, arm);
 
     // Reject unsupported targets before accepting them as background work.
     if (requestedCurrentValue === undefined) {
@@ -1374,9 +1374,9 @@ export class ADTPulseAccessory {
       throw hapStatus;
     }
 
-    const panelStates: Lib_Accessory_ADTPulseAccessory_SetPanelStatus_PanelStates = this.#state['data']['panelStatus']['panelStates'];
+    const panelStates: Lib_Accessory_Runner_SetPanelStatus_PanelStates = this.#state['data']['panelStatus']['panelStates'];
 
-    const condensedPanelStates: Lib_Accessory_ADTPulseAccessory_SetPanelStatus_CondensedPanelStates = condensePanelStates(this.#characteristic, panelStates);
+    const condensedPanelStates: Lib_Accessory_Runner_SetPanelStatus_CondensedPanelStates = condensePanelStates(this.#characteristic, panelStates);
 
     // If panel status cannot be found or most likely "Status Unavailable".
     if (condensedPanelStates === undefined) {
@@ -1392,7 +1392,7 @@ export class ADTPulseAccessory {
       return;
     }
 
-    const isAlarmActive: Lib_Accessory_ADTPulseAccessory_SetPanelStatus_IsAlarmActive = isPanelAlarmActive(
+    const isAlarmActive: Lib_Accessory_Runner_SetPanelStatus_IsAlarmActive = isPanelAlarmActive(
       this.#state['data']['panelStatus']['panelStatuses'],
       this.#state['data']['armActions'],
       (this.#config !== null) ? this.#config['options'].includes('ignoreSensorProblemStatus') : false,
@@ -1410,7 +1410,7 @@ export class ADTPulseAccessory {
     // begins. Physical state is still updated only after ADT confirms it.
     setImmediate(() => {
       void this.processPanelStatus(condensedPanelStates['armValue'], isAlarmActive).catch((error) => {
-        const backgroundErrorMessage: Lib_Accessory_ADTPulseAccessory_SetPanelStatus_BackgroundErrorMessage = (error instanceof Error) ? error.message : 'Unknown error';
+        const backgroundErrorMessage: Lib_Accessory_Runner_SetPanelStatus_BackgroundErrorMessage = (error instanceof Error) ? error.message : 'Unknown error';
 
         this.#log.error(`Attempted to set panel status on ${chalk.underline(name)} (id: ${id}, uuid: ${uuid}) accessory but the background request failed: ${backgroundErrorMessage}.`);
 
@@ -1431,26 +1431,26 @@ export class ADTPulseAccessory {
    * Allows the panel switch to silence a ringing alarm by sending a disarm
    * request; turning the switch on is rejected since it has no meaning.
    *
-   * @param {Lib_Accessory_ADTPulseAccessory_SetPanelSwitchStatus_On} on - On.
+   * @param {Lib_Accessory_Runner_SetPanelSwitchStatus_On} on - On.
    *
    * @private
    *
-   * @returns {Lib_Accessory_ADTPulseAccessory_SetPanelSwitchStatus_Returns}
+   * @returns {Lib_Accessory_Runner_SetPanelSwitchStatus_Returns}
    *
    * @since 1.0.0
    */
-  private async setPanelSwitchStatus(on: Lib_Accessory_ADTPulseAccessory_SetPanelSwitchStatus_On): Lib_Accessory_ADTPulseAccessory_SetPanelSwitchStatus_Returns {
-    const context: Lib_Accessory_ADTPulseAccessory_SetPanelSwitchStatus_Context = this.#accessory['context'];
-    const id: Lib_Accessory_ADTPulseAccessory_SetPanelSwitchStatus_Id = context['id'];
-    const name: Lib_Accessory_ADTPulseAccessory_SetPanelSwitchStatus_Name = context['name'];
-    const type: Lib_Accessory_ADTPulseAccessory_SetPanelSwitchStatus_Type = context['type'];
-    const uuid: Lib_Accessory_ADTPulseAccessory_SetPanelSwitchStatus_Uuid = context['uuid'];
+  private async setPanelSwitchStatus(on: Lib_Accessory_Runner_SetPanelSwitchStatus_On): Lib_Accessory_Runner_SetPanelSwitchStatus_Returns {
+    const context: Lib_Accessory_Runner_SetPanelSwitchStatus_Context = this.#accessory['context'];
+    const id: Lib_Accessory_Runner_SetPanelSwitchStatus_Id = context['id'];
+    const name: Lib_Accessory_Runner_SetPanelSwitchStatus_Name = context['name'];
+    const type: Lib_Accessory_Runner_SetPanelSwitchStatus_Type = context['type'];
+    const uuid: Lib_Accessory_Runner_SetPanelSwitchStatus_Uuid = context['uuid'];
 
-    let hapStatus: Lib_Accessory_ADTPulseAccessory_SetPanelSwitchStatus_HapStatus = undefined;
-    let result: Lib_Accessory_ADTPulseAccessory_SetPanelSwitchStatus_Result = {
+    let hapStatus: Lib_Accessory_Runner_SetPanelSwitchStatus_HapStatus = undefined;
+    let result: Lib_Accessory_Runner_SetPanelSwitchStatus_Result = {
       success: false,
     };
-    let unknownArmValue: Lib_Accessory_ADTPulseAccessory_SetPanelSwitchStatus_UnknownArmValue = false;
+    let unknownArmValue: Lib_Accessory_Runner_SetPanelSwitchStatus_UnknownArmValue = false;
 
     // If device is not a panel switch.
     if (type !== 'panelSwitch') {
@@ -1479,10 +1479,10 @@ export class ADTPulseAccessory {
       throw hapStatus;
     }
 
-    const panelStates: Lib_Accessory_ADTPulseAccessory_SetPanelSwitchStatus_PanelStates = this.#state['data']['panelStatus']['panelStates'];
+    const panelStates: Lib_Accessory_Runner_SetPanelSwitchStatus_PanelStates = this.#state['data']['panelStatus']['panelStates'];
 
-    const condensedPanelStates: Lib_Accessory_ADTPulseAccessory_SetPanelSwitchStatus_CondensedPanelStates = condensePanelStates(this.#characteristic, panelStates);
-    const isAlarmActive: Lib_Accessory_ADTPulseAccessory_SetPanelSwitchStatus_IsAlarmActive = isPanelAlarmActive(
+    const condensedPanelStates: Lib_Accessory_Runner_SetPanelSwitchStatus_CondensedPanelStates = condensePanelStates(this.#characteristic, panelStates);
+    const isAlarmActive: Lib_Accessory_Runner_SetPanelSwitchStatus_IsAlarmActive = isPanelAlarmActive(
       this.#state['data']['panelStatus']['panelStatuses'],
       this.#state['data']['armActions'],
       (this.#config !== null) ? this.#config['options'].includes('ignoreSensorProblemStatus') : false,

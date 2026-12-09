@@ -20,17 +20,17 @@ import {
   itemPanelStatusStatuses,
 } from './items.js';
 import {
-  characterBackslashDoubleQuote,
-  characterBackslashForwardSlash,
-  characterHtmlLineBreak,
-  characterWhitespace,
-  functionDoSubmit,
-  functionGoToUrl,
-  functionSetArmState,
-  paramSat,
-  textOrbSensorZone,
-  textOrbTextSummarySections,
-  textSyncCode,
+  LIB_REGEX_PATTERN_CHARACTER_BACKSLASH_DOUBLE_QUOTE,
+  LIB_REGEX_PATTERN_CHARACTER_BACKSLASH_FORWARD_SLASH,
+  LIB_REGEX_PATTERN_CHARACTER_HTML_LINE_BREAK,
+  LIB_REGEX_PATTERN_CHARACTER_WHITESPACE,
+  LIB_REGEX_PATTERN_FUNCTION_DO_SUBMIT,
+  LIB_REGEX_PATTERN_FUNCTION_GO_TO_URL,
+  LIB_REGEX_PATTERN_FUNCTION_SET_ARM_STATE,
+  LIB_REGEX_PATTERN_PARAM_SAT,
+  LIB_REGEX_PATTERN_TEXT_ORB_SENSOR_ZONE,
+  LIB_REGEX_PATTERN_TEXT_ORB_TEXT_SUMMARY_SECTIONS,
+  LIB_REGEX_PATTERN_TEXT_SYNC_CODE,
 } from './regex.js';
 import { defaultReleaseSource } from './release-source.js';
 
@@ -287,7 +287,7 @@ export function createTrustedDeviceName(instanceName: Lib_Utility_CreateTrustedD
  * @since 1.0.0
  */
 export function clearHtmlLineBreak(data: Lib_Utility_ClearHtmlLineBreak_Data): Lib_Utility_ClearHtmlLineBreak_Returns {
-  return data.replace(new RegExp(characterHtmlLineBreak, 'g'), ' ').trim();
+  return data.replace(new RegExp(LIB_REGEX_PATTERN_CHARACTER_HTML_LINE_BREAK, 'g'), ' ').trim();
 }
 
 /**
@@ -303,7 +303,7 @@ export function clearHtmlLineBreak(data: Lib_Utility_ClearHtmlLineBreak_Data): L
  * @since 1.0.0
  */
 export function clearWhitespace(data: Lib_Utility_ClearWhitespace_Data): Lib_Utility_ClearWhitespace_Returns {
-  return data.replace(new RegExp(characterWhitespace, 'g'), ' ').trim();
+  return data.replace(new RegExp(LIB_REGEX_PATTERN_CHARACTER_WHITESPACE, 'g'), ' ').trim();
 }
 
 /**
@@ -622,7 +622,7 @@ export function fetchMissingSatCode(response: Lib_Utility_FetchMissingSatCode_Re
   }
 
   // Find the sat code.
-  const satCode: Lib_Utility_FetchMissingSatCode_SatCode = response.data.match(paramSat);
+  const satCode: Lib_Utility_FetchMissingSatCode_SatCode = response.data.match(LIB_REGEX_PATTERN_PARAM_SAT);
 
   /**
    * Original matches for the sat code.
@@ -1155,7 +1155,7 @@ export async function isPluginOutdated(): Lib_Utility_IsPluginOutdated_Returns {
  * @since 1.0.0
  */
 export function isPortalSyncCode(syncCode: Lib_Utility_IsPortalSyncCode_SyncCode): syncCode is Lib_Utility_IsPortalSyncCode_TypeGuard {
-  return textSyncCode.test(syncCode);
+  return LIB_REGEX_PATTERN_TEXT_SYNC_CODE.test(syncCode);
 }
 
 /**
@@ -1352,15 +1352,15 @@ export function parseDoSubmitHandlers(elements: Lib_Utility_ParseDoSubmitHandler
     const onClick: Lib_Utility_ParseDoSubmitHandlers_OnClick = element.getAttribute('onclick');
 
     // None of the force arm buttons are disabled, so if "onClick" is null, this button is useless.
-    if (onClick === null || functionDoSubmit.test(onClick) === false) {
+    if (onClick === null || LIB_REGEX_PATTERN_FUNCTION_DO_SUBMIT.test(onClick) === false) {
       return;
     }
 
-    const relativeUrl: Lib_Utility_ParseDoSubmitHandlers_RelativeUrl = onClick.replace(functionDoSubmit, '$1') as Lib_Utility_ParseDoSubmitHandlers_RelativeUrl;
-    const urlParamsSat: Lib_Utility_ParseDoSubmitHandlers_UrlParamsSat = onClick.replace(functionDoSubmit, '$2');
-    const urlParamsHref: Lib_Utility_ParseDoSubmitHandlers_UrlParamsHref = onClick.replace(functionDoSubmit, '$3').replace(new RegExp(characterBackslashForwardSlash, 'g'), '/') as Lib_Utility_ParseDoSubmitHandlers_UrlParamsHref;
-    const urlParamsArmState: Lib_Utility_ParseDoSubmitHandlers_UrlParamsArmState = onClick.replace(functionDoSubmit, '$5') as Lib_Utility_ParseDoSubmitHandlers_UrlParamsArmState;
-    const urlParamsArm: Lib_Utility_ParseDoSubmitHandlers_UrlParamsArm = onClick.replace(functionDoSubmit, '$6') as Lib_Utility_ParseDoSubmitHandlers_UrlParamsArm;
+    const relativeUrl: Lib_Utility_ParseDoSubmitHandlers_RelativeUrl = onClick.replace(LIB_REGEX_PATTERN_FUNCTION_DO_SUBMIT, '$1') as Lib_Utility_ParseDoSubmitHandlers_RelativeUrl;
+    const urlParamsSat: Lib_Utility_ParseDoSubmitHandlers_UrlParamsSat = onClick.replace(LIB_REGEX_PATTERN_FUNCTION_DO_SUBMIT, '$2');
+    const urlParamsHref: Lib_Utility_ParseDoSubmitHandlers_UrlParamsHref = onClick.replace(LIB_REGEX_PATTERN_FUNCTION_DO_SUBMIT, '$3').replace(new RegExp(LIB_REGEX_PATTERN_CHARACTER_BACKSLASH_FORWARD_SLASH, 'g'), '/') as Lib_Utility_ParseDoSubmitHandlers_UrlParamsHref;
+    const urlParamsArmState: Lib_Utility_ParseDoSubmitHandlers_UrlParamsArmState = onClick.replace(LIB_REGEX_PATTERN_FUNCTION_DO_SUBMIT, '$5') as Lib_Utility_ParseDoSubmitHandlers_UrlParamsArmState;
+    const urlParamsArm: Lib_Utility_ParseDoSubmitHandlers_UrlParamsArm = onClick.replace(LIB_REGEX_PATTERN_FUNCTION_DO_SUBMIT, '$6') as Lib_Utility_ParseDoSubmitHandlers_UrlParamsArm;
 
     handlers.push({
       relativeUrl,
@@ -1488,7 +1488,7 @@ export function parseOrbSensors(elements: Lib_Utility_ParseOrbSensors_Elements):
       ) {
         const cleanedIcon: Lib_Utility_ParseOrbSensors_CleanedIcon = clearWhitespace(canvasIcon) as Lib_Utility_ParseOrbSensors_CleanedIcon;
         const cleanedName: Lib_Utility_ParseOrbSensors_CleanedName = clearWhitespace(nameText);
-        const cleanedZone: Lib_Utility_ParseOrbSensors_CleanedZone = Number(clearWhitespace(zoneText).replace(textOrbSensorZone, '$2'));
+        const cleanedZone: Lib_Utility_ParseOrbSensors_CleanedZone = Number(clearWhitespace(zoneText).replace(LIB_REGEX_PATTERN_TEXT_ORB_SENSOR_ZONE, '$2'));
         const cleanedStatuses: Lib_Utility_ParseOrbSensors_CleanedStatuses = clearWhitespace(statusText).split(', ') as Lib_Utility_ParseOrbSensors_CleanedStatuses;
 
         /**
@@ -1548,7 +1548,7 @@ export function parseOrbTextSummary(element: Lib_Utility_ParseOrbTextSummary_Ele
   }
 
   const cleanedNode: Lib_Utility_ParseOrbTextSummary_CleanedNode = clearWhitespace(element.textContent);
-  const rawSections: Lib_Utility_ParseOrbTextSummary_RawSections = cleanedNode.split(textOrbTextSummarySections).filter(Boolean).map((section) => section.split(', '));
+  const rawSections: Lib_Utility_ParseOrbTextSummary_RawSections = cleanedNode.split(LIB_REGEX_PATTERN_TEXT_ORB_TEXT_SUMMARY_SECTIONS).filter(Boolean).map((section) => section.split(', '));
   const finalParsed: Lib_Utility_ParseOrbTextSummary_FinalParsed = {
     panelStates: [],
     panelStatuses: [],
@@ -1631,19 +1631,19 @@ export function parseOrbSecurityButtons(elements: Lib_Utility_ParseOrbSecurityBu
     if (
       disabled === null
       && onClick !== null
-      && functionSetArmState.test(onClick) === true
+      && LIB_REGEX_PATTERN_FUNCTION_SET_ARM_STATE.test(onClick) === true
     ) {
       const readyButtonText: Lib_Utility_ParseOrbSecurityButtons_ReadyButtonText = value as Lib_Utility_ParseOrbSecurityButtons_ReadyButtonText;
 
-      const relativeUrl: Lib_Utility_ParseOrbSecurityButtons_RelativeUrl = onClick.replace(functionSetArmState, '$1') as Lib_Utility_ParseOrbSecurityButtons_RelativeUrl;
-      const loadingText: Lib_Utility_ParseOrbSecurityButtons_LoadingText = onClick.replace(functionSetArmState, '$2') as Lib_Utility_ParseOrbSecurityButtons_LoadingText;
-      const buttonIndex: Lib_Utility_ParseOrbSecurityButtons_ButtonIndex = Number(onClick.replace(functionSetArmState, '$3'));
-      const totalButtons: Lib_Utility_ParseOrbSecurityButtons_TotalButtons = Number(onClick.replace(functionSetArmState, '$4'));
-      const changeAccessCode: Lib_Utility_ParseOrbSecurityButtons_ChangeAccessCode = onClick.replace(functionSetArmState, '$5') === 'true';
-      const urlParamsHref: Lib_Utility_ParseOrbSecurityButtons_UrlParamsHref = onClick.replace(functionSetArmState, '$6') as Lib_Utility_ParseOrbSecurityButtons_UrlParamsHref;
-      const urlParamsArmState: Lib_Utility_ParseOrbSecurityButtons_UrlParamsArmState = onClick.replace(functionSetArmState, '$7') as Lib_Utility_ParseOrbSecurityButtons_UrlParamsArmState;
-      const urlParamsArm: Lib_Utility_ParseOrbSecurityButtons_UrlParamsArm = onClick.replace(functionSetArmState, '$8') as Lib_Utility_ParseOrbSecurityButtons_UrlParamsArm;
-      const urlParamsSat: Lib_Utility_ParseOrbSecurityButtons_UrlParamsSat = onClick.replace(functionSetArmState, '$9');
+      const relativeUrl: Lib_Utility_ParseOrbSecurityButtons_RelativeUrl = onClick.replace(LIB_REGEX_PATTERN_FUNCTION_SET_ARM_STATE, '$1') as Lib_Utility_ParseOrbSecurityButtons_RelativeUrl;
+      const loadingText: Lib_Utility_ParseOrbSecurityButtons_LoadingText = onClick.replace(LIB_REGEX_PATTERN_FUNCTION_SET_ARM_STATE, '$2') as Lib_Utility_ParseOrbSecurityButtons_LoadingText;
+      const buttonIndex: Lib_Utility_ParseOrbSecurityButtons_ButtonIndex = Number(onClick.replace(LIB_REGEX_PATTERN_FUNCTION_SET_ARM_STATE, '$3'));
+      const totalButtons: Lib_Utility_ParseOrbSecurityButtons_TotalButtons = Number(onClick.replace(LIB_REGEX_PATTERN_FUNCTION_SET_ARM_STATE, '$4'));
+      const changeAccessCode: Lib_Utility_ParseOrbSecurityButtons_ChangeAccessCode = onClick.replace(LIB_REGEX_PATTERN_FUNCTION_SET_ARM_STATE, '$5') === 'true';
+      const urlParamsHref: Lib_Utility_ParseOrbSecurityButtons_UrlParamsHref = onClick.replace(LIB_REGEX_PATTERN_FUNCTION_SET_ARM_STATE, '$6') as Lib_Utility_ParseOrbSecurityButtons_UrlParamsHref;
+      const urlParamsArmState: Lib_Utility_ParseOrbSecurityButtons_UrlParamsArmState = onClick.replace(LIB_REGEX_PATTERN_FUNCTION_SET_ARM_STATE, '$7') as Lib_Utility_ParseOrbSecurityButtons_UrlParamsArmState;
+      const urlParamsArm: Lib_Utility_ParseOrbSecurityButtons_UrlParamsArm = onClick.replace(LIB_REGEX_PATTERN_FUNCTION_SET_ARM_STATE, '$8') as Lib_Utility_ParseOrbSecurityButtons_UrlParamsArm;
+      const urlParamsSat: Lib_Utility_ParseOrbSecurityButtons_UrlParamsSat = onClick.replace(LIB_REGEX_PATTERN_FUNCTION_SET_ARM_STATE, '$9');
 
       buttons.push({
         buttonDisabled: false,
@@ -1714,7 +1714,7 @@ export function parseSensorsTable(type: Lib_Utility_ParseSensorsTable_Type, elem
         && zone !== null
         && deviceType !== null
       ) {
-        const deviceId: Lib_Utility_ParseSensorsTable_DeviceId = onclick.replace(functionGoToUrl, '$1');
+        const deviceId: Lib_Utility_ParseSensorsTable_DeviceId = onclick.replace(LIB_REGEX_PATTERN_FUNCTION_GO_TO_URL, '$1');
         const iconTitle: Lib_Utility_ParseSensorsTable_IconTitle = icon.getAttribute('title');
         const nameText: Lib_Utility_ParseSensorsTable_NameText = name.textContent;
         const zoneText: Lib_Utility_ParseSensorsTable_ZoneText = zone.textContent;
@@ -1931,7 +1931,7 @@ export function stackTracer(type: Lib_Utility_StackTracer_Type, error: Lib_Utili
     }
 
     case 'zod-error': {
-      stringError = JSON.stringify(error, null, 2).replace(new RegExp(characterBackslashDoubleQuote, 'g'), '\'');
+      stringError = JSON.stringify(error, null, 2).replace(new RegExp(LIB_REGEX_PATTERN_CHARACTER_BACKSLASH_DOUBLE_QUOTE, 'g'), '\'');
       break;
     }
 

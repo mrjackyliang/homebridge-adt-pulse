@@ -78,7 +78,9 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
 
 ### Non-Root User
 
-Always switch to a non-root user before `CMD`/`ENTRYPOINT`. Create the user if the base image doesn't provide one.
+Images built with Nova's s6 packaging start as root so init scripts can prepare the container, then run every service as the `PUID`/`PGID` user. Both default to `1000` when unset or empty, and must be whole numbers from 1 to 60000. Do not add a `USER` instruction to these images.
+
+All other images switch to a non-root user before `CMD`/`ENTRYPOINT`. Create the user if the base image doesn't provide one.
 
 ```dockerfile
 # GOOD — official Node image includes "node" user

@@ -9,10 +9,10 @@ import { JSDOM } from 'jsdom';
 import { z } from 'zod';
 
 import {
-  browserVersion,
-  operaArchiveVersion,
-  operaChromiumVersion,
-  operaStableTitle,
+  LIB_REGEX_PATTERN_BROWSER_VERSION,
+  LIB_REGEX_PATTERN_OPERA_ARCHIVE_VERSION,
+  LIB_REGEX_PATTERN_OPERA_CHROMIUM_VERSION,
+  LIB_REGEX_PATTERN_OPERA_STABLE_TITLE,
 } from './regex.js';
 import { defaultReleaseSource } from './release-source.js';
 
@@ -80,8 +80,8 @@ const releaseSchema = z.object({
     'firefox',
     'opera',
   ]),
-  version: z.string().regex(browserVersion),
-  chromiumVersion: z.string().regex(browserVersion).optional(),
+  version: z.string().regex(LIB_REGEX_PATTERN_BROWSER_VERSION),
+  chromiumVersion: z.string().regex(LIB_REGEX_PATTERN_BROWSER_VERSION).optional(),
 });
 
 /**
@@ -221,7 +221,7 @@ export async function fetchStableBrowserRelease(browser: Lib_BrowserReleases_Fet
       .flatMap((product) => product['Releases'])
       .filter((release) => release['Platform'] === 'Windows' && release['Architecture'] === 'x64')
       .map((release) => release['ProductVersion'])
-      .filter((version) => browserVersion.test(version))
+      .filter((version) => LIB_REGEX_PATTERN_BROWSER_VERSION.test(version))
       .sort((left, right) => right.localeCompare(left, undefined, { numeric: true }));
 
     if (stable[0] === undefined) {
@@ -240,7 +240,7 @@ export async function fetchStableBrowserRelease(browser: Lib_BrowserReleases_Fet
   const firstItem: Lib_BrowserReleases_FetchStableBrowserRelease_FirstItem = items[0];
   const firstTitle: Lib_BrowserReleases_FetchStableBrowserRelease_FirstTitle = (firstItem === undefined) ? null : firstItem.querySelector('title');
   const currentTitle: Lib_BrowserReleases_FetchStableBrowserRelease_CurrentTitle = (firstTitle === null) ? '' : firstTitle.textContent ?? '';
-  const currentMatch: Lib_BrowserReleases_FetchStableBrowserRelease_CurrentMatch = operaStableTitle.exec(currentTitle);
+  const currentMatch: Lib_BrowserReleases_FetchStableBrowserRelease_CurrentMatch = LIB_REGEX_PATTERN_OPERA_STABLE_TITLE.exec(currentTitle);
   const currentVersion: Lib_BrowserReleases_FetchStableBrowserRelease_CurrentVersion = (currentMatch === null) ? undefined : currentMatch[1];
   const currentMajor: Lib_BrowserReleases_FetchStableBrowserRelease_CurrentMajor = (currentVersion === undefined) ? undefined : currentVersion.split('.')[0];
 
@@ -251,13 +251,13 @@ export async function fetchStableBrowserRelease(browser: Lib_BrowserReleases_Fet
   const currentPost: Lib_BrowserReleases_FetchStableBrowserRelease_CurrentPost = items.find((item) => {
     const titleElement: Lib_BrowserReleases_FetchStableBrowserRelease_TitleElement = item.querySelector('title');
     const title: Lib_BrowserReleases_FetchStableBrowserRelease_Title = (titleElement === null) ? '' : titleElement.textContent ?? '';
-    const titleMatch: Lib_BrowserReleases_FetchStableBrowserRelease_TitleMatch = operaStableTitle.exec(title);
+    const titleMatch: Lib_BrowserReleases_FetchStableBrowserRelease_TitleMatch = LIB_REGEX_PATTERN_OPERA_STABLE_TITLE.exec(title);
     const version: Lib_BrowserReleases_FetchStableBrowserRelease_Version = (titleMatch === null) ? undefined : titleMatch[1];
     const major: Lib_BrowserReleases_FetchStableBrowserRelease_Major = (version === undefined) ? undefined : version.split('.')[0];
 
-    return major === currentMajor && operaChromiumVersion.test(item.textContent ?? '');
+    return major === currentMajor && LIB_REGEX_PATTERN_OPERA_CHROMIUM_VERSION.test(item.textContent ?? '');
   });
-  const chromiumMatch: Lib_BrowserReleases_FetchStableBrowserRelease_ChromiumMatch = operaChromiumVersion.exec((currentPost === undefined) ? '' : currentPost.textContent ?? '');
+  const chromiumMatch: Lib_BrowserReleases_FetchStableBrowserRelease_ChromiumMatch = LIB_REGEX_PATTERN_OPERA_CHROMIUM_VERSION.exec((currentPost === undefined) ? '' : currentPost.textContent ?? '');
   const chromiumVersion: Lib_BrowserReleases_FetchStableBrowserRelease_ChromiumVersion = (chromiumMatch === null) ? undefined : chromiumMatch[1];
 
   if (chromiumVersion === undefined) {
@@ -273,7 +273,7 @@ export async function fetchStableBrowserRelease(browser: Lib_BrowserReleases_Fet
   const archive: Lib_BrowserReleases_FetchStableBrowserRelease_Archive = new JSDOM(archiveResponse['body']).window.document;
   const versions: Lib_BrowserReleases_FetchStableBrowserRelease_Versions = Array.from(archive.querySelectorAll('a'))
     .flatMap((link) => {
-      const archiveMatch: Lib_BrowserReleases_FetchStableBrowserRelease_ArchiveMatch = operaArchiveVersion.exec(link.getAttribute('href') ?? '');
+      const archiveMatch: Lib_BrowserReleases_FetchStableBrowserRelease_ArchiveMatch = LIB_REGEX_PATTERN_OPERA_ARCHIVE_VERSION.exec(link.getAttribute('href') ?? '');
 
       return (archiveMatch === null || archiveMatch[1] === undefined) ? [] : [archiveMatch[1]];
     })

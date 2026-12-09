@@ -6,14 +6,14 @@ import SettingsClassic from './pages/settings-classic';
 import Setup from './pages/setup';
 
 import type {
-  RouterConfigs,
-  RouterProps,
-  RouterProps_Homebridge,
-  RouterReturns,
-  RouterSetView,
-  RouterView,
-  RouterViewState,
-} from './types/config-ui.d.ts';
+  Router_Router_Configs,
+  Router_Router_Props,
+  Router_Router_Props_Homebridge,
+  Router_Router_Returns,
+  Router_Router_SetView,
+  Router_Router_View,
+  Router_Router_ViewState,
+} from './types/router.d.ts';
 
 /**
  * Router - Router.
@@ -24,16 +24,16 @@ import type {
  *
  * @constructor
  *
- * @returns {RouterReturns}
+ * @returns {Router_Router_Returns}
  *
  * @since 1.0.0
  */
-function Router(props: RouterProps): RouterReturns {
-  const homebridge: RouterProps_Homebridge = props['homebridge'];
+function Router(props: Router_Router_Props): Router_Router_Returns {
+  const homebridge: Router_Router_Props_Homebridge = props['homebridge'];
 
-  const viewState: RouterViewState = useState<RouterView>();
-  const view: RouterView = viewState[0];
-  const setView: RouterSetView = viewState[1];
+  const viewState: Router_Router_ViewState = useState<Router_Router_View>();
+  const view: Router_Router_View = viewState[0];
+  const setView: Router_Router_SetView = viewState[1];
 
   useEffect(() => {
     (async () => {
@@ -41,7 +41,7 @@ function Router(props: RouterProps): RouterReturns {
         return;
       }
 
-      const configs: RouterConfigs = await homebridge.getPluginConfig();
+      const configs: Router_Router_Configs = await homebridge.getPluginConfig();
 
       // If plugin is not configured, show the setup screen.
       if (configs.length === 0) {

@@ -5,22 +5,22 @@ import { Controller, useForm } from 'react-hook-form';
 import { configUiRequestCode } from '../../../../packages/homebridge-adt-pulse/src/lib/schema';
 
 import type {
-  SetupRequestCodeControl,
-  SetupRequestCodeForm,
-  SetupRequestCodeFormState,
-  SetupRequestCodeHandleSubmit,
-  SetupRequestCodeOnFormSubmit,
-  SetupRequestCodeOnFormSubmitRequestCodeResponse,
-  SetupRequestCodeOnFormSubmitReturns,
-  SetupRequestCodeOnFormSubmitSelectedMethod,
-  SetupRequestCodeOnFormSubmitValues,
-  SetupRequestCodeProps,
-  SetupRequestCodeProps_AvailableMethods,
-  SetupRequestCodeProps_Homebridge,
-  SetupRequestCodeProps_SetCurrentPage,
-  SetupRequestCodeProps_SetSelectedMethod,
-  SetupRequestCodeReturns,
-} from '../types/config-ui.d.ts';
+  Pages_SetupRequestCode_SetupRequestCode_Control,
+  Pages_SetupRequestCode_SetupRequestCode_Form,
+  Pages_SetupRequestCode_SetupRequestCode_FormState,
+  Pages_SetupRequestCode_SetupRequestCode_HandleSubmit,
+  Pages_SetupRequestCode_SetupRequestCode_OnFormSubmit,
+  Pages_SetupRequestCode_SetupRequestCode_OnFormSubmit_RequestCodeResponse,
+  Pages_SetupRequestCode_SetupRequestCode_OnFormSubmit_Returns,
+  Pages_SetupRequestCode_SetupRequestCode_OnFormSubmit_SelectedMethod,
+  Pages_SetupRequestCode_SetupRequestCode_OnFormSubmit_Values,
+  Pages_SetupRequestCode_SetupRequestCode_Props,
+  Pages_SetupRequestCode_SetupRequestCode_Props_AvailableMethods,
+  Pages_SetupRequestCode_SetupRequestCode_Props_Homebridge,
+  Pages_SetupRequestCode_SetupRequestCode_Props_SetCurrentPage,
+  Pages_SetupRequestCode_SetupRequestCode_Props_SetSelectedMethod,
+  Pages_SetupRequestCode_SetupRequestCode_Returns,
+} from '../types/pages/setup-request-code.d.ts';
 
 /**
  * Pages - Setup Request Code - Setup Request Code.
@@ -30,17 +30,17 @@ import type {
  *
  * @constructor
  *
- * @returns {SetupRequestCodeReturns}
+ * @returns {Pages_SetupRequestCode_SetupRequestCode_Returns}
  *
  * @since 1.0.0
  */
-function SetupRequestCode(props: SetupRequestCodeProps): SetupRequestCodeReturns {
-  const availableMethods: SetupRequestCodeProps_AvailableMethods = props['availableMethods'];
-  const homebridge: SetupRequestCodeProps_Homebridge = props['homebridge'];
-  const setCurrentPage: SetupRequestCodeProps_SetCurrentPage = props['setCurrentPage'];
-  const setSelectedMethod: SetupRequestCodeProps_SetSelectedMethod = props['setSelectedMethod'];
+function SetupRequestCode(props: Pages_SetupRequestCode_SetupRequestCode_Props): Pages_SetupRequestCode_SetupRequestCode_Returns {
+  const availableMethods: Pages_SetupRequestCode_SetupRequestCode_Props_AvailableMethods = props['availableMethods'];
+  const homebridge: Pages_SetupRequestCode_SetupRequestCode_Props_Homebridge = props['homebridge'];
+  const setCurrentPage: Pages_SetupRequestCode_SetupRequestCode_Props_SetCurrentPage = props['setCurrentPage'];
+  const setSelectedMethod: Pages_SetupRequestCode_SetupRequestCode_Props_SetSelectedMethod = props['setSelectedMethod'];
 
-  const form: SetupRequestCodeForm = useForm({
+  const form: Pages_SetupRequestCode_SetupRequestCode_Form = useForm({
     mode: 'onTouched',
     defaultValues: {
       methodId: '',
@@ -48,9 +48,9 @@ function SetupRequestCode(props: SetupRequestCodeProps): SetupRequestCodeReturns
 
     resolver: zodResolver(configUiRequestCode),
   });
-  const control: SetupRequestCodeControl = form.control;
-  const formState: SetupRequestCodeFormState = form.formState;
-  const handleSubmit: SetupRequestCodeHandleSubmit = form.handleSubmit;
+  const control: Pages_SetupRequestCode_SetupRequestCode_Control = form.control;
+  const formState: Pages_SetupRequestCode_SetupRequestCode_FormState = form.formState;
+  const handleSubmit: Pages_SetupRequestCode_SetupRequestCode_HandleSubmit = form.handleSubmit;
 
   /**
    * Pages - Setup Request Code - Setup Request Code - On Form Submit.
@@ -58,13 +58,13 @@ function SetupRequestCode(props: SetupRequestCodeProps): SetupRequestCodeReturns
    * Sends the chosen verification method to the plugin backend so the portal can
    * deliver a one-time code, and records the method label for the next step.
    *
-   * @param {SetupRequestCodeOnFormSubmitValues} values - Values.
+   * @param {Pages_SetupRequestCode_SetupRequestCode_OnFormSubmit_Values} values - Values.
    *
-   * @returns {SetupRequestCodeOnFormSubmitReturns}
+   * @returns {Pages_SetupRequestCode_SetupRequestCode_OnFormSubmit_Returns}
    *
    * @since 1.0.0
    */
-  const onFormSubmit: SetupRequestCodeOnFormSubmit = async (values: SetupRequestCodeOnFormSubmitValues): SetupRequestCodeOnFormSubmitReturns => {
+  const onFormSubmit: Pages_SetupRequestCode_SetupRequestCode_OnFormSubmit = async (values: Pages_SetupRequestCode_SetupRequestCode_OnFormSubmit_Values): Pages_SetupRequestCode_SetupRequestCode_OnFormSubmit_Returns => {
     if (homebridge === undefined) {
       setCurrentPage((previousPage) => previousPage + 1);
 
@@ -74,7 +74,7 @@ function SetupRequestCode(props: SetupRequestCodeProps): SetupRequestCodeReturns
     try {
       homebridge.showSpinner();
 
-      const requestCodeResponse: SetupRequestCodeOnFormSubmitRequestCodeResponse = await homebridge.request('/request-code', {
+      const requestCodeResponse: Pages_SetupRequestCode_SetupRequestCode_OnFormSubmit_RequestCodeResponse = await homebridge.request('/request-code', {
         methodId: values['methodId'],
       });
 
@@ -86,7 +86,7 @@ function SetupRequestCode(props: SetupRequestCodeProps): SetupRequestCodeReturns
       }
 
       // Set the selected method shown in the next step.
-      const selectedMethod: SetupRequestCodeOnFormSubmitSelectedMethod = availableMethods.find((availableMethod) => availableMethod['id'] === values['methodId']);
+      const selectedMethod: Pages_SetupRequestCode_SetupRequestCode_OnFormSubmit_SelectedMethod = availableMethods.find((availableMethod) => availableMethod['id'] === values['methodId']);
 
       if (selectedMethod === undefined) {
         homebridge.toast.error('Failed to set selected method. Check the Homebridge logs for more information.');

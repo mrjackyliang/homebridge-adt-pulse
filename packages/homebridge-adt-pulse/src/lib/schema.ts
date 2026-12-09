@@ -1,8 +1,9 @@
 import { z } from 'zod';
 
-import { homeKitAccessoryName } from './regex.js';
-
-import { textOneTimePasscode } from './regex.js';
+import {
+  LIB_REGEX_PATTERN_TEXT_HOME_KIT_ACCESSORY_NAME,
+  LIB_REGEX_PATTERN_TEXT_ONE_TIME_PASSCODE,
+} from './regex.js';
 
 /**
  * Lib - Schema - Fingerprint Identity.
@@ -95,7 +96,7 @@ export const configUiRequestCode = z.object({
 export const configUiValidateCode = z.object({
   otpCode: z.string()
     .min(1, 'Please enter the verification code.')
-    .refine((value) => textOneTimePasscode.test(value), 'Invalid verification code format.'),
+    .refine((value) => LIB_REGEX_PATTERN_TEXT_ONE_TIME_PASSCODE.test(value), 'Invalid verification code format.'),
 });
 
 /**
@@ -137,7 +138,7 @@ export const configServerRequestCode = z.object({
  */
 export const configServerValidate = z.object({
   instanceName: z.string().max(500),
-  otpCode: z.string().length(6).refine((value) => textOneTimePasscode.test(value)),
+  otpCode: z.string().length(6).refine((value) => LIB_REGEX_PATTERN_TEXT_ONE_TIME_PASSCODE.test(value)),
 });
 
 /**
@@ -254,7 +255,7 @@ export const platformConfig = z.object({
   ])).default([]),
   sensors: z.array(z.object({
     name: z.string().max(50).refine(
-      (value) => value === '' || homeKitAccessoryName.test(value),
+      (value) => value === '' || new RegExp(LIB_REGEX_PATTERN_TEXT_HOME_KIT_ACCESSORY_NAME, 'u').test(value),
       { message: 'Use at least two characters, start and end with a letter or number, and avoid emojis or unsupported symbols.' },
     ).transform((value) => (value === '') ? undefined : value).optional(),
     adtName: z.string().min(1).max(100),

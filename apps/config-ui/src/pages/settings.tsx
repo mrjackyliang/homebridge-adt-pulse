@@ -12,27 +12,27 @@ import SettingsPlugin from './settings-plugin';
 import SettingsSensors from './settings-sensors';
 
 import type {
-  SettingsConfig,
-  SettingsConfigs,
-  SettingsControl,
-  SettingsForm,
-  SettingsFormChanges,
-  SettingsGetValues,
-  SettingsParsedChanges,
-  SettingsProps,
-  SettingsProps_Homebridge,
-  SettingsProps_SetView,
-  SettingsReady,
-  SettingsReadyState,
-  SettingsReset,
-  SettingsReturns,
-  SettingsSetReady,
-  SettingsSetTab,
-  SettingsSetValue,
-  SettingsTab,
-  SettingsTabState,
-  SettingsWatch,
-} from '../types/config-ui.d.ts';
+  Pages_Settings_Settings_Config,
+  Pages_Settings_Settings_Configs,
+  Pages_Settings_Settings_Control,
+  Pages_Settings_Settings_Form,
+  Pages_Settings_Settings_FormChanges,
+  Pages_Settings_Settings_GetValues,
+  Pages_Settings_Settings_ParsedChanges,
+  Pages_Settings_Settings_Props,
+  Pages_Settings_Settings_Props_Homebridge,
+  Pages_Settings_Settings_Props_SetView,
+  Pages_Settings_Settings_Ready,
+  Pages_Settings_Settings_ReadyState,
+  Pages_Settings_Settings_Reset,
+  Pages_Settings_Settings_Returns,
+  Pages_Settings_Settings_SetReady,
+  Pages_Settings_Settings_SetTab,
+  Pages_Settings_Settings_SetValue,
+  Pages_Settings_Settings_Tab,
+  Pages_Settings_Settings_TabState,
+  Pages_Settings_Settings_Watch,
+} from '../types/pages/settings.d.ts';
 
 /**
  * Pages - Settings - Settings.
@@ -42,15 +42,15 @@ import type {
  *
  * @constructor
  *
- * @returns {SettingsReturns}
+ * @returns {Pages_Settings_Settings_Returns}
  *
  * @since 1.0.0
  */
-function Settings(props: SettingsProps): SettingsReturns {
-  const homebridge: SettingsProps_Homebridge = props['homebridge'];
-  const setView: SettingsProps_SetView = props['setView'];
+function Settings(props: Pages_Settings_Settings_Props): Pages_Settings_Settings_Returns {
+  const homebridge: Pages_Settings_Settings_Props_Homebridge = props['homebridge'];
+  const setView: Pages_Settings_Settings_Props_SetView = props['setView'];
 
-  const form: SettingsForm = useForm<z.input<typeof platformConfig>, unknown, z.output<typeof platformConfig>>({
+  const form: Pages_Settings_Settings_Form = useForm<z.input<typeof platformConfig>, unknown, z.output<typeof platformConfig>>({
     mode: 'onTouched',
     defaultValues: {
       platform: 'ADTPulse',
@@ -67,19 +67,19 @@ function Settings(props: SettingsProps): SettingsReturns {
 
     resolver: zodResolver(platformConfig),
   });
-  const control: SettingsControl = form.control;
-  const getValues: SettingsGetValues = form.getValues;
-  const reset: SettingsReset = form.reset;
-  const setValue: SettingsSetValue = form.setValue;
-  const watch: SettingsWatch = form.watch;
-  const readyState: SettingsReadyState = useState<SettingsReady>(false);
-  const ready: SettingsReady = readyState[0];
-  const setReady: SettingsSetReady = readyState[1];
-  const tabState: SettingsTabState = useState<SettingsTab>('general');
-  const tab: SettingsTab = tabState[0];
-  const setTab: SettingsSetTab = tabState[1];
+  const control: Pages_Settings_Settings_Control = form.control;
+  const getValues: Pages_Settings_Settings_GetValues = form.getValues;
+  const reset: Pages_Settings_Settings_Reset = form.reset;
+  const setValue: Pages_Settings_Settings_SetValue = form.setValue;
+  const watch: Pages_Settings_Settings_Watch = form.watch;
+  const readyState: Pages_Settings_Settings_ReadyState = useState<Pages_Settings_Settings_Ready>(false);
+  const ready: Pages_Settings_Settings_Ready = readyState[0];
+  const setReady: Pages_Settings_Settings_SetReady = readyState[1];
+  const tabState: Pages_Settings_Settings_TabState = useState<Pages_Settings_Settings_Tab>('general');
+  const tab: Pages_Settings_Settings_Tab = tabState[0];
+  const setTab: Pages_Settings_Settings_SetTab = tabState[1];
 
-  const formChanges: SettingsFormChanges = watch();
+  const formChanges: Pages_Settings_Settings_FormChanges = watch();
 
   useEffect(() => {
     (async () => {
@@ -91,8 +91,8 @@ function Settings(props: SettingsProps): SettingsReturns {
 
       homebridge.showSpinner();
 
-      const configs: SettingsConfigs = await homebridge.getPluginConfig();
-      const config: SettingsConfig = configs[0] ?? {};
+      const configs: Pages_Settings_Settings_Configs = await homebridge.getPluginConfig();
+      const config: Pages_Settings_Settings_Config = configs[0] ?? {};
 
       // Set the most up-to-date config.
       reset(_.merge({
@@ -139,7 +139,7 @@ function Settings(props: SettingsProps): SettingsReturns {
         return;
       }
 
-      const parsedChanges: SettingsParsedChanges = platformConfig.safeParse(formChanges);
+      const parsedChanges: Pages_Settings_Settings_ParsedChanges = platformConfig.safeParse(formChanges);
 
       if (parsedChanges.success === true) {
         await homebridge.updatePluginConfig([parsedChanges.data]);

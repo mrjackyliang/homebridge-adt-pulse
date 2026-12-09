@@ -1,7 +1,7 @@
 import { HomebridgePluginUiServer } from '@homebridge/plugin-ui-utils';
 import { isErrorLike, serializeError } from 'serialize-error';
 
-import { ADTPulseAuth } from '../lib/auth.js';
+import { Runner as ADTPulseAuth } from '../lib/auth.js';
 import {
   configServerGenerateConfig,
   configServerLogin,
@@ -11,41 +11,41 @@ import {
 import { createTrustedDeviceName, debugLog } from '../lib/utility.js';
 
 import type {
-  ConfigUi_Server_ADTPulseConfigServer_Auth,
-  ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_ExistingSensor,
-  ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_OldConfig,
-  ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_ParsedPayload,
-  ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_Payload,
-  ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_PayloadSensorAdtName,
-  ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_PayloadSensorAdtZone,
-  ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_PayloadSensors,
-  ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_Response,
-  ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_Returns,
-  ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_SensorAdtName,
-  ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_SensorAdtZone,
-  ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_SerializedError,
-  ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_UnmatchedExistingSensors,
-  ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_UpdatedSensors,
-  ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_UsedExistingSensors,
-  ConfigUi_Server_ADTPulseConfigServer_GetMethods_Response,
-  ConfigUi_Server_ADTPulseConfigServer_GetMethods_Returns,
-  ConfigUi_Server_ADTPulseConfigServer_GetMethods_SerializedError,
-  ConfigUi_Server_ADTPulseConfigServer_Initialize_ParsedPayload,
-  ConfigUi_Server_ADTPulseConfigServer_Initialize_Payload,
-  ConfigUi_Server_ADTPulseConfigServer_Initialize_Returns,
-  ConfigUi_Server_ADTPulseConfigServer_RequestCode_ParsedPayload,
-  ConfigUi_Server_ADTPulseConfigServer_RequestCode_Payload,
-  ConfigUi_Server_ADTPulseConfigServer_RequestCode_Response,
-  ConfigUi_Server_ADTPulseConfigServer_RequestCode_Returns,
-  ConfigUi_Server_ADTPulseConfigServer_RequestCode_SerializedError,
-  ConfigUi_Server_ADTPulseConfigServer_StartBackend_Returns,
-  ConfigUi_Server_ADTPulseConfigServer_UserInput,
-  ConfigUi_Server_ADTPulseConfigServer_Validate_ParsedPayload,
-  ConfigUi_Server_ADTPulseConfigServer_Validate_Payload,
-  ConfigUi_Server_ADTPulseConfigServer_Validate_Requests,
-  ConfigUi_Server_ADTPulseConfigServer_Validate_Response,
-  ConfigUi_Server_ADTPulseConfigServer_Validate_Returns,
-  ConfigUi_Server_ADTPulseConfigServer_Validate_SerializedError,
+  ConfigUi_Server_Runner_Auth,
+  ConfigUi_Server_Runner_GenerateConfig_ExistingSensor,
+  ConfigUi_Server_Runner_GenerateConfig_OldConfig,
+  ConfigUi_Server_Runner_GenerateConfig_ParsedPayload,
+  ConfigUi_Server_Runner_GenerateConfig_Payload,
+  ConfigUi_Server_Runner_GenerateConfig_PayloadSensorAdtName,
+  ConfigUi_Server_Runner_GenerateConfig_PayloadSensorAdtZone,
+  ConfigUi_Server_Runner_GenerateConfig_PayloadSensors,
+  ConfigUi_Server_Runner_GenerateConfig_Response,
+  ConfigUi_Server_Runner_GenerateConfig_Returns,
+  ConfigUi_Server_Runner_GenerateConfig_SensorAdtName,
+  ConfigUi_Server_Runner_GenerateConfig_SensorAdtZone,
+  ConfigUi_Server_Runner_GenerateConfig_SerializedError,
+  ConfigUi_Server_Runner_GenerateConfig_UnmatchedExistingSensors,
+  ConfigUi_Server_Runner_GenerateConfig_UpdatedSensors,
+  ConfigUi_Server_Runner_GenerateConfig_UsedExistingSensors,
+  ConfigUi_Server_Runner_GetMethods_Response,
+  ConfigUi_Server_Runner_GetMethods_Returns,
+  ConfigUi_Server_Runner_GetMethods_SerializedError,
+  ConfigUi_Server_Runner_Initialize_ParsedPayload,
+  ConfigUi_Server_Runner_Initialize_Payload,
+  ConfigUi_Server_Runner_Initialize_Returns,
+  ConfigUi_Server_Runner_RequestCode_ParsedPayload,
+  ConfigUi_Server_Runner_RequestCode_Payload,
+  ConfigUi_Server_Runner_RequestCode_Response,
+  ConfigUi_Server_Runner_RequestCode_Returns,
+  ConfigUi_Server_Runner_RequestCode_SerializedError,
+  ConfigUi_Server_Runner_StartBackend_Returns,
+  ConfigUi_Server_Runner_UserInput,
+  ConfigUi_Server_Runner_Validate_ParsedPayload,
+  ConfigUi_Server_Runner_Validate_Payload,
+  ConfigUi_Server_Runner_Validate_Requests,
+  ConfigUi_Server_Runner_Validate_Response,
+  ConfigUi_Server_Runner_Validate_Returns,
+  ConfigUi_Server_Runner_Validate_SerializedError,
 } from '../types/config-ui/server.d.ts';
 
 /**
@@ -56,7 +56,7 @@ import type {
  *
  * @since 1.0.0
  */
-class ADTPulseConfigServer extends HomebridgePluginUiServer {
+class Runner extends HomebridgePluginUiServer {
   /**
    * ADT Pulse Config Server - Auth.
    *
@@ -67,7 +67,7 @@ class ADTPulseConfigServer extends HomebridgePluginUiServer {
    *
    * @since 1.0.0
    */
-  #auth: ConfigUi_Server_ADTPulseConfigServer_Auth;
+  #auth: ConfigUi_Server_Runner_Auth;
 
   /**
    * ADT Pulse Config Server - User input.
@@ -79,7 +79,7 @@ class ADTPulseConfigServer extends HomebridgePluginUiServer {
    *
    * @since 1.0.0
    */
-  #userInput: ConfigUi_Server_ADTPulseConfigServer_UserInput;
+  #userInput: ConfigUi_Server_Runner_UserInput;
 
   /**
    * Config UI - Server - Start Backend.
@@ -87,11 +87,11 @@ class ADTPulseConfigServer extends HomebridgePluginUiServer {
    * Registers every request route the UI frontend may call, then signals the
    * Homebridge UI framework that the backend is ready to accept requests.
    *
-   * @returns {ConfigUi_Server_ADTPulseConfigServer_StartBackend_Returns}
+   * @returns {ConfigUi_Server_Runner_StartBackend_Returns}
    *
    * @since 1.0.0
    */
-  public startBackend(): ConfigUi_Server_ADTPulseConfigServer_StartBackend_Returns {
+  public startBackend(): ConfigUi_Server_Runner_StartBackend_Returns {
     this.onRequest('/initialize', this['initialize'].bind(this));
 
     this.onRequest('/get-methods', this['getMethods'].bind(this));
@@ -114,20 +114,20 @@ class ADTPulseConfigServer extends HomebridgePluginUiServer {
    * Validates the submitted credentials payload, then creates the auth API
    * instance and caches the user input for the later configuration steps.
    *
-   * @param {ConfigUi_Server_ADTPulseConfigServer_Initialize_Payload} payload - Payload.
+   * @param {ConfigUi_Server_Runner_Initialize_Payload} payload - Payload.
    *
    * @private
    *
-   * @returns {ConfigUi_Server_ADTPulseConfigServer_Initialize_Returns}
+   * @returns {ConfigUi_Server_Runner_Initialize_Returns}
    *
    * @since 1.0.0
    */
-  private async initialize(payload: ConfigUi_Server_ADTPulseConfigServer_Initialize_Payload): ConfigUi_Server_ADTPulseConfigServer_Initialize_Returns {
-    const parsedPayload: ConfigUi_Server_ADTPulseConfigServer_Initialize_ParsedPayload = configServerLogin.safeParse(payload);
+  private async initialize(payload: ConfigUi_Server_Runner_Initialize_Payload): ConfigUi_Server_Runner_Initialize_Returns {
+    const parsedPayload: ConfigUi_Server_Runner_Initialize_ParsedPayload = configServerLogin.safeParse(payload);
 
     // If the payload is invalid.
     if (parsedPayload.success === false) {
-      debugLog(null, 'server.ts / ADTPulseConfigServer.initialize()', 'error', 'Invalid payload');
+      debugLog(null, 'server.ts / Runner.initialize()', 'error', 'Invalid payload');
 
       return {
         action: 'UI_INITIALIZE',
@@ -170,13 +170,13 @@ class ADTPulseConfigServer extends HomebridgePluginUiServer {
    *
    * @private
    *
-   * @returns {ConfigUi_Server_ADTPulseConfigServer_GetMethods_Returns}
+   * @returns {ConfigUi_Server_Runner_GetMethods_Returns}
    *
    * @since 1.0.0
    */
-  private async getMethods(): ConfigUi_Server_ADTPulseConfigServer_GetMethods_Returns {
+  private async getMethods(): ConfigUi_Server_Runner_GetMethods_Returns {
     if (this.#auth === undefined || this.#userInput === undefined) {
-      debugLog(null, 'server.ts / ADTPulseConfigServer.getMethods()', 'error', 'Auth API has not been initialized');
+      debugLog(null, 'server.ts / Runner.getMethods()', 'error', 'Auth API has not been initialized');
 
       return {
         action: 'UI_GET_METHODS',
@@ -188,12 +188,12 @@ class ADTPulseConfigServer extends HomebridgePluginUiServer {
     }
 
     try {
-      const response: ConfigUi_Server_ADTPulseConfigServer_GetMethods_Response = await this.#auth.getVerificationMethods();
+      const response: ConfigUi_Server_Runner_GetMethods_Response = await this.#auth.getVerificationMethods();
 
       // If the auth API failed to respond successfully.
       if (response['success'] === false) {
         if (response['info']['message'] !== undefined && response['info']['message'] !== '') {
-          debugLog(null, 'server.ts / ADTPulseConfigServer.getMethods()', 'error', response['info']['message']);
+          debugLog(null, 'server.ts / Runner.getMethods()', 'error', response['info']['message']);
         }
 
         return {
@@ -209,9 +209,9 @@ class ADTPulseConfigServer extends HomebridgePluginUiServer {
         info: response['info'],
       };
     } catch (error) {
-      const serializedError: ConfigUi_Server_ADTPulseConfigServer_GetMethods_SerializedError = (isErrorLike(error) === true) ? serializeError(error) : serializeError(new Error('Unknown error'));
+      const serializedError: ConfigUi_Server_Runner_GetMethods_SerializedError = (isErrorLike(error) === true) ? serializeError(error) : serializeError(new Error('Unknown error'));
 
-      debugLog(null, 'server.ts / ADTPulseConfigServer.getMethods()', 'error', 'Method encountered an error during execution');
+      debugLog(null, 'server.ts / Runner.getMethods()', 'error', 'Method encountered an error during execution');
 
       return {
         action: 'UI_GET_METHODS',
@@ -229,17 +229,17 @@ class ADTPulseConfigServer extends HomebridgePluginUiServer {
    * Asks the auth API to send a one-time verification code using the delivery
    * method the user selected, ensuring the backend was initialized first.
    *
-   * @param {ConfigUi_Server_ADTPulseConfigServer_RequestCode_Payload} payload - Payload.
+   * @param {ConfigUi_Server_Runner_RequestCode_Payload} payload - Payload.
    *
    * @private
    *
-   * @returns {ConfigUi_Server_ADTPulseConfigServer_RequestCode_Returns}
+   * @returns {ConfigUi_Server_Runner_RequestCode_Returns}
    *
    * @since 1.0.0
    */
-  private async requestCode(payload: ConfigUi_Server_ADTPulseConfigServer_RequestCode_Payload): ConfigUi_Server_ADTPulseConfigServer_RequestCode_Returns {
+  private async requestCode(payload: ConfigUi_Server_Runner_RequestCode_Payload): ConfigUi_Server_Runner_RequestCode_Returns {
     if (this.#auth === undefined || this.#userInput === undefined) {
-      debugLog(null, 'server.ts / ADTPulseConfigServer.requestCode()', 'error', 'Auth API has not been initialized');
+      debugLog(null, 'server.ts / Runner.requestCode()', 'error', 'Auth API has not been initialized');
 
       return {
         action: 'UI_REQUEST_CODE',
@@ -250,11 +250,11 @@ class ADTPulseConfigServer extends HomebridgePluginUiServer {
       };
     }
 
-    const parsedPayload: ConfigUi_Server_ADTPulseConfigServer_RequestCode_ParsedPayload = configServerRequestCode.safeParse(payload);
+    const parsedPayload: ConfigUi_Server_Runner_RequestCode_ParsedPayload = configServerRequestCode.safeParse(payload);
 
     // If the payload is invalid.
     if (parsedPayload.success === false) {
-      debugLog(null, 'server.ts / ADTPulseConfigServer.requestCode()', 'error', 'Invalid payload');
+      debugLog(null, 'server.ts / Runner.requestCode()', 'error', 'Invalid payload');
 
       return {
         action: 'UI_REQUEST_CODE',
@@ -266,12 +266,12 @@ class ADTPulseConfigServer extends HomebridgePluginUiServer {
     }
 
     try {
-      const response: ConfigUi_Server_ADTPulseConfigServer_RequestCode_Response = await this.#auth.requestCode(parsedPayload.data['methodId']);
+      const response: ConfigUi_Server_Runner_RequestCode_Response = await this.#auth.requestCode(parsedPayload.data['methodId']);
 
       // If the auth API failed to respond successfully.
       if (response['success'] === false) {
         if (response['info']['message'] !== undefined && response['info']['message'] !== '') {
-          debugLog(null, 'server.ts / ADTPulseConfigServer.requestCode()', 'error', response['info']['message']);
+          debugLog(null, 'server.ts / Runner.requestCode()', 'error', response['info']['message']);
         }
 
         return {
@@ -287,9 +287,9 @@ class ADTPulseConfigServer extends HomebridgePluginUiServer {
         info: response['info'],
       };
     } catch (error) {
-      const serializedError: ConfigUi_Server_ADTPulseConfigServer_RequestCode_SerializedError = (isErrorLike(error) === true) ? serializeError(error) : serializeError(new Error('Unknown error'));
+      const serializedError: ConfigUi_Server_Runner_RequestCode_SerializedError = (isErrorLike(error) === true) ? serializeError(error) : serializeError(new Error('Unknown error'));
 
-      debugLog(null, 'server.ts / ADTPulseConfigServer.requestCode()', 'error', 'Method encountered an error during execution');
+      debugLog(null, 'server.ts / Runner.requestCode()', 'error', 'Method encountered an error during execution');
 
       return {
         action: 'UI_REQUEST_CODE',
@@ -307,17 +307,17 @@ class ADTPulseConfigServer extends HomebridgePluginUiServer {
    * Verifies the one-time code, then registers this device as trusted and
    * completes the sign-in so future logins can skip multi-factor prompts.
    *
-   * @param {ConfigUi_Server_ADTPulseConfigServer_Validate_Payload} payload - Payload.
+   * @param {ConfigUi_Server_Runner_Validate_Payload} payload - Payload.
    *
    * @private
    *
-   * @returns {ConfigUi_Server_ADTPulseConfigServer_Validate_Returns}
+   * @returns {ConfigUi_Server_Runner_Validate_Returns}
    *
    * @since 1.0.0
    */
-  private async validate(payload: ConfigUi_Server_ADTPulseConfigServer_Validate_Payload): ConfigUi_Server_ADTPulseConfigServer_Validate_Returns {
+  private async validate(payload: ConfigUi_Server_Runner_Validate_Payload): ConfigUi_Server_Runner_Validate_Returns {
     if (this.#auth === undefined || this.#userInput === undefined) {
-      debugLog(null, 'server.ts / ADTPulseConfigServer.validate()', 'error', 'Auth API has not been initialized');
+      debugLog(null, 'server.ts / Runner.validate()', 'error', 'Auth API has not been initialized');
 
       return {
         action: 'UI_VALIDATE',
@@ -328,11 +328,11 @@ class ADTPulseConfigServer extends HomebridgePluginUiServer {
       };
     }
 
-    const parsedPayload: ConfigUi_Server_ADTPulseConfigServer_Validate_ParsedPayload = configServerValidate.safeParse(payload);
+    const parsedPayload: ConfigUi_Server_Runner_Validate_ParsedPayload = configServerValidate.safeParse(payload);
 
     // If the payload is invalid.
     if (parsedPayload.success === false) {
-      debugLog(null, 'server.ts / ADTPulseConfigServer.validate()', 'error', 'Invalid payload');
+      debugLog(null, 'server.ts / Runner.validate()', 'error', 'Invalid payload');
 
       return {
         action: 'UI_VALIDATE',
@@ -344,7 +344,7 @@ class ADTPulseConfigServer extends HomebridgePluginUiServer {
     }
 
     try {
-      const requests: ConfigUi_Server_ADTPulseConfigServer_Validate_Requests = [
+      const requests: ConfigUi_Server_Runner_Validate_Requests = [
         this.#auth.validateCode.bind(this.#auth, parsedPayload.data['otpCode']),
         this.#auth.getTrustedDevices.bind(this.#auth),
         this.#auth.addTrustedDevice.bind(this.#auth, createTrustedDeviceName(parsedPayload.data['instanceName'])),
@@ -352,12 +352,12 @@ class ADTPulseConfigServer extends HomebridgePluginUiServer {
       ];
 
       for (const request of requests) {
-        const response: ConfigUi_Server_ADTPulseConfigServer_Validate_Response = await request();
+        const response: ConfigUi_Server_Runner_Validate_Response = await request();
 
         // If response is not successful, stop here.
         if (response['success'] === false) {
           if (response['info']['message'] !== undefined && response['info']['message'] !== '') {
-            debugLog(null, 'server.ts / ADTPulseConfigServer.validate()', 'error', response['info']['message']);
+            debugLog(null, 'server.ts / Runner.validate()', 'error', response['info']['message']);
           }
 
           return {
@@ -374,9 +374,9 @@ class ADTPulseConfigServer extends HomebridgePluginUiServer {
         info: null,
       };
     } catch (error) {
-      const serializedError: ConfigUi_Server_ADTPulseConfigServer_Validate_SerializedError = (isErrorLike(error) === true) ? serializeError(error) : serializeError(new Error('Unknown error'));
+      const serializedError: ConfigUi_Server_Runner_Validate_SerializedError = (isErrorLike(error) === true) ? serializeError(error) : serializeError(new Error('Unknown error'));
 
-      debugLog(null, 'server.ts / ADTPulseConfigServer.validate()', 'error', 'Method encountered an error during execution');
+      debugLog(null, 'server.ts / Runner.validate()', 'error', 'Method encountered an error during execution');
 
       return {
         action: 'UI_VALIDATE',
@@ -394,17 +394,17 @@ class ADTPulseConfigServer extends HomebridgePluginUiServer {
    * Builds the final plugin configuration from cached user input and the
    * generated fingerprint, optionally refreshing sensors from the ADT portal.
    *
-   * @param {ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_Payload} payload - Payload.
+   * @param {ConfigUi_Server_Runner_GenerateConfig_Payload} payload - Payload.
    *
    * @private
    *
-   * @returns {ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_Returns}
+   * @returns {ConfigUi_Server_Runner_GenerateConfig_Returns}
    *
    * @since 1.0.0
    */
-  private async generateConfig(payload: ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_Payload): ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_Returns {
+  private async generateConfig(payload: ConfigUi_Server_Runner_GenerateConfig_Payload): ConfigUi_Server_Runner_GenerateConfig_Returns {
     if (this.#auth === undefined || this.#userInput === undefined) {
-      debugLog(null, 'server.ts / ADTPulseConfigServer.generateConfig()', 'error', 'Auth API has not been initialized');
+      debugLog(null, 'server.ts / Runner.generateConfig()', 'error', 'Auth API has not been initialized');
 
       return {
         action: 'UI_GENERATE_CONFIG',
@@ -415,11 +415,11 @@ class ADTPulseConfigServer extends HomebridgePluginUiServer {
       };
     }
 
-    const parsedPayload: ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_ParsedPayload = configServerGenerateConfig.safeParse(payload);
+    const parsedPayload: ConfigUi_Server_Runner_GenerateConfig_ParsedPayload = configServerGenerateConfig.safeParse(payload);
 
     // If the payload is invalid.
     if (parsedPayload.success === false) {
-      debugLog(null, 'server.ts / ADTPulseConfigServer.generateConfig()', 'error', 'Invalid payload');
+      debugLog(null, 'server.ts / Runner.generateConfig()', 'error', 'Invalid payload');
 
       return {
         action: 'UI_GENERATE_CONFIG',
@@ -430,14 +430,14 @@ class ADTPulseConfigServer extends HomebridgePluginUiServer {
       };
     }
 
-    const oldConfig: ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_OldConfig = parsedPayload.data['oldConfig'] as ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_OldConfig;
+    const oldConfig: ConfigUi_Server_Runner_GenerateConfig_OldConfig = parsedPayload.data['oldConfig'] as ConfigUi_Server_Runner_GenerateConfig_OldConfig;
 
     try {
-      let payloadSensors: ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_PayloadSensors = oldConfig['sensors'] ?? [];
+      let payloadSensors: ConfigUi_Server_Runner_GenerateConfig_PayloadSensors = oldConfig['sensors'] ?? [];
 
       // If user would like to update existing sensors.
       if (parsedPayload.data['updateSensors'] === true) {
-        const response: ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_Response = await this.#auth.getSensors();
+        const response: ConfigUi_Server_Runner_GenerateConfig_Response = await this.#auth.getSensors();
 
         // If the auth API failed to respond successfully.
         if (response['success'] === false) {
@@ -451,13 +451,13 @@ class ADTPulseConfigServer extends HomebridgePluginUiServer {
         }
 
         // Preserve portal order, custom names, and existing sensors the portal omitted.
-        const usedExistingSensors: ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_UsedExistingSensors = new Set();
-        const updatedSensors: ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_UpdatedSensors = response['info']['sensors'].map((sensor) => {
-          const sensorAdtName: ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_SensorAdtName = sensor['adtName'];
-          const sensorAdtZone: ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_SensorAdtZone = sensor['adtZone'];
-          const existingSensor: ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_ExistingSensor = payloadSensors.find((payloadSensor) => {
-            const payloadSensorAdtName: ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_PayloadSensorAdtName = payloadSensor['adtName'];
-            const payloadSensorAdtZone: ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_PayloadSensorAdtZone = payloadSensor['adtZone'];
+        const usedExistingSensors: ConfigUi_Server_Runner_GenerateConfig_UsedExistingSensors = new Set();
+        const updatedSensors: ConfigUi_Server_Runner_GenerateConfig_UpdatedSensors = response['info']['sensors'].map((sensor) => {
+          const sensorAdtName: ConfigUi_Server_Runner_GenerateConfig_SensorAdtName = sensor['adtName'];
+          const sensorAdtZone: ConfigUi_Server_Runner_GenerateConfig_SensorAdtZone = sensor['adtZone'];
+          const existingSensor: ConfigUi_Server_Runner_GenerateConfig_ExistingSensor = payloadSensors.find((payloadSensor) => {
+            const payloadSensorAdtName: ConfigUi_Server_Runner_GenerateConfig_PayloadSensorAdtName = payloadSensor['adtName'];
+            const payloadSensorAdtZone: ConfigUi_Server_Runner_GenerateConfig_PayloadSensorAdtZone = payloadSensor['adtZone'];
 
             return (
               usedExistingSensors.has(payloadSensor) === false
@@ -482,7 +482,7 @@ class ADTPulseConfigServer extends HomebridgePluginUiServer {
           };
         });
 
-        const unmatchedExistingSensors: ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_UnmatchedExistingSensors = payloadSensors.filter(
+        const unmatchedExistingSensors: ConfigUi_Server_Runner_GenerateConfig_UnmatchedExistingSensors = payloadSensors.filter(
           (payloadSensor) => usedExistingSensors.has(payloadSensor) === false,
         );
 
@@ -511,9 +511,9 @@ class ADTPulseConfigServer extends HomebridgePluginUiServer {
         },
       };
     } catch (error) {
-      const serializedError: ConfigUi_Server_ADTPulseConfigServer_GenerateConfig_SerializedError = (isErrorLike(error) === true) ? serializeError(error) : serializeError(new Error('Unknown error'));
+      const serializedError: ConfigUi_Server_Runner_GenerateConfig_SerializedError = (isErrorLike(error) === true) ? serializeError(error) : serializeError(new Error('Unknown error'));
 
-      debugLog(null, 'server.ts / ADTPulseConfigServer.generateConfig()', 'error', 'Method encountered an error during execution');
+      debugLog(null, 'server.ts / Runner.generateConfig()', 'error', 'Method encountered an error during execution');
 
       return {
         action: 'UI_GENERATE_CONFIG',
@@ -534,6 +534,6 @@ class ADTPulseConfigServer extends HomebridgePluginUiServer {
  *
  * @since 1.0.0
  */
-const instance = new ADTPulseConfigServer();
+const instance = new Runner();
 
 instance.startBackend();

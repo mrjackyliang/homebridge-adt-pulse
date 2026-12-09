@@ -11,22 +11,22 @@ import { readPackagedBrowserSnapshot, resolveBrowserRelease } from './browser-re
 import { detectGlobalDebugParser, detectGlobalPortalVersion } from './detect.js';
 import { generateFakeDynatracePCHeaderValue, generateFakeLoginFingerprint, getFingerprintRequestHeaders } from './fake.js';
 import {
-  objectKeyClientType,
-  objectKeyLocale,
-  objectKeyLogin,
-  objectKeyPreAuthToken,
-  objectKeySat,
-  requestPathAccessSignIn,
-  requestPathAccessSignInEXxPartnerAdt,
-  requestPathMfaMfaSignInWorkflowChallenge,
-  requestPathNgaServRunRraProxyHrefRestAdtUiClientMultiFactorAuthAddTrustedDeviceSatXx,
-  requestPathNgaServRunRraProxyHrefRestAdtUiClientMultiFactorAuthRequestOtpForRegisteredPropertySatXx,
-  requestPathNgaServRunRraProxyHrefRestAdtUiClientMultiFactorAuthValidateOtpSatXx,
-  requestPathNgaServRunRraProxyHrefRestIcontrolUiClientMultiFactorAuthSatXx,
-  requestPathNgaServRunRraProxyOnlyClientMultiFactorAuthExcludeSatXxHrefRestAdtUiUpdatesSatXx,
-  requestPathSummarySummary,
-  requestPathSystemSystem,
-  textOneTimePasscode,
+  LIB_REGEX_PATTERN_OBJECT_KEY_CLIENT_TYPE,
+  LIB_REGEX_PATTERN_OBJECT_KEY_LOCALE,
+  LIB_REGEX_PATTERN_OBJECT_KEY_LOGIN,
+  LIB_REGEX_PATTERN_OBJECT_KEY_PRE_AUTH_TOKEN,
+  LIB_REGEX_PATTERN_OBJECT_KEY_SAT,
+  LIB_REGEX_PATTERN_REQUEST_PATH_ACCESS_SIGN_IN,
+  LIB_REGEX_PATTERN_REQUEST_PATH_ACCESS_SIGN_IN_E_XX_PARTNER_ADT,
+  LIB_REGEX_PATTERN_REQUEST_PATH_MFA_MFA_SIGN_IN_WORKFLOW_CHALLENGE,
+  LIB_REGEX_PATTERN_REQUEST_PATH_NGA_SERV_RUN_RRA_PROXY_HREF_REST_ADT_UI_CLIENT_MULTI_FACTOR_AUTH_ADD_TRUSTED_DEVICE_SAT_XX,
+  LIB_REGEX_PATTERN_REQUEST_PATH_NGA_SERV_RUN_RRA_PROXY_HREF_REST_ADT_UI_CLIENT_MULTI_FACTOR_AUTH_REQUEST_OTP_FOR_REGISTERED_PROPERTY_SAT_XX,
+  LIB_REGEX_PATTERN_REQUEST_PATH_NGA_SERV_RUN_RRA_PROXY_HREF_REST_ADT_UI_CLIENT_MULTI_FACTOR_AUTH_VALIDATE_OTP_SAT_XX,
+  LIB_REGEX_PATTERN_REQUEST_PATH_NGA_SERV_RUN_RRA_PROXY_HREF_REST_ICONTROL_UI_CLIENT_MULTI_FACTOR_AUTH_SAT_XX,
+  LIB_REGEX_PATTERN_REQUEST_PATH_NGA_SERV_RUN_RRA_PROXY_ONLY_CLIENT_MULTI_FACTOR_AUTH_EXCLUDE_SAT_XX_HREF_REST_ADT_UI_UPDATES_SAT_XX,
+  LIB_REGEX_PATTERN_REQUEST_PATH_SUMMARY_SUMMARY,
+  LIB_REGEX_PATTERN_REQUEST_PATH_SYSTEM_SYSTEM,
+  LIB_REGEX_PATTERN_TEXT_ONE_TIME_PASSCODE,
 } from './regex.js';
 import { multiFactorAuth, otpResponse } from './schema.js';
 import {
@@ -42,95 +42,95 @@ import {
 } from './utility.js';
 
 import type {
-  Lib_Auth_ADTPulseAuth_AddTrustedDevice_AxiosAddDeviceRequestPath,
-  Lib_Auth_ADTPulseAuth_AddTrustedDevice_AxiosAddDeviceRequestPathValid,
-  Lib_Auth_ADTPulseAuth_AddTrustedDevice_DeviceName,
-  Lib_Auth_ADTPulseAuth_AddTrustedDevice_ErrorObject,
-  Lib_Auth_ADTPulseAuth_AddTrustedDevice_ParsedValidateCode,
-  Lib_Auth_ADTPulseAuth_AddTrustedDevice_Returns,
-  Lib_Auth_ADTPulseAuth_AddTrustedDevice_Sessions,
-  Lib_Auth_ADTPulseAuth_AddTrustedDevice_TrustedDeviceForm,
-  Lib_Auth_ADTPulseAuth_Browser,
-  Lib_Auth_ADTPulseAuth_BrowserCacheDirectory,
-  Lib_Auth_ADTPulseAuth_CompleteSignIn_AxiosPostSignInRequestPath,
-  Lib_Auth_ADTPulseAuth_CompleteSignIn_AxiosPostSignInRequestPathValid,
-  Lib_Auth_ADTPulseAuth_CompleteSignIn_ErrorObject,
-  Lib_Auth_ADTPulseAuth_CompleteSignIn_Returns,
-  Lib_Auth_ADTPulseAuth_CompleteSignIn_Sessions,
-  Lib_Auth_ADTPulseAuth_Connection,
-  Lib_Auth_ADTPulseAuth_Constructor_Browsers,
-  Lib_Auth_ADTPulseAuth_Constructor_Config,
-  Lib_Auth_ADTPulseAuth_Constructor_InternalConfig,
-  Lib_Auth_ADTPulseAuth_Credentials,
-  Lib_Auth_ADTPulseAuth_FingerprintPrepared,
-  Lib_Auth_ADTPulseAuth_GetFingerprint_Returns,
-  Lib_Auth_ADTPulseAuth_GetRequestConfig_DefaultConfig,
-  Lib_Auth_ADTPulseAuth_GetRequestConfig_ExtraConfig,
-  Lib_Auth_ADTPulseAuth_GetRequestConfig_Returns,
-  Lib_Auth_ADTPulseAuth_GetSensors_AxiosSystemRequestPath,
-  Lib_Auth_ADTPulseAuth_GetSensors_AxiosSystemRequestPathValid,
-  Lib_Auth_ADTPulseAuth_GetSensors_ErrorObject,
-  Lib_Auth_ADTPulseAuth_GetSensors_JsdomSystemSensorsTable,
-  Lib_Auth_ADTPulseAuth_GetSensors_ParsedSensorsConfigTable,
-  Lib_Auth_ADTPulseAuth_GetSensors_Returns,
-  Lib_Auth_ADTPulseAuth_GetSensors_Sessions,
-  Lib_Auth_ADTPulseAuth_GetTrustedDevices_AxiosDevicePollRequestPath,
-  Lib_Auth_ADTPulseAuth_GetTrustedDevices_AxiosDevicePollRequestPathValid,
-  Lib_Auth_ADTPulseAuth_GetTrustedDevices_ErrorObject,
-  Lib_Auth_ADTPulseAuth_GetTrustedDevices_ParsedDevicePoll,
-  Lib_Auth_ADTPulseAuth_GetTrustedDevices_ParsedTrustedDevices,
-  Lib_Auth_ADTPulseAuth_GetTrustedDevices_Returns,
-  Lib_Auth_ADTPulseAuth_GetTrustedDevices_Sessions,
-  Lib_Auth_ADTPulseAuth_GetVerificationMethods_AxiosIndexRequestPath,
-  Lib_Auth_ADTPulseAuth_GetVerificationMethods_AxiosIndexRequestPathValid,
-  Lib_Auth_ADTPulseAuth_GetVerificationMethods_AxiosMethodsRequestPath,
-  Lib_Auth_ADTPulseAuth_GetVerificationMethods_AxiosMethodsRequestPathValid,
-  Lib_Auth_ADTPulseAuth_GetVerificationMethods_AxiosSignInRequestPath,
-  Lib_Auth_ADTPulseAuth_GetVerificationMethods_AxiosSignInRequestPathValid,
-  Lib_Auth_ADTPulseAuth_GetVerificationMethods_ErrorMessage,
-  Lib_Auth_ADTPulseAuth_GetVerificationMethods_ErrorObject,
-  Lib_Auth_ADTPulseAuth_GetVerificationMethods_LoginForm,
-  Lib_Auth_ADTPulseAuth_GetVerificationMethods_MatchClientType,
-  Lib_Auth_ADTPulseAuth_GetVerificationMethods_MatchLocale,
-  Lib_Auth_ADTPulseAuth_GetVerificationMethods_MatchLogin,
-  Lib_Auth_ADTPulseAuth_GetVerificationMethods_MatchPreAuthToken,
-  Lib_Auth_ADTPulseAuth_GetVerificationMethods_MatchSatCode,
-  Lib_Auth_ADTPulseAuth_GetVerificationMethods_ParsedMethods,
-  Lib_Auth_ADTPulseAuth_GetVerificationMethods_ParsedMultiFactorMethods,
-  Lib_Auth_ADTPulseAuth_GetVerificationMethods_PortalVersion,
-  Lib_Auth_ADTPulseAuth_GetVerificationMethods_Returns,
-  Lib_Auth_ADTPulseAuth_GetVerificationMethods_Sessions,
-  Lib_Auth_ADTPulseAuth_HandleLoginFailure_ErrorMessage,
-  Lib_Auth_ADTPulseAuth_HandleLoginFailure_RequestPath,
-  Lib_Auth_ADTPulseAuth_HandleLoginFailure_Returns,
-  Lib_Auth_ADTPulseAuth_HandleLoginFailure_Session,
-  Lib_Auth_ADTPulseAuth_Internal,
-  Lib_Auth_ADTPulseAuth_NewInformationDispatcher_Data,
-  Lib_Auth_ADTPulseAuth_NewInformationDispatcher_DataDebugParser,
-  Lib_Auth_ADTPulseAuth_NewInformationDispatcher_DataHash,
-  Lib_Auth_ADTPulseAuth_NewInformationDispatcher_DataPortalVersion,
-  Lib_Auth_ADTPulseAuth_NewInformationDispatcher_DetectedNew,
-  Lib_Auth_ADTPulseAuth_NewInformationDispatcher_Markup,
-  Lib_Auth_ADTPulseAuth_NewInformationDispatcher_Returns,
-  Lib_Auth_ADTPulseAuth_NewInformationDispatcher_Type,
-  Lib_Auth_ADTPulseAuth_RequestCode_AxiosRequestCodeRequestPath,
-  Lib_Auth_ADTPulseAuth_RequestCode_AxiosRequestCodeRequestPathValid,
-  Lib_Auth_ADTPulseAuth_RequestCode_ErrorObject,
-  Lib_Auth_ADTPulseAuth_RequestCode_MethodId,
-  Lib_Auth_ADTPulseAuth_RequestCode_ParsedRequestCode,
-  Lib_Auth_ADTPulseAuth_RequestCode_RequestCodeForm,
-  Lib_Auth_ADTPulseAuth_RequestCode_Returns,
-  Lib_Auth_ADTPulseAuth_RequestCode_Sessions,
-  Lib_Auth_ADTPulseAuth_ResetSession_Returns,
-  Lib_Auth_ADTPulseAuth_Session,
-  Lib_Auth_ADTPulseAuth_ValidateCode_AxiosValidateCodeRequestPath,
-  Lib_Auth_ADTPulseAuth_ValidateCode_AxiosValidateCodeRequestPathValid,
-  Lib_Auth_ADTPulseAuth_ValidateCode_ErrorObject,
-  Lib_Auth_ADTPulseAuth_ValidateCode_OtpCode,
-  Lib_Auth_ADTPulseAuth_ValidateCode_ParsedValidateCode,
-  Lib_Auth_ADTPulseAuth_ValidateCode_Returns,
-  Lib_Auth_ADTPulseAuth_ValidateCode_Sessions,
-  Lib_Auth_ADTPulseAuth_ValidateCode_ValidateCodeForm,
+  Lib_Auth_Runner_AddTrustedDevice_AxiosAddDeviceRequestPath,
+  Lib_Auth_Runner_AddTrustedDevice_AxiosAddDeviceRequestPathValid,
+  Lib_Auth_Runner_AddTrustedDevice_DeviceName,
+  Lib_Auth_Runner_AddTrustedDevice_ErrorObject,
+  Lib_Auth_Runner_AddTrustedDevice_ParsedValidateCode,
+  Lib_Auth_Runner_AddTrustedDevice_Returns,
+  Lib_Auth_Runner_AddTrustedDevice_Sessions,
+  Lib_Auth_Runner_AddTrustedDevice_TrustedDeviceForm,
+  Lib_Auth_Runner_Browser,
+  Lib_Auth_Runner_BrowserCacheDirectory,
+  Lib_Auth_Runner_CompleteSignIn_AxiosPostSignInRequestPath,
+  Lib_Auth_Runner_CompleteSignIn_AxiosPostSignInRequestPathValid,
+  Lib_Auth_Runner_CompleteSignIn_ErrorObject,
+  Lib_Auth_Runner_CompleteSignIn_Returns,
+  Lib_Auth_Runner_CompleteSignIn_Sessions,
+  Lib_Auth_Runner_Connection,
+  Lib_Auth_Runner_Constructor_Browsers,
+  Lib_Auth_Runner_Constructor_Config,
+  Lib_Auth_Runner_Constructor_InternalConfig,
+  Lib_Auth_Runner_Credentials,
+  Lib_Auth_Runner_FingerprintPrepared,
+  Lib_Auth_Runner_GetFingerprint_Returns,
+  Lib_Auth_Runner_GetRequestConfig_DefaultConfig,
+  Lib_Auth_Runner_GetRequestConfig_ExtraConfig,
+  Lib_Auth_Runner_GetRequestConfig_Returns,
+  Lib_Auth_Runner_GetSensors_AxiosSystemRequestPath,
+  Lib_Auth_Runner_GetSensors_AxiosSystemRequestPathValid,
+  Lib_Auth_Runner_GetSensors_ErrorObject,
+  Lib_Auth_Runner_GetSensors_JsdomSystemSensorsTable,
+  Lib_Auth_Runner_GetSensors_ParsedSensorsConfigTable,
+  Lib_Auth_Runner_GetSensors_Returns,
+  Lib_Auth_Runner_GetSensors_Sessions,
+  Lib_Auth_Runner_GetTrustedDevices_AxiosDevicePollRequestPath,
+  Lib_Auth_Runner_GetTrustedDevices_AxiosDevicePollRequestPathValid,
+  Lib_Auth_Runner_GetTrustedDevices_ErrorObject,
+  Lib_Auth_Runner_GetTrustedDevices_ParsedDevicePoll,
+  Lib_Auth_Runner_GetTrustedDevices_ParsedTrustedDevices,
+  Lib_Auth_Runner_GetTrustedDevices_Returns,
+  Lib_Auth_Runner_GetTrustedDevices_Sessions,
+  Lib_Auth_Runner_GetVerificationMethods_AxiosIndexRequestPath,
+  Lib_Auth_Runner_GetVerificationMethods_AxiosIndexRequestPathValid,
+  Lib_Auth_Runner_GetVerificationMethods_AxiosMethodsRequestPath,
+  Lib_Auth_Runner_GetVerificationMethods_AxiosMethodsRequestPathValid,
+  Lib_Auth_Runner_GetVerificationMethods_AxiosSignInRequestPath,
+  Lib_Auth_Runner_GetVerificationMethods_AxiosSignInRequestPathValid,
+  Lib_Auth_Runner_GetVerificationMethods_ErrorMessage,
+  Lib_Auth_Runner_GetVerificationMethods_ErrorObject,
+  Lib_Auth_Runner_GetVerificationMethods_LoginForm,
+  Lib_Auth_Runner_GetVerificationMethods_MatchClientType,
+  Lib_Auth_Runner_GetVerificationMethods_MatchLocale,
+  Lib_Auth_Runner_GetVerificationMethods_MatchLogin,
+  Lib_Auth_Runner_GetVerificationMethods_MatchPreAuthToken,
+  Lib_Auth_Runner_GetVerificationMethods_MatchSatCode,
+  Lib_Auth_Runner_GetVerificationMethods_ParsedMethods,
+  Lib_Auth_Runner_GetVerificationMethods_ParsedMultiFactorMethods,
+  Lib_Auth_Runner_GetVerificationMethods_PortalVersion,
+  Lib_Auth_Runner_GetVerificationMethods_Returns,
+  Lib_Auth_Runner_GetVerificationMethods_Sessions,
+  Lib_Auth_Runner_HandleLoginFailure_ErrorMessage,
+  Lib_Auth_Runner_HandleLoginFailure_RequestPath,
+  Lib_Auth_Runner_HandleLoginFailure_Returns,
+  Lib_Auth_Runner_HandleLoginFailure_Session,
+  Lib_Auth_Runner_Internal,
+  Lib_Auth_Runner_NewInformationDispatcher_Data,
+  Lib_Auth_Runner_NewInformationDispatcher_DataDebugParser,
+  Lib_Auth_Runner_NewInformationDispatcher_DataHash,
+  Lib_Auth_Runner_NewInformationDispatcher_DataPortalVersion,
+  Lib_Auth_Runner_NewInformationDispatcher_DetectedNew,
+  Lib_Auth_Runner_NewInformationDispatcher_Markup,
+  Lib_Auth_Runner_NewInformationDispatcher_Returns,
+  Lib_Auth_Runner_NewInformationDispatcher_Type,
+  Lib_Auth_Runner_RequestCode_AxiosRequestCodeRequestPath,
+  Lib_Auth_Runner_RequestCode_AxiosRequestCodeRequestPathValid,
+  Lib_Auth_Runner_RequestCode_ErrorObject,
+  Lib_Auth_Runner_RequestCode_MethodId,
+  Lib_Auth_Runner_RequestCode_ParsedRequestCode,
+  Lib_Auth_Runner_RequestCode_RequestCodeForm,
+  Lib_Auth_Runner_RequestCode_Returns,
+  Lib_Auth_Runner_RequestCode_Sessions,
+  Lib_Auth_Runner_ResetSession_Returns,
+  Lib_Auth_Runner_Session,
+  Lib_Auth_Runner_ValidateCode_AxiosValidateCodeRequestPath,
+  Lib_Auth_Runner_ValidateCode_AxiosValidateCodeRequestPathValid,
+  Lib_Auth_Runner_ValidateCode_ErrorObject,
+  Lib_Auth_Runner_ValidateCode_OtpCode,
+  Lib_Auth_Runner_ValidateCode_ParsedValidateCode,
+  Lib_Auth_Runner_ValidateCode_Returns,
+  Lib_Auth_Runner_ValidateCode_Sessions,
+  Lib_Auth_Runner_ValidateCode_ValidateCodeForm,
 } from '../types/lib/auth.d.ts';
 
 /**
@@ -142,7 +142,7 @@ import type {
  *
  * @since 1.0.0
  */
-export class ADTPulseAuth {
+export class Runner {
   /**
    * ADT Pulse Auth - Connection.
    *
@@ -153,7 +153,7 @@ export class ADTPulseAuth {
    *
    * @since 1.0.0
    */
-  readonly #connection: Lib_Auth_ADTPulseAuth_Connection;
+  readonly #connection: Lib_Auth_Runner_Connection;
 
   /**
    * ADT Pulse Auth - Credentials.
@@ -165,7 +165,7 @@ export class ADTPulseAuth {
    *
    * @since 1.0.0
    */
-  readonly #credentials: Lib_Auth_ADTPulseAuth_Credentials;
+  readonly #credentials: Lib_Auth_Runner_Credentials;
 
   /**
    * ADT Pulse Auth - Internal.
@@ -177,7 +177,7 @@ export class ADTPulseAuth {
    *
    * @since 1.0.0
    */
-  readonly #internal: Lib_Auth_ADTPulseAuth_Internal;
+  readonly #internal: Lib_Auth_Runner_Internal;
 
   /**
    * ADT Pulse Auth - Session.
@@ -189,7 +189,7 @@ export class ADTPulseAuth {
    *
    * @since 1.0.0
    */
-  #session: Lib_Auth_ADTPulseAuth_Session;
+  #session: Lib_Auth_Runner_Session;
 
   /**
    * ADT Pulse Auth - Browser.
@@ -201,7 +201,7 @@ export class ADTPulseAuth {
    *
    * @since 3.5.0
    */
-  readonly #browser: Lib_Auth_ADTPulseAuth_Browser;
+  readonly #browser: Lib_Auth_Runner_Browser;
 
   /**
    * ADT Pulse Auth - Browser Cache Directory.
@@ -213,7 +213,7 @@ export class ADTPulseAuth {
    *
    * @since 3.5.0
    */
-  readonly #browserCacheDirectory: Lib_Auth_ADTPulseAuth_BrowserCacheDirectory;
+  readonly #browserCacheDirectory: Lib_Auth_Runner_BrowserCacheDirectory;
 
   /**
    * ADT Pulse Auth - Fingerprint Prepared.
@@ -225,7 +225,7 @@ export class ADTPulseAuth {
    *
    * @since 3.5.0
    */
-  #fingerprintPrepared: Lib_Auth_ADTPulseAuth_FingerprintPrepared = false;
+  #fingerprintPrepared: Lib_Auth_Runner_FingerprintPrepared = false;
 
   /**
    * Lib - Auth - Constructor.
@@ -233,13 +233,13 @@ export class ADTPulseAuth {
    * Builds the initial connection, credentials, internal, and session state
    * so the instance starts from a clean logged-out baseline.
    *
-   * @param {Lib_Auth_ADTPulseAuth_Constructor_Config}         config         - Config.
-   * @param {Lib_Auth_ADTPulseAuth_Constructor_InternalConfig} internalConfig - Internal config.
+   * @param {Lib_Auth_Runner_Constructor_Config}         config         - Config.
+   * @param {Lib_Auth_Runner_Constructor_InternalConfig} internalConfig - Internal config.
    *
    * @since 1.0.0
    */
-  public constructor(config: Lib_Auth_ADTPulseAuth_Constructor_Config, internalConfig: Lib_Auth_ADTPulseAuth_Constructor_InternalConfig) {
-    const browsers: Lib_Auth_ADTPulseAuth_Constructor_Browsers = [
+  public constructor(config: Lib_Auth_Runner_Constructor_Config, internalConfig: Lib_Auth_Runner_Constructor_InternalConfig) {
+    const browsers: Lib_Auth_Runner_Constructor_Browsers = [
       'chrome',
       'edge',
       'firefox',
@@ -298,19 +298,19 @@ export class ADTPulseAuth {
    * Signs in to the portal and scrapes the MFA state so callers can present
    * the available verification methods to the user.
    *
-   * @returns {Lib_Auth_ADTPulseAuth_GetVerificationMethods_Returns}
+   * @returns {Lib_Auth_Runner_GetVerificationMethods_Returns}
    *
    * @since 1.0.0
    */
-  public async getVerificationMethods(): Lib_Auth_ADTPulseAuth_GetVerificationMethods_Returns {
-    let errorObject: Lib_Auth_ADTPulseAuth_GetVerificationMethods_ErrorObject = undefined;
+  public async getVerificationMethods(): Lib_Auth_Runner_GetVerificationMethods_Returns {
+    let errorObject: Lib_Auth_Runner_GetVerificationMethods_ErrorObject = undefined;
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getVerificationMethods()', 'info', `Attempting to retrieve verification methods from "${this.#internal['baseUrl']}"`);
+      debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'info', `Attempting to retrieve verification methods from "${this.#internal['baseUrl']}"`);
     }
 
     try {
-      const sessions: Lib_Auth_ADTPulseAuth_GetVerificationMethods_Sessions = {};
+      const sessions: Lib_Auth_Runner_GetVerificationMethods_Sessions = {};
 
       // Check if "this instance" has already retrieved verification methods.
       if (
@@ -318,7 +318,7 @@ export class ADTPulseAuth {
         || this.#session['status'] === 'not-required'
       ) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getVerificationMethods()', 'info', 'Already retrieved verification methods');
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'info', 'Already retrieved verification methods');
         }
 
         return {
@@ -345,7 +345,7 @@ export class ADTPulseAuth {
       // Check for server error response.
       if (sessions['axiosIndex'].status >= 400) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getVerificationMethods()', 'error', `The remote server responded with a HTTP ${sessions['axiosIndex'].status} status code`);
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'error', `The remote server responded with a HTTP ${sessions['axiosIndex'].status} status code`);
         }
 
         return {
@@ -360,7 +360,7 @@ export class ADTPulseAuth {
       // If the "ClientRequest" object does not exist in the Axios response.
       if (typeof sessions['axiosIndex']['request'] === 'undefined') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getVerificationMethods()', 'error', 'The HTTP client responded without the "request" object');
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'error', 'The HTTP client responded without the "request" object');
         }
 
         return {
@@ -372,18 +372,18 @@ export class ADTPulseAuth {
         };
       }
 
-      const axiosIndexRequestPath: Lib_Auth_ADTPulseAuth_GetVerificationMethods_AxiosIndexRequestPath = sessions['axiosIndex']['request'].path;
-      const axiosIndexRequestPathValid: Lib_Auth_ADTPulseAuth_GetVerificationMethods_AxiosIndexRequestPathValid = requestPathAccessSignIn.test(axiosIndexRequestPath);
+      const axiosIndexRequestPath: Lib_Auth_Runner_GetVerificationMethods_AxiosIndexRequestPath = sessions['axiosIndex']['request'].path;
+      const axiosIndexRequestPathValid: Lib_Auth_Runner_GetVerificationMethods_AxiosIndexRequestPathValid = LIB_REGEX_PATTERN_REQUEST_PATH_ACCESS_SIGN_IN.test(axiosIndexRequestPath);
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getVerificationMethods()', 'info', `Request path ➜ ${axiosIndexRequestPath}`);
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getVerificationMethods()', 'info', `Request path valid ➜ ${axiosIndexRequestPathValid}`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'info', `Request path ➜ ${axiosIndexRequestPath}`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'info', `Request path valid ➜ ${axiosIndexRequestPathValid}`);
       }
 
       // If the final URL of sessions.axiosIndex is not the sign-in page.
       if (axiosIndexRequestPathValid === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getVerificationMethods()', 'error', `"${axiosIndexRequestPath} is not the sign-in page`);
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'error', `"${axiosIndexRequestPath} is not the sign-in page`);
         }
 
         // Check if "this instance" was not signed in during this time.
@@ -399,7 +399,7 @@ export class ADTPulseAuth {
       }
 
       // Build an "application/x-www-form-urlencoded" form for use with logging in.
-      const loginForm: Lib_Auth_ADTPulseAuth_GetVerificationMethods_LoginForm = new URLSearchParams();
+      const loginForm: Lib_Auth_Runner_GetVerificationMethods_LoginForm = new URLSearchParams();
 
       loginForm.append('usernameForm', this.#credentials['username']);
       loginForm.append('passwordForm', this.#credentials['password']);
@@ -416,7 +416,7 @@ export class ADTPulseAuth {
        *
        * @since 1.0.0
        */
-      this.#session.portalVersion = axiosIndexRequestPath.replace(requestPathAccessSignIn, '$2') as Lib_Auth_ADTPulseAuth_GetVerificationMethods_PortalVersion;
+      this.#session.portalVersion = axiosIndexRequestPath.replace(LIB_REGEX_PATTERN_REQUEST_PATH_ACCESS_SIGN_IN, '$2') as Lib_Auth_Runner_GetVerificationMethods_PortalVersion;
 
       /**
        * Check if "portalVersion" needs documenting or testing.
@@ -447,7 +447,7 @@ export class ADTPulseAuth {
       // Check for server error response.
       if (sessions['axiosSignIn'].status >= 400) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getVerificationMethods()', 'error', `The remote server responded with a HTTP ${sessions['axiosSignIn'].status} status code`);
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'error', `The remote server responded with a HTTP ${sessions['axiosSignIn'].status} status code`);
         }
 
         return {
@@ -462,7 +462,7 @@ export class ADTPulseAuth {
       // If the "ClientRequest" object does not exist in the Axios response.
       if (typeof sessions['axiosSignIn']['request'] === 'undefined') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getVerificationMethods()', 'error', 'The HTTP client responded without the "request" object');
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'error', 'The HTTP client responded without the "request" object');
         }
 
         return {
@@ -474,18 +474,18 @@ export class ADTPulseAuth {
         };
       }
 
-      const axiosSignInRequestPath: Lib_Auth_ADTPulseAuth_GetVerificationMethods_AxiosSignInRequestPath = sessions['axiosSignIn']['request'].path;
-      const axiosSignInRequestPathValid: Lib_Auth_ADTPulseAuth_GetVerificationMethods_AxiosSignInRequestPathValid = requestPathMfaMfaSignInWorkflowChallenge.test(axiosSignInRequestPath) || requestPathSummarySummary.test(axiosSignInRequestPath);
+      const axiosSignInRequestPath: Lib_Auth_Runner_GetVerificationMethods_AxiosSignInRequestPath = sessions['axiosSignIn']['request'].path;
+      const axiosSignInRequestPathValid: Lib_Auth_Runner_GetVerificationMethods_AxiosSignInRequestPathValid = LIB_REGEX_PATTERN_REQUEST_PATH_MFA_MFA_SIGN_IN_WORKFLOW_CHALLENGE.test(axiosSignInRequestPath) || LIB_REGEX_PATTERN_REQUEST_PATH_SUMMARY_SUMMARY.test(axiosSignInRequestPath);
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getVerificationMethods()', 'info', `Request path ➜ ${axiosSignInRequestPath}`);
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getVerificationMethods()', 'info', `Request path valid ➜ ${axiosSignInRequestPathValid}`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'info', `Request path ➜ ${axiosSignInRequestPath}`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'info', `Request path valid ➜ ${axiosSignInRequestPathValid}`);
       }
 
       // Test if the login response does not require further verification.
-      if (requestPathSummarySummary.test(axiosSignInRequestPath) === true) {
+      if (LIB_REGEX_PATTERN_REQUEST_PATH_SUMMARY_SUMMARY.test(axiosSignInRequestPath) === true) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getVerificationMethods()', 'info', `Verification methods not required from "${this.#internal['baseUrl']}"`);
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'info', `Verification methods not required from "${this.#internal['baseUrl']}"`);
         }
 
         // Mark the session for "this instance" as authenticated.
@@ -502,11 +502,11 @@ export class ADTPulseAuth {
       }
 
       // Test if the login response had an error.
-      if (requestPathAccessSignIn.test(axiosSignInRequestPath) === true || requestPathAccessSignInEXxPartnerAdt.test(axiosSignInRequestPath) === true) {
-        const errorMessage: Lib_Auth_ADTPulseAuth_GetVerificationMethods_ErrorMessage = fetchErrorMessage(sessions['axiosSignIn']);
+      if (LIB_REGEX_PATTERN_REQUEST_PATH_ACCESS_SIGN_IN.test(axiosSignInRequestPath) === true || LIB_REGEX_PATTERN_REQUEST_PATH_ACCESS_SIGN_IN_E_XX_PARTNER_ADT.test(axiosSignInRequestPath) === true) {
+        const errorMessage: Lib_Auth_Runner_GetVerificationMethods_ErrorMessage = fetchErrorMessage(sessions['axiosSignIn']);
 
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getVerificationMethods()', 'error', errorMessage ?? 'Unknown error');
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'error', errorMessage ?? 'Unknown error');
         }
 
         // Mark the session for "this instance" as de-authenticated.
@@ -524,7 +524,7 @@ export class ADTPulseAuth {
       // If the final URL of sessions.axiosSignIn is not the workflow challenge page.
       if (axiosSignInRequestPathValid === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getVerificationMethods()', 'error', `"${axiosSignInRequestPath}" is not the workflow challenge page`);
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'error', `"${axiosSignInRequestPath}" is not the workflow challenge page`);
         }
 
         // Check if "this instance" was not signed in during this time.
@@ -542,7 +542,7 @@ export class ADTPulseAuth {
       // Make sure we are able to use the "String.prototype.match()" method on the response data.
       if (typeof sessions['axiosSignIn'].data !== 'string') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getVerificationMethods()', 'error', 'The response body of the workflow challenge page is not of type "string"');
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'error', 'The response body of the workflow challenge page is not of type "string"');
         }
 
         return {
@@ -563,11 +563,11 @@ export class ADTPulseAuth {
        *
        * @since 1.0.0
        */
-      const matchClientType: Lib_Auth_ADTPulseAuth_GetVerificationMethods_MatchClientType = sessions['axiosSignIn'].data.match(objectKeyClientType);
-      const matchLocale: Lib_Auth_ADTPulseAuth_GetVerificationMethods_MatchLocale = sessions['axiosSignIn'].data.match(objectKeyLocale);
-      const matchLogin: Lib_Auth_ADTPulseAuth_GetVerificationMethods_MatchLogin = sessions['axiosSignIn'].data.match(objectKeyLogin);
-      const matchPreAuthToken: Lib_Auth_ADTPulseAuth_GetVerificationMethods_MatchPreAuthToken = sessions['axiosSignIn'].data.match(objectKeyPreAuthToken);
-      const matchSatCode: Lib_Auth_ADTPulseAuth_GetVerificationMethods_MatchSatCode = sessions['axiosSignIn'].data.match(objectKeySat);
+      const matchClientType: Lib_Auth_Runner_GetVerificationMethods_MatchClientType = sessions['axiosSignIn'].data.match(LIB_REGEX_PATTERN_OBJECT_KEY_CLIENT_TYPE);
+      const matchLocale: Lib_Auth_Runner_GetVerificationMethods_MatchLocale = sessions['axiosSignIn'].data.match(LIB_REGEX_PATTERN_OBJECT_KEY_LOCALE);
+      const matchLogin: Lib_Auth_Runner_GetVerificationMethods_MatchLogin = sessions['axiosSignIn'].data.match(LIB_REGEX_PATTERN_OBJECT_KEY_LOGIN);
+      const matchPreAuthToken: Lib_Auth_Runner_GetVerificationMethods_MatchPreAuthToken = sessions['axiosSignIn'].data.match(LIB_REGEX_PATTERN_OBJECT_KEY_PRE_AUTH_TOKEN);
+      const matchSatCode: Lib_Auth_Runner_GetVerificationMethods_MatchSatCode = sessions['axiosSignIn'].data.match(LIB_REGEX_PATTERN_OBJECT_KEY_SAT);
       this.#session['mfa'].clientType = (matchClientType !== null && matchClientType.length >= 2) ? matchClientType[1]! : null;
       this.#session['mfa'].locale = (matchLocale !== null && matchLocale.length >= 2) ? matchLocale[1]! : null;
       this.#session['mfa'].login = (matchLogin !== null && matchLogin.length >= 2) ? matchLogin[1]! : null;
@@ -582,7 +582,7 @@ export class ADTPulseAuth {
         || this.#session['mfa']['satCode'] === null // Make sure the "sat" key exists in "window.g.mfa" object.
       ) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getVerificationMethods()', 'error', 'Failed to retrieve required MFA details from the workflow challenge page');
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'error', 'Failed to retrieve required MFA details from the workflow challenge page');
         }
 
         return {
@@ -621,7 +621,7 @@ export class ADTPulseAuth {
       // Check for server error response.
       if (sessions['axiosMethods'].status >= 400) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getVerificationMethods()', 'error', `The remote server responded with a HTTP ${sessions['axiosMethods'].status} status code`);
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'error', `The remote server responded with a HTTP ${sessions['axiosMethods'].status} status code`);
         }
 
         return {
@@ -636,7 +636,7 @@ export class ADTPulseAuth {
       // If the "ClientRequest" object does not exist in the Axios response.
       if (typeof sessions['axiosMethods']['request'] === 'undefined') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getVerificationMethods()', 'error', 'The HTTP client responded without the "request" object');
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'error', 'The HTTP client responded without the "request" object');
         }
 
         return {
@@ -648,18 +648,18 @@ export class ADTPulseAuth {
         };
       }
 
-      const axiosMethodsRequestPath: Lib_Auth_ADTPulseAuth_GetVerificationMethods_AxiosMethodsRequestPath = sessions['axiosMethods']['request'].path;
-      const axiosMethodsRequestPathValid: Lib_Auth_ADTPulseAuth_GetVerificationMethods_AxiosMethodsRequestPathValid = requestPathNgaServRunRraProxyHrefRestIcontrolUiClientMultiFactorAuthSatXx.test(axiosMethodsRequestPath);
+      const axiosMethodsRequestPath: Lib_Auth_Runner_GetVerificationMethods_AxiosMethodsRequestPath = sessions['axiosMethods']['request'].path;
+      const axiosMethodsRequestPathValid: Lib_Auth_Runner_GetVerificationMethods_AxiosMethodsRequestPathValid = LIB_REGEX_PATTERN_REQUEST_PATH_NGA_SERV_RUN_RRA_PROXY_HREF_REST_ICONTROL_UI_CLIENT_MULTI_FACTOR_AUTH_SAT_XX.test(axiosMethodsRequestPath);
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getVerificationMethods()', 'info', `Request path ➜ ${axiosMethodsRequestPath}`);
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getVerificationMethods()', 'info', `Request path valid ➜ ${axiosMethodsRequestPathValid}`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'info', `Request path ➜ ${axiosMethodsRequestPath}`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'info', `Request path valid ➜ ${axiosMethodsRequestPathValid}`);
       }
 
       // If the final URL of sessions.axiosMethods is not the MFA auth page.
       if (axiosMethodsRequestPathValid === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getVerificationMethods()', 'error', `"${axiosMethodsRequestPath}" is not the MFA auth page`);
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'error', `"${axiosMethodsRequestPath}" is not the MFA auth page`);
         }
 
         // Check if "this instance" was not signed in during this time.
@@ -675,12 +675,12 @@ export class ADTPulseAuth {
       }
 
       // Parse the JSON response.
-      const parsedMethods: Lib_Auth_ADTPulseAuth_GetVerificationMethods_ParsedMethods = multiFactorAuth.safeParse(sessions['axiosMethods'].data);
+      const parsedMethods: Lib_Auth_Runner_GetVerificationMethods_ParsedMethods = multiFactorAuth.safeParse(sessions['axiosMethods'].data);
 
       // If the response body does not match the expected schema.
       if (parsedMethods.success === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getVerificationMethods()', 'error', 'The response body of the MFA auth page is invalid');
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'error', 'The response body of the MFA auth page is invalid');
         }
 
         return {
@@ -701,12 +701,12 @@ export class ADTPulseAuth {
        *
        * @since 1.0.0
        */
-      const parsedMultiFactorMethods: Lib_Auth_ADTPulseAuth_GetVerificationMethods_ParsedMultiFactorMethods = parseMultiFactorMethods(parsedMethods.data);
+      const parsedMultiFactorMethods: Lib_Auth_Runner_GetVerificationMethods_ParsedMultiFactorMethods = parseMultiFactorMethods(parsedMethods.data);
 
       // If the verification methods come back as an empty array.
       if (parsedMultiFactorMethods.length === 0) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getVerificationMethods()', 'error', 'Failed to retrieve verification methods');
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'error', 'Failed to retrieve verification methods');
         }
 
         return {
@@ -725,7 +725,7 @@ export class ADTPulseAuth {
       this.#session.status = 'complete';
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getVerificationMethods()', 'success', `Successfully retrieved verification methods from "${this.#internal['baseUrl']}"`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'success', `Successfully retrieved verification methods from "${this.#internal['baseUrl']}"`);
       }
 
       return {
@@ -741,7 +741,7 @@ export class ADTPulseAuth {
     }
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getVerificationMethods()', 'error', 'Method encountered an error during execution');
+      debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'error', 'Method encountered an error during execution');
       stackTracer('serialize-error', errorObject);
     }
 
@@ -760,23 +760,23 @@ export class ADTPulseAuth {
    * Asks the portal to send a one-time passcode through the chosen
    * verification method before the code can be validated.
    *
-   * @param {Lib_Auth_ADTPulseAuth_RequestCode_MethodId} methodId - Method id.
+   * @param {Lib_Auth_Runner_RequestCode_MethodId} methodId - Method id.
    *
-   * @returns {Lib_Auth_ADTPulseAuth_RequestCode_Returns}
+   * @returns {Lib_Auth_Runner_RequestCode_Returns}
    *
    * @since 1.0.0
    */
-  public async requestCode(methodId: Lib_Auth_ADTPulseAuth_RequestCode_MethodId): Lib_Auth_ADTPulseAuth_RequestCode_Returns {
-    let errorObject: Lib_Auth_ADTPulseAuth_RequestCode_ErrorObject = undefined;
+  public async requestCode(methodId: Lib_Auth_Runner_RequestCode_MethodId): Lib_Auth_Runner_RequestCode_Returns {
+    let errorObject: Lib_Auth_Runner_RequestCode_ErrorObject = undefined;
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.requestCode()', 'info', `Attempting to request a code using the "${methodId}" method at "${this.#internal['baseUrl']}"`);
+      debugLog(this.#internal['logger'], 'auth.ts / Runner.requestCode()', 'info', `Attempting to request a code using the "${methodId}" method at "${this.#internal['baseUrl']}"`);
     }
 
     // Validate if the verification method exists.
     if (this.#session['mfa']['verificationMethods'].find((device) => device['id'] === methodId) === undefined) {
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.requestCode()', 'error', `The "${methodId}" verification method does not exist. Did you run the "getVerificationMethods()" yet?`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.requestCode()', 'error', `The "${methodId}" verification method does not exist. Did you run the "getVerificationMethods()" yet?`);
       }
 
       return {
@@ -789,10 +789,10 @@ export class ADTPulseAuth {
     }
 
     try {
-      const sessions: Lib_Auth_ADTPulseAuth_RequestCode_Sessions = {};
+      const sessions: Lib_Auth_Runner_RequestCode_Sessions = {};
 
       // Build an "application/x-www-form-urlencoded" form for use with requesting a code.
-      const requestCodeForm: Lib_Auth_ADTPulseAuth_RequestCode_RequestCodeForm = new URLSearchParams();
+      const requestCodeForm: Lib_Auth_Runner_RequestCode_RequestCodeForm = new URLSearchParams();
 
       requestCodeForm.append('id', methodId);
 
@@ -825,7 +825,7 @@ export class ADTPulseAuth {
       // Check for server error response.
       if (sessions['axiosRequestCode'].status >= 400) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.requestCode()', 'error', `The remote server responded with a HTTP ${sessions['axiosRequestCode'].status} status code`);
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.requestCode()', 'error', `The remote server responded with a HTTP ${sessions['axiosRequestCode'].status} status code`);
         }
 
         return {
@@ -840,7 +840,7 @@ export class ADTPulseAuth {
       // If the "ClientRequest" object does not exist in the Axios response.
       if (typeof sessions['axiosRequestCode']['request'] === 'undefined') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.requestCode()', 'error', 'The HTTP client responded without the "request" object');
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.requestCode()', 'error', 'The HTTP client responded without the "request" object');
         }
 
         return {
@@ -852,18 +852,18 @@ export class ADTPulseAuth {
         };
       }
 
-      const axiosRequestCodeRequestPath: Lib_Auth_ADTPulseAuth_RequestCode_AxiosRequestCodeRequestPath = sessions['axiosRequestCode']['request'].path;
-      const axiosRequestCodeRequestPathValid: Lib_Auth_ADTPulseAuth_RequestCode_AxiosRequestCodeRequestPathValid = requestPathNgaServRunRraProxyHrefRestAdtUiClientMultiFactorAuthRequestOtpForRegisteredPropertySatXx.test(axiosRequestCodeRequestPath);
+      const axiosRequestCodeRequestPath: Lib_Auth_Runner_RequestCode_AxiosRequestCodeRequestPath = sessions['axiosRequestCode']['request'].path;
+      const axiosRequestCodeRequestPathValid: Lib_Auth_Runner_RequestCode_AxiosRequestCodeRequestPathValid = LIB_REGEX_PATTERN_REQUEST_PATH_NGA_SERV_RUN_RRA_PROXY_HREF_REST_ADT_UI_CLIENT_MULTI_FACTOR_AUTH_REQUEST_OTP_FOR_REGISTERED_PROPERTY_SAT_XX.test(axiosRequestCodeRequestPath);
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.requestCode()', 'info', `Request path ➜ ${axiosRequestCodeRequestPath}`);
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.requestCode()', 'info', `Request path valid ➜ ${axiosRequestCodeRequestPathValid}`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.requestCode()', 'info', `Request path ➜ ${axiosRequestCodeRequestPath}`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.requestCode()', 'info', `Request path valid ➜ ${axiosRequestCodeRequestPathValid}`);
       }
 
       // If the final URL of sessions.axiosRequestCode is not the request code page.
       if (axiosRequestCodeRequestPathValid === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.requestCode()', 'error', `"${axiosRequestCodeRequestPath}" is not the request code page`);
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.requestCode()', 'error', `"${axiosRequestCodeRequestPath}" is not the request code page`);
         }
 
         // Check if "this instance" was not signed in during this time.
@@ -879,12 +879,12 @@ export class ADTPulseAuth {
       }
 
       // Parse the JSON response.
-      const parsedRequestCode: Lib_Auth_ADTPulseAuth_RequestCode_ParsedRequestCode = otpResponse.safeParse(sessions['axiosRequestCode'].data);
+      const parsedRequestCode: Lib_Auth_Runner_RequestCode_ParsedRequestCode = otpResponse.safeParse(sessions['axiosRequestCode'].data);
 
       // If the response body does not match the expected schema.
       if (parsedRequestCode.success === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.requestCode()', 'error', 'The response body of the request code page is invalid');
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.requestCode()', 'error', 'The response body of the request code page is invalid');
         }
 
         return {
@@ -899,7 +899,7 @@ export class ADTPulseAuth {
       // Check if the method ID entered is invalid.
       if (parsedRequestCode.data['detail'].includes('OK') === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.requestCode()', 'error', `Unable to get a verification code ➜ "${parsedRequestCode.data['detail']}"`);
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.requestCode()', 'error', `Unable to get a verification code ➜ "${parsedRequestCode.data['detail']}"`);
         }
 
         return {
@@ -912,7 +912,7 @@ export class ADTPulseAuth {
       }
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.requestCode()', 'success', `Successfully requested a code for "${methodId}" at "${this.#internal['baseUrl']}"`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.requestCode()', 'success', `Successfully requested a code for "${methodId}" at "${this.#internal['baseUrl']}"`);
       }
 
       return {
@@ -925,7 +925,7 @@ export class ADTPulseAuth {
     }
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.requestCode()', 'error', 'Method encountered an error during execution');
+      debugLog(this.#internal['logger'], 'auth.ts / Runner.requestCode()', 'error', 'Method encountered an error during execution');
       stackTracer('serialize-error', errorObject);
     }
 
@@ -944,23 +944,23 @@ export class ADTPulseAuth {
    * Submits the one-time passcode to the portal and stores the issued token
    * so the sign-in flow can continue to the device trust step.
    *
-   * @param {Lib_Auth_ADTPulseAuth_ValidateCode_OtpCode} otpCode - Otp code.
+   * @param {Lib_Auth_Runner_ValidateCode_OtpCode} otpCode - Otp code.
    *
-   * @returns {Lib_Auth_ADTPulseAuth_ValidateCode_Returns}
+   * @returns {Lib_Auth_Runner_ValidateCode_Returns}
    *
    * @since 1.0.0
    */
-  public async validateCode(otpCode: Lib_Auth_ADTPulseAuth_ValidateCode_OtpCode): Lib_Auth_ADTPulseAuth_ValidateCode_Returns {
-    let errorObject: Lib_Auth_ADTPulseAuth_ValidateCode_ErrorObject = undefined;
+  public async validateCode(otpCode: Lib_Auth_Runner_ValidateCode_OtpCode): Lib_Auth_Runner_ValidateCode_Returns {
+    let errorObject: Lib_Auth_Runner_ValidateCode_ErrorObject = undefined;
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.validateCode()', 'info', `Attempting to validate verification code at "${this.#internal['baseUrl']}"`);
+      debugLog(this.#internal['logger'], 'auth.ts / Runner.validateCode()', 'info', `Attempting to validate verification code at "${this.#internal['baseUrl']}"`);
     }
 
     // Validate the verification code format.
-    if (textOneTimePasscode.test(otpCode) === false) {
+    if (LIB_REGEX_PATTERN_TEXT_ONE_TIME_PASSCODE.test(otpCode) === false) {
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.validateCode()', 'error', `"${otpCode}" is an invalid verification code format`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.validateCode()', 'error', `"${otpCode}" is an invalid verification code format`);
       }
 
       return {
@@ -973,10 +973,10 @@ export class ADTPulseAuth {
     }
 
     try {
-      const sessions: Lib_Auth_ADTPulseAuth_ValidateCode_Sessions = {};
+      const sessions: Lib_Auth_Runner_ValidateCode_Sessions = {};
 
       // Build an "application/x-www-form-urlencoded" form for use with validating a code.
-      const validateCodeForm: Lib_Auth_ADTPulseAuth_ValidateCode_ValidateCodeForm = new URLSearchParams();
+      const validateCodeForm: Lib_Auth_Runner_ValidateCode_ValidateCodeForm = new URLSearchParams();
 
       validateCodeForm.append('otp', otpCode);
 
@@ -1009,7 +1009,7 @@ export class ADTPulseAuth {
       // Check for server error response.
       if (sessions['axiosValidateCode'].status >= 400) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.validateCode()', 'error', `The remote server responded with a HTTP ${sessions['axiosValidateCode'].status} status code`);
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.validateCode()', 'error', `The remote server responded with a HTTP ${sessions['axiosValidateCode'].status} status code`);
         }
 
         return {
@@ -1024,7 +1024,7 @@ export class ADTPulseAuth {
       // If the "ClientRequest" object does not exist in the Axios response.
       if (typeof sessions['axiosValidateCode']['request'] === 'undefined') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.validateCode()', 'error', 'The HTTP client responded without the "request" object');
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.validateCode()', 'error', 'The HTTP client responded without the "request" object');
         }
 
         return {
@@ -1036,18 +1036,18 @@ export class ADTPulseAuth {
         };
       }
 
-      const axiosValidateCodeRequestPath: Lib_Auth_ADTPulseAuth_ValidateCode_AxiosValidateCodeRequestPath = sessions['axiosValidateCode']['request'].path;
-      const axiosValidateCodeRequestPathValid: Lib_Auth_ADTPulseAuth_ValidateCode_AxiosValidateCodeRequestPathValid = requestPathNgaServRunRraProxyHrefRestAdtUiClientMultiFactorAuthValidateOtpSatXx.test(axiosValidateCodeRequestPath);
+      const axiosValidateCodeRequestPath: Lib_Auth_Runner_ValidateCode_AxiosValidateCodeRequestPath = sessions['axiosValidateCode']['request'].path;
+      const axiosValidateCodeRequestPathValid: Lib_Auth_Runner_ValidateCode_AxiosValidateCodeRequestPathValid = LIB_REGEX_PATTERN_REQUEST_PATH_NGA_SERV_RUN_RRA_PROXY_HREF_REST_ADT_UI_CLIENT_MULTI_FACTOR_AUTH_VALIDATE_OTP_SAT_XX.test(axiosValidateCodeRequestPath);
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.validateCode()', 'info', `Request path ➜ ${axiosValidateCodeRequestPath}`);
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.validateCode()', 'info', `Request path valid ➜ ${axiosValidateCodeRequestPathValid}`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.validateCode()', 'info', `Request path ➜ ${axiosValidateCodeRequestPath}`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.validateCode()', 'info', `Request path valid ➜ ${axiosValidateCodeRequestPathValid}`);
       }
 
       // If the final URL of sessions.axiosValidateCode is not the validate code page.
       if (axiosValidateCodeRequestPathValid === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.validateCode()', 'error', `"${axiosValidateCodeRequestPath}" is not the validate code page`);
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.validateCode()', 'error', `"${axiosValidateCodeRequestPath}" is not the validate code page`);
         }
 
         // Check if "this instance" was not signed in during this time.
@@ -1068,7 +1068,7 @@ export class ADTPulseAuth {
         && sessions['axiosValidateCode'].data === ''
       ) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.validateCode()', 'error', 'Already passed verification');
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.validateCode()', 'error', 'Already passed verification');
         }
 
         return {
@@ -1079,12 +1079,12 @@ export class ADTPulseAuth {
       }
 
       // Parse the JSON response.
-      const parsedValidateCode: Lib_Auth_ADTPulseAuth_ValidateCode_ParsedValidateCode = otpResponse.safeParse(sessions['axiosValidateCode'].data);
+      const parsedValidateCode: Lib_Auth_Runner_ValidateCode_ParsedValidateCode = otpResponse.safeParse(sessions['axiosValidateCode'].data);
 
       // If the response body does not match the expected schema.
       if (parsedValidateCode.success === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.validateCode()', 'error', 'The response body of the validate code page is invalid');
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.validateCode()', 'error', 'The response body of the validate code page is invalid');
         }
 
         return {
@@ -1099,7 +1099,7 @@ export class ADTPulseAuth {
       // Check if the verification code entered is invalid.
       if (parsedValidateCode.data['detail'].startsWith('u=') === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.validateCode()', 'error', 'The verification code submitted is either invalidated or expired');
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.validateCode()', 'error', 'The verification code submitted is either invalidated or expired');
         }
 
         return {
@@ -1115,7 +1115,7 @@ export class ADTPulseAuth {
       this.#session['mfa'].token = parsedValidateCode.data['detail'];
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.validateCode()', 'success', `Successfully validated verification code at "${this.#internal['baseUrl']}"`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.validateCode()', 'success', `Successfully validated verification code at "${this.#internal['baseUrl']}"`);
       }
 
       return {
@@ -1128,7 +1128,7 @@ export class ADTPulseAuth {
     }
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.validateCode()', 'error', 'Method encountered an error during execution');
+      debugLog(this.#internal['logger'], 'auth.ts / Runner.validateCode()', 'error', 'Method encountered an error during execution');
       stackTracer('serialize-error', errorObject);
     }
 
@@ -1147,19 +1147,19 @@ export class ADTPulseAuth {
    * Polls the portal for devices already marked as trusted so duplicate
    * names can be rejected before adding a new trusted device.
    *
-   * @returns {Lib_Auth_ADTPulseAuth_GetTrustedDevices_Returns}
+   * @returns {Lib_Auth_Runner_GetTrustedDevices_Returns}
    *
    * @since 1.0.0
    */
-  public async getTrustedDevices(): Lib_Auth_ADTPulseAuth_GetTrustedDevices_Returns {
-    let errorObject: Lib_Auth_ADTPulseAuth_GetTrustedDevices_ErrorObject = undefined;
+  public async getTrustedDevices(): Lib_Auth_Runner_GetTrustedDevices_Returns {
+    let errorObject: Lib_Auth_Runner_GetTrustedDevices_ErrorObject = undefined;
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getTrustedDevices()', 'info', `Attempting to retrieve trusted devices at "${this.#internal['baseUrl']}"`);
+      debugLog(this.#internal['logger'], 'auth.ts / Runner.getTrustedDevices()', 'info', `Attempting to retrieve trusted devices at "${this.#internal['baseUrl']}"`);
     }
 
     try {
-      const sessions: Lib_Auth_ADTPulseAuth_GetTrustedDevices_Sessions = {};
+      const sessions: Lib_Auth_Runner_GetTrustedDevices_Sessions = {};
 
       // sessions.axiosDevicePoll: Emulate a multi-factor device polling request.
       sessions.axiosDevicePoll = await this.#session['httpClient'].get<unknown>(
@@ -1187,7 +1187,7 @@ export class ADTPulseAuth {
       // Check for server error response.
       if (sessions['axiosDevicePoll'].status >= 400) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getTrustedDevices()', 'error', `The remote server responded with a HTTP ${sessions['axiosDevicePoll'].status} status code`);
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.getTrustedDevices()', 'error', `The remote server responded with a HTTP ${sessions['axiosDevicePoll'].status} status code`);
         }
 
         return {
@@ -1202,7 +1202,7 @@ export class ADTPulseAuth {
       // If the "ClientRequest" object does not exist in the Axios response.
       if (typeof sessions['axiosDevicePoll']['request'] === 'undefined') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getTrustedDevices()', 'error', 'The HTTP client responded without the "request" object');
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.getTrustedDevices()', 'error', 'The HTTP client responded without the "request" object');
         }
 
         return {
@@ -1214,18 +1214,18 @@ export class ADTPulseAuth {
         };
       }
 
-      const axiosDevicePollRequestPath: Lib_Auth_ADTPulseAuth_GetTrustedDevices_AxiosDevicePollRequestPath = sessions['axiosDevicePoll']['request'].path;
-      const axiosDevicePollRequestPathValid: Lib_Auth_ADTPulseAuth_GetTrustedDevices_AxiosDevicePollRequestPathValid = requestPathNgaServRunRraProxyOnlyClientMultiFactorAuthExcludeSatXxHrefRestAdtUiUpdatesSatXx.test(axiosDevicePollRequestPath);
+      const axiosDevicePollRequestPath: Lib_Auth_Runner_GetTrustedDevices_AxiosDevicePollRequestPath = sessions['axiosDevicePoll']['request'].path;
+      const axiosDevicePollRequestPathValid: Lib_Auth_Runner_GetTrustedDevices_AxiosDevicePollRequestPathValid = LIB_REGEX_PATTERN_REQUEST_PATH_NGA_SERV_RUN_RRA_PROXY_ONLY_CLIENT_MULTI_FACTOR_AUTH_EXCLUDE_SAT_XX_HREF_REST_ADT_UI_UPDATES_SAT_XX.test(axiosDevicePollRequestPath);
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getTrustedDevices()', 'info', `Request path ➜ ${axiosDevicePollRequestPath}`);
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getTrustedDevices()', 'info', `Request path valid ➜ ${axiosDevicePollRequestPathValid}`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.getTrustedDevices()', 'info', `Request path ➜ ${axiosDevicePollRequestPath}`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.getTrustedDevices()', 'info', `Request path valid ➜ ${axiosDevicePollRequestPathValid}`);
       }
 
       // If the final URL of sessions.axiosDevicePoll is not the device polling page.
       if (axiosDevicePollRequestPathValid === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getTrustedDevices()', 'error', `"${axiosDevicePollRequestPath}" is not the device polling page`);
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.getTrustedDevices()', 'error', `"${axiosDevicePollRequestPath}" is not the device polling page`);
         }
 
         // Check if "this instance" was not signed in during this time.
@@ -1241,7 +1241,7 @@ export class ADTPulseAuth {
       }
 
       // Parse the JSON response.
-      const parsedDevicePoll: Lib_Auth_ADTPulseAuth_GetTrustedDevices_ParsedDevicePoll = multiFactorAuth.safeParse(_.get(sessions['axiosDevicePoll'].data, [
+      const parsedDevicePoll: Lib_Auth_Runner_GetTrustedDevices_ParsedDevicePoll = multiFactorAuth.safeParse(_.get(sessions['axiosDevicePoll'].data, [
         'update',
         0,
         'data',
@@ -1252,7 +1252,7 @@ export class ADTPulseAuth {
       // If the response body does not match the expected schema.
       if (parsedDevicePoll.success === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getTrustedDevices()', 'error', 'The response body of the device polling page is invalid');
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.getTrustedDevices()', 'error', 'The response body of the device polling page is invalid');
         }
 
         return {
@@ -1273,13 +1273,13 @@ export class ADTPulseAuth {
        *
        * @since 1.0.0
        */
-      const parsedTrustedDevices: Lib_Auth_ADTPulseAuth_GetTrustedDevices_ParsedTrustedDevices = parseMultiFactorTrustedDevices(parsedDevicePoll.data);
+      const parsedTrustedDevices: Lib_Auth_Runner_GetTrustedDevices_ParsedTrustedDevices = parseMultiFactorTrustedDevices(parsedDevicePoll.data);
 
       // Save the trusted devices into "this instance".
       this.#session['mfa'].trustedDevices = parsedTrustedDevices;
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getTrustedDevices()', 'success', `Successfully retrieved trusted devices at "${this.#internal['baseUrl']}"`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.getTrustedDevices()', 'success', `Successfully retrieved trusted devices at "${this.#internal['baseUrl']}"`);
       }
 
       return {
@@ -1294,7 +1294,7 @@ export class ADTPulseAuth {
     }
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getTrustedDevices()', 'error', 'Method encountered an error during execution');
+      debugLog(this.#internal['logger'], 'auth.ts / Runner.getTrustedDevices()', 'error', 'Method encountered an error during execution');
       stackTracer('serialize-error', errorObject);
     }
 
@@ -1313,23 +1313,23 @@ export class ADTPulseAuth {
    * Registers this client as a trusted device on the portal so future
    * sign-ins with the generated fingerprint skip the MFA challenge.
    *
-   * @param {Lib_Auth_ADTPulseAuth_AddTrustedDevice_DeviceName} deviceName - Device name.
+   * @param {Lib_Auth_Runner_AddTrustedDevice_DeviceName} deviceName - Device name.
    *
-   * @returns {Lib_Auth_ADTPulseAuth_AddTrustedDevice_Returns}
+   * @returns {Lib_Auth_Runner_AddTrustedDevice_Returns}
    *
    * @since 1.0.0
    */
-  public async addTrustedDevice(deviceName: Lib_Auth_ADTPulseAuth_AddTrustedDevice_DeviceName): Lib_Auth_ADTPulseAuth_AddTrustedDevice_Returns {
-    let errorObject: Lib_Auth_ADTPulseAuth_AddTrustedDevice_ErrorObject = undefined;
+  public async addTrustedDevice(deviceName: Lib_Auth_Runner_AddTrustedDevice_DeviceName): Lib_Auth_Runner_AddTrustedDevice_Returns {
+    let errorObject: Lib_Auth_Runner_AddTrustedDevice_ErrorObject = undefined;
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.addTrustedDevice()', 'info', `Attempting to add trusted device at "${this.#internal['baseUrl']}"`);
+      debugLog(this.#internal['logger'], 'auth.ts / Runner.addTrustedDevice()', 'info', `Attempting to add trusted device at "${this.#internal['baseUrl']}"`);
     }
 
     // Validate if the trusted device name already exists.
     if (this.#session['mfa']['trustedDevices'].find((trustedDevice) => trustedDevice['name'] === encodeURIComponent(deviceName)) !== undefined) { // Will be encoded twice, intentional.
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.addTrustedDevice()', 'error', 'The name for the trusted device already exists');
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.addTrustedDevice()', 'error', 'The name for the trusted device already exists');
       }
 
       return {
@@ -1344,7 +1344,7 @@ export class ADTPulseAuth {
     // Validate the trusted device name format.
     if (deviceName.length < 1 || deviceName.length > 100) {
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.addTrustedDevice()', 'error', 'The name for the trusted device must be between 1 to 100 characters');
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.addTrustedDevice()', 'error', 'The name for the trusted device must be between 1 to 100 characters');
       }
 
       return {
@@ -1357,10 +1357,10 @@ export class ADTPulseAuth {
     }
 
     try {
-      const sessions: Lib_Auth_ADTPulseAuth_AddTrustedDevice_Sessions = {};
+      const sessions: Lib_Auth_Runner_AddTrustedDevice_Sessions = {};
 
       // Build an "application/x-www-form-urlencoded" form for use with adding a trusted device.
-      const trustedDeviceForm: Lib_Auth_ADTPulseAuth_AddTrustedDevice_TrustedDeviceForm = new URLSearchParams();
+      const trustedDeviceForm: Lib_Auth_Runner_AddTrustedDevice_TrustedDeviceForm = new URLSearchParams();
 
       trustedDeviceForm.append('name', encodeURIComponent(deviceName)); // Will be encoded twice, intentional.
 
@@ -1393,7 +1393,7 @@ export class ADTPulseAuth {
       // Check for server error response.
       if (sessions['axiosAddDevice'].status >= 400) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.addTrustedDevice()', 'error', `The remote server responded with a HTTP ${sessions['axiosAddDevice'].status} status code`);
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.addTrustedDevice()', 'error', `The remote server responded with a HTTP ${sessions['axiosAddDevice'].status} status code`);
         }
 
         return {
@@ -1408,7 +1408,7 @@ export class ADTPulseAuth {
       // If the "ClientRequest" object does not exist in the Axios response.
       if (typeof sessions['axiosAddDevice']['request'] === 'undefined') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.addTrustedDevice()', 'error', 'The HTTP client responded without the "request" object');
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.addTrustedDevice()', 'error', 'The HTTP client responded without the "request" object');
         }
 
         return {
@@ -1420,18 +1420,18 @@ export class ADTPulseAuth {
         };
       }
 
-      const axiosAddDeviceRequestPath: Lib_Auth_ADTPulseAuth_AddTrustedDevice_AxiosAddDeviceRequestPath = sessions['axiosAddDevice']['request'].path;
-      const axiosAddDeviceRequestPathValid: Lib_Auth_ADTPulseAuth_AddTrustedDevice_AxiosAddDeviceRequestPathValid = requestPathNgaServRunRraProxyHrefRestAdtUiClientMultiFactorAuthAddTrustedDeviceSatXx.test(axiosAddDeviceRequestPath);
+      const axiosAddDeviceRequestPath: Lib_Auth_Runner_AddTrustedDevice_AxiosAddDeviceRequestPath = sessions['axiosAddDevice']['request'].path;
+      const axiosAddDeviceRequestPathValid: Lib_Auth_Runner_AddTrustedDevice_AxiosAddDeviceRequestPathValid = LIB_REGEX_PATTERN_REQUEST_PATH_NGA_SERV_RUN_RRA_PROXY_HREF_REST_ADT_UI_CLIENT_MULTI_FACTOR_AUTH_ADD_TRUSTED_DEVICE_SAT_XX.test(axiosAddDeviceRequestPath);
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.addTrustedDevice()', 'info', `Request path ➜ ${axiosAddDeviceRequestPath}`);
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.addTrustedDevice()', 'info', `Request path valid ➜ ${axiosAddDeviceRequestPathValid}`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.addTrustedDevice()', 'info', `Request path ➜ ${axiosAddDeviceRequestPath}`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.addTrustedDevice()', 'info', `Request path valid ➜ ${axiosAddDeviceRequestPathValid}`);
       }
 
       // If the final URL of sessions.axiosAddDevice is not the add trusted device page.
       if (axiosAddDeviceRequestPathValid === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.addTrustedDevice()', 'error', `"${axiosAddDeviceRequestPath}" is not the add trusted device page`);
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.addTrustedDevice()', 'error', `"${axiosAddDeviceRequestPath}" is not the add trusted device page`);
         }
 
         // Check if "this instance" was not signed in during this time.
@@ -1447,12 +1447,12 @@ export class ADTPulseAuth {
       }
 
       // Parse the JSON response.
-      const parsedValidateCode: Lib_Auth_ADTPulseAuth_AddTrustedDevice_ParsedValidateCode = otpResponse.safeParse(sessions['axiosAddDevice'].data);
+      const parsedValidateCode: Lib_Auth_Runner_AddTrustedDevice_ParsedValidateCode = otpResponse.safeParse(sessions['axiosAddDevice'].data);
 
       // If the response body does not match the expected schema.
       if (parsedValidateCode.success === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.addTrustedDevice()', 'error', 'The response body of the add trusted device page is invalid');
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.addTrustedDevice()', 'error', 'The response body of the add trusted device page is invalid');
         }
 
         return {
@@ -1467,7 +1467,7 @@ export class ADTPulseAuth {
       // Check if the trusted device could not be added.
       if (parsedValidateCode.data['detail'].includes('OK') === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.addTrustedDevice()', 'error', `The trusted device could not be added ➜ "${parsedValidateCode.data['detail']}"`);
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.addTrustedDevice()', 'error', `The trusted device could not be added ➜ "${parsedValidateCode.data['detail']}"`);
         }
 
         return {
@@ -1480,7 +1480,7 @@ export class ADTPulseAuth {
       }
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.addTrustedDevice()', 'success', `Successfully added trusted device at "${this.#internal['baseUrl']}"`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.addTrustedDevice()', 'success', `Successfully added trusted device at "${this.#internal['baseUrl']}"`);
       }
 
       return {
@@ -1493,7 +1493,7 @@ export class ADTPulseAuth {
     }
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.addTrustedDevice()', 'error', 'Method encountered an error during execution');
+      debugLog(this.#internal['logger'], 'auth.ts / Runner.addTrustedDevice()', 'error', 'Method encountered an error during execution');
       stackTracer('serialize-error', errorObject);
     }
 
@@ -1512,19 +1512,19 @@ export class ADTPulseAuth {
    * Finalizes the portal sign-in after verification and clears the MFA
    * state so the session behaves like a normal authenticated login.
    *
-   * @returns {Lib_Auth_ADTPulseAuth_CompleteSignIn_Returns}
+   * @returns {Lib_Auth_Runner_CompleteSignIn_Returns}
    *
    * @since 1.0.0
    */
-  public async completeSignIn(): Lib_Auth_ADTPulseAuth_CompleteSignIn_Returns {
-    let errorObject: Lib_Auth_ADTPulseAuth_CompleteSignIn_ErrorObject = undefined;
+  public async completeSignIn(): Lib_Auth_Runner_CompleteSignIn_Returns {
+    let errorObject: Lib_Auth_Runner_CompleteSignIn_ErrorObject = undefined;
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.completeSignIn()', 'info', `Attempting to complete sign in at "${this.#internal['baseUrl']}"`);
+      debugLog(this.#internal['logger'], 'auth.ts / Runner.completeSignIn()', 'info', `Attempting to complete sign in at "${this.#internal['baseUrl']}"`);
     }
 
     try {
-      const sessions: Lib_Auth_ADTPulseAuth_CompleteSignIn_Sessions = {};
+      const sessions: Lib_Auth_Runner_CompleteSignIn_Sessions = {};
 
       // sessions.axiosPostSignIn: Emulate a post sign-in request.
       sessions.axiosPostSignIn = await this.#session['httpClient'].get<unknown>(
@@ -1540,7 +1540,7 @@ export class ADTPulseAuth {
       // Check for server error response.
       if (sessions['axiosPostSignIn'].status >= 400) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.completeSignIn()', 'error', `The remote server responded with a HTTP ${sessions['axiosPostSignIn'].status} status code`);
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.completeSignIn()', 'error', `The remote server responded with a HTTP ${sessions['axiosPostSignIn'].status} status code`);
         }
 
         return {
@@ -1555,7 +1555,7 @@ export class ADTPulseAuth {
       // If the "ClientRequest" object does not exist in the Axios response.
       if (typeof sessions['axiosPostSignIn']['request'] === 'undefined') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.completeSignIn()', 'error', 'The HTTP client responded without the "request" object');
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.completeSignIn()', 'error', 'The HTTP client responded without the "request" object');
         }
 
         return {
@@ -1567,18 +1567,18 @@ export class ADTPulseAuth {
         };
       }
 
-      const axiosPostSignInRequestPath: Lib_Auth_ADTPulseAuth_CompleteSignIn_AxiosPostSignInRequestPath = sessions['axiosPostSignIn']['request'].path;
-      const axiosPostSignInRequestPathValid: Lib_Auth_ADTPulseAuth_CompleteSignIn_AxiosPostSignInRequestPathValid = requestPathSummarySummary.test(axiosPostSignInRequestPath);
+      const axiosPostSignInRequestPath: Lib_Auth_Runner_CompleteSignIn_AxiosPostSignInRequestPath = sessions['axiosPostSignIn']['request'].path;
+      const axiosPostSignInRequestPathValid: Lib_Auth_Runner_CompleteSignIn_AxiosPostSignInRequestPathValid = LIB_REGEX_PATTERN_REQUEST_PATH_SUMMARY_SUMMARY.test(axiosPostSignInRequestPath);
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.completeSignIn()', 'info', `Request path ➜ ${axiosPostSignInRequestPath}`);
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.completeSignIn()', 'info', `Request path valid ➜ ${axiosPostSignInRequestPathValid}`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.completeSignIn()', 'info', `Request path ➜ ${axiosPostSignInRequestPath}`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.completeSignIn()', 'info', `Request path valid ➜ ${axiosPostSignInRequestPathValid}`);
       }
 
       // If the final URL of sessions.axiosPostSignIn is not the summary page.
       if (axiosPostSignInRequestPathValid === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.completeSignIn()', 'error', `"${axiosPostSignInRequestPath}" is not the summary page`);
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.completeSignIn()', 'error', `"${axiosPostSignInRequestPath}" is not the summary page`);
         }
 
         // Check if "this instance" was not signed in during this time.
@@ -1606,7 +1606,7 @@ export class ADTPulseAuth {
       };
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.completeSignIn()', 'success', `Successfully completed sign in at "${this.#internal['baseUrl']}"`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.completeSignIn()', 'success', `Successfully completed sign in at "${this.#internal['baseUrl']}"`);
       }
 
       return {
@@ -1619,7 +1619,7 @@ export class ADTPulseAuth {
     }
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.completeSignIn()', 'error', 'Method encountered an error during execution');
+      debugLog(this.#internal['logger'], 'auth.ts / Runner.completeSignIn()', 'error', 'Method encountered an error during execution');
       stackTracer('serialize-error', errorObject);
     }
 
@@ -1638,19 +1638,19 @@ export class ADTPulseAuth {
    * Loads the system page and parses the sensors table so the plugin setup
    * flow can generate sensor configuration entries.
    *
-   * @returns {Lib_Auth_ADTPulseAuth_GetSensors_Returns}
+   * @returns {Lib_Auth_Runner_GetSensors_Returns}
    *
    * @since 1.0.0
    */
-  public async getSensors(): Lib_Auth_ADTPulseAuth_GetSensors_Returns {
-    let errorObject: Lib_Auth_ADTPulseAuth_GetSensors_ErrorObject = undefined;
+  public async getSensors(): Lib_Auth_Runner_GetSensors_Returns {
+    let errorObject: Lib_Auth_Runner_GetSensors_ErrorObject = undefined;
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getSensors()', 'info', `Attempting to retrieve sensors from "${this.#internal['baseUrl']}"`);
+      debugLog(this.#internal['logger'], 'auth.ts / Runner.getSensors()', 'info', `Attempting to retrieve sensors from "${this.#internal['baseUrl']}"`);
     }
 
     try {
-      const sessions: Lib_Auth_ADTPulseAuth_GetSensors_Sessions = {};
+      const sessions: Lib_Auth_Runner_GetSensors_Sessions = {};
 
       // sessions.axiosSystem: Load the system page.
       sessions.axiosSystem = await this.#session['httpClient'].get<unknown>(
@@ -1666,7 +1666,7 @@ export class ADTPulseAuth {
       // Check for server error response.
       if (sessions['axiosSystem'].status >= 400) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getSensors()', 'error', `The remote server responded with a HTTP ${sessions['axiosSystem'].status} status code`);
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.getSensors()', 'error', `The remote server responded with a HTTP ${sessions['axiosSystem'].status} status code`);
         }
 
         return {
@@ -1681,7 +1681,7 @@ export class ADTPulseAuth {
       // If the "ClientRequest" object does not exist in the Axios response.
       if (typeof sessions['axiosSystem']['request'] === 'undefined') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getSensors()', 'error', 'The HTTP client responded without the "request" object');
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.getSensors()', 'error', 'The HTTP client responded without the "request" object');
         }
 
         return {
@@ -1693,18 +1693,18 @@ export class ADTPulseAuth {
         };
       }
 
-      const axiosSystemRequestPath: Lib_Auth_ADTPulseAuth_GetSensors_AxiosSystemRequestPath = sessions['axiosSystem']['request'].path;
-      const axiosSystemRequestPathValid: Lib_Auth_ADTPulseAuth_GetSensors_AxiosSystemRequestPathValid = requestPathSystemSystem.test(axiosSystemRequestPath);
+      const axiosSystemRequestPath: Lib_Auth_Runner_GetSensors_AxiosSystemRequestPath = sessions['axiosSystem']['request'].path;
+      const axiosSystemRequestPathValid: Lib_Auth_Runner_GetSensors_AxiosSystemRequestPathValid = LIB_REGEX_PATTERN_REQUEST_PATH_SYSTEM_SYSTEM.test(axiosSystemRequestPath);
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getSensors()', 'info', `Request path ➜ ${axiosSystemRequestPath}`);
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getSensors()', 'info', `Request path valid ➜ ${axiosSystemRequestPathValid}`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.getSensors()', 'info', `Request path ➜ ${axiosSystemRequestPath}`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.getSensors()', 'info', `Request path valid ➜ ${axiosSystemRequestPathValid}`);
       }
 
       // If the final URL of sessions.axiosSystem is not the system page.
       if (axiosSystemRequestPathValid === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getSensors()', 'error', `"${axiosSystemRequestPath}" is not the system page`);
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.getSensors()', 'error', `"${axiosSystemRequestPath}" is not the system page`);
         }
 
         // Check if "this instance" was not signed in during this time.
@@ -1722,7 +1722,7 @@ export class ADTPulseAuth {
       // Make sure we are able to use JSDOM on the response data.
       if (typeof sessions['axiosSystem'].data !== 'string') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getSensors()', 'error', 'The response body of the system page is not of type "string"');
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.getSensors()', 'error', 'The response body of the system page is not of type "string"');
         }
 
         return {
@@ -1754,8 +1754,8 @@ export class ADTPulseAuth {
        *
        * @since 1.0.0
        */
-      const jsdomSystemSensorsTable: Lib_Auth_ADTPulseAuth_GetSensors_JsdomSystemSensorsTable = sessions['jsdomSystem'].window.document.querySelectorAll('#systemContentList tr[class^=\'p_row\'] tr.p_listRow');
-      const parsedSensorsConfigTable: Lib_Auth_ADTPulseAuth_GetSensors_ParsedSensorsConfigTable = parseSensorsTable('sensors-config', jsdomSystemSensorsTable) as Lib_Auth_ADTPulseAuth_GetSensors_ParsedSensorsConfigTable;
+      const jsdomSystemSensorsTable: Lib_Auth_Runner_GetSensors_JsdomSystemSensorsTable = sessions['jsdomSystem'].window.document.querySelectorAll('#systemContentList tr[class^=\'p_row\'] tr.p_listRow');
+      const parsedSensorsConfigTable: Lib_Auth_Runner_GetSensors_ParsedSensorsConfigTable = parseSensorsTable('sensors-config', jsdomSystemSensorsTable) as Lib_Auth_Runner_GetSensors_ParsedSensorsConfigTable;
 
       // Check if the parsing function is parsing data incorrectly.
       await this.newInformationDispatcher('debug-parser', {
@@ -1765,7 +1765,7 @@ export class ADTPulseAuth {
       });
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getSensors()', 'success', `Successfully retrieved sensors from "${this.#internal['baseUrl']}"`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.getSensors()', 'success', `Successfully retrieved sensors from "${this.#internal['baseUrl']}"`);
       }
 
       return {
@@ -1780,7 +1780,7 @@ export class ADTPulseAuth {
     }
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.getSensors()', 'error', 'Method encountered an error during execution');
+      debugLog(this.#internal['logger'], 'auth.ts / Runner.getSensors()', 'error', 'Method encountered an error during execution');
       stackTracer('serialize-error', errorObject);
     }
 
@@ -1799,11 +1799,11 @@ export class ADTPulseAuth {
    * Exposes the generated login fingerprint so users can copy it into the
    * plugin configuration after registering the trusted device.
    *
-   * @returns {Lib_Auth_ADTPulseAuth_GetFingerprint_Returns}
+   * @returns {Lib_Auth_Runner_GetFingerprint_Returns}
    *
    * @since 1.0.0
    */
-  public getFingerprint(): Lib_Auth_ADTPulseAuth_GetFingerprint_Returns {
+  public getFingerprint(): Lib_Auth_Runner_GetFingerprint_Returns {
     // Exposing the snapshot-backed value freezes it so a later network lookup
     // cannot silently change a fingerprint already copied by a caller.
     this.#fingerprintPrepared = true;
@@ -1817,11 +1817,11 @@ export class ADTPulseAuth {
    * Rebuilds the HTTP client and MFA state from scratch so a failed or
    * stale sign-in attempt does not leak into the next one.
    *
-   * @returns {Lib_Auth_ADTPulseAuth_ResetSession_Returns}
+   * @returns {Lib_Auth_Runner_ResetSession_Returns}
    *
    * @since 1.0.0
    */
-  public resetSession(): Lib_Auth_ADTPulseAuth_ResetSession_Returns {
+  public resetSession(): Lib_Auth_Runner_ResetSession_Returns {
     this.#session = {
       httpClient: wrapper(axios.create({
         jar: new CookieJar(),
@@ -1850,35 +1850,35 @@ export class ADTPulseAuth {
    * Routes newly observed portal data to the matching detector and
    * remembers reported hashes so the same finding is not sent twice.
    *
-   * @param {Lib_Auth_ADTPulseAuth_NewInformationDispatcher_Type} type - Type.
-   * @param {Lib_Auth_ADTPulseAuth_NewInformationDispatcher_Data} data - Data.
+   * @param {Lib_Auth_Runner_NewInformationDispatcher_Type} type - Type.
+   * @param {Lib_Auth_Runner_NewInformationDispatcher_Data} data - Data.
    *
    * @private
    *
-   * @returns {Lib_Auth_ADTPulseAuth_NewInformationDispatcher_Returns}
+   * @returns {Lib_Auth_Runner_NewInformationDispatcher_Returns}
    *
    * @since 1.0.0
    */
-  private async newInformationDispatcher(type: Lib_Auth_ADTPulseAuth_NewInformationDispatcher_Type, data: Lib_Auth_ADTPulseAuth_NewInformationDispatcher_Data): Lib_Auth_ADTPulseAuth_NewInformationDispatcher_Returns {
-    const dataHash: Lib_Auth_ADTPulseAuth_NewInformationDispatcher_DataHash = generateHash(data);
+  private async newInformationDispatcher(type: Lib_Auth_Runner_NewInformationDispatcher_Type, data: Lib_Auth_Runner_NewInformationDispatcher_Data): Lib_Auth_Runner_NewInformationDispatcher_Returns {
+    const dataHash: Lib_Auth_Runner_NewInformationDispatcher_DataHash = generateHash(data);
 
     // If the detector has not reported this event before.
     if (this.#internal['reportedHashes'].find((reportedHash) => dataHash === reportedHash) === undefined) {
-      let detectedNew: Lib_Auth_ADTPulseAuth_NewInformationDispatcher_DetectedNew = false;
+      let detectedNew: Lib_Auth_Runner_NewInformationDispatcher_DetectedNew = false;
 
       // Determine what information needs to be checked.
       switch (type) {
         case 'debug-parser': {
           // Portal page markers are read here, so the detector only receives neutral flags.
-          const markup: Lib_Auth_ADTPulseAuth_NewInformationDispatcher_Markup = parseDebugParserMarkup((data as Lib_Auth_ADTPulseAuth_NewInformationDispatcher_DataDebugParser)['rawHtml']);
+          const markup: Lib_Auth_Runner_NewInformationDispatcher_Markup = parseDebugParserMarkup((data as Lib_Auth_Runner_NewInformationDispatcher_DataDebugParser)['rawHtml']);
 
-          detectedNew = await detectGlobalDebugParser(data as Lib_Auth_ADTPulseAuth_NewInformationDispatcher_DataDebugParser, markup, null, this.#internal['debug']);
+          detectedNew = await detectGlobalDebugParser(data as Lib_Auth_Runner_NewInformationDispatcher_DataDebugParser, markup, null, this.#internal['debug']);
 
           break;
         }
 
         case 'portal-version': {
-          detectedNew = await detectGlobalPortalVersion(data as Lib_Auth_ADTPulseAuth_NewInformationDispatcher_DataPortalVersion, null, this.#internal['debug']);
+          detectedNew = await detectGlobalPortalVersion(data as Lib_Auth_Runner_NewInformationDispatcher_DataPortalVersion, null, this.#internal['debug']);
 
           break;
         }
@@ -1903,16 +1903,16 @@ export class ADTPulseAuth {
    * Builds the browser-like Axios request configuration and merges in
    * per-request overrides while omitting keys explicitly set to null.
    *
-   * @param {Lib_Auth_ADTPulseAuth_GetRequestConfig_ExtraConfig} extraConfig - Extra config.
+   * @param {Lib_Auth_Runner_GetRequestConfig_ExtraConfig} extraConfig - Extra config.
    *
    * @private
    *
-   * @returns {Lib_Auth_ADTPulseAuth_GetRequestConfig_Returns}
+   * @returns {Lib_Auth_Runner_GetRequestConfig_Returns}
    *
    * @since 1.0.0
    */
-  private getRequestConfig(extraConfig?: Lib_Auth_ADTPulseAuth_GetRequestConfig_ExtraConfig): Lib_Auth_ADTPulseAuth_GetRequestConfig_Returns {
-    const defaultConfig: Lib_Auth_ADTPulseAuth_GetRequestConfig_DefaultConfig = {
+  private getRequestConfig(extraConfig?: Lib_Auth_Runner_GetRequestConfig_ExtraConfig): Lib_Auth_Runner_GetRequestConfig_Returns {
+    const defaultConfig: Lib_Auth_Runner_GetRequestConfig_DefaultConfig = {
       family: 4,
       headers: {
         'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
@@ -1949,29 +1949,29 @@ export class ADTPulseAuth {
    * Inspects the redirect path after a failed request, logs the likely
    * cause, and resets the session when the portal signed this instance out.
    *
-   * @param {Lib_Auth_ADTPulseAuth_HandleLoginFailure_RequestPath} requestPath - Request path.
-   * @param {Lib_Auth_ADTPulseAuth_HandleLoginFailure_Session}     session     - Session.
+   * @param {Lib_Auth_Runner_HandleLoginFailure_RequestPath} requestPath - Request path.
+   * @param {Lib_Auth_Runner_HandleLoginFailure_Session}     session     - Session.
    *
    * @private
    *
-   * @returns {Lib_Auth_ADTPulseAuth_HandleLoginFailure_Returns}
+   * @returns {Lib_Auth_Runner_HandleLoginFailure_Returns}
    *
    * @since 1.0.0
    */
-  private handleLoginFailure(requestPath: Lib_Auth_ADTPulseAuth_HandleLoginFailure_RequestPath, session: Lib_Auth_ADTPulseAuth_HandleLoginFailure_Session): Lib_Auth_ADTPulseAuth_HandleLoginFailure_Returns {
+  private handleLoginFailure(requestPath: Lib_Auth_Runner_HandleLoginFailure_RequestPath, session: Lib_Auth_Runner_HandleLoginFailure_Session): Lib_Auth_Runner_HandleLoginFailure_Returns {
     if (requestPath === null) {
       return;
     }
 
-    if (requestPathAccessSignIn.test(requestPath) === true || requestPathAccessSignInEXxPartnerAdt.test(requestPath) === true) {
+    if (LIB_REGEX_PATTERN_REQUEST_PATH_ACCESS_SIGN_IN.test(requestPath) === true || LIB_REGEX_PATTERN_REQUEST_PATH_ACCESS_SIGN_IN_E_XX_PARTNER_ADT.test(requestPath) === true) {
       if (this.#internal['debug'] === true) {
-        const errorMessage: Lib_Auth_ADTPulseAuth_HandleLoginFailure_ErrorMessage = fetchErrorMessage(session);
+        const errorMessage: Lib_Auth_Runner_HandleLoginFailure_ErrorMessage = fetchErrorMessage(session);
 
-        debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.handleLoginFailure()', 'error', 'Either the username or password is incorrect, fingerprint format is invalid, or was signed out due to inactivity');
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.handleLoginFailure()', 'error', 'Either the username or password is incorrect, fingerprint format is invalid, or was signed out due to inactivity');
 
         // Show the portal error message if it exists.
         if (errorMessage !== null) {
-          debugLog(this.#internal['logger'], 'auth.ts / ADTPulseAuth.handleLoginFailure()', 'warn', `Portal message ➜ "${errorMessage}"`);
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.handleLoginFailure()', 'warn', `Portal message ➜ "${errorMessage}"`);
         }
       }
 

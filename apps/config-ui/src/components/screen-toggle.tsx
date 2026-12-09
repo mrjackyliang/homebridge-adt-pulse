@@ -1,19 +1,19 @@
 import React, { useEffect, useState } from 'react';
 
 import type {
-  ScreenToggleBackground,
-  ScreenToggleMount,
-  ScreenToggleProps,
-  ScreenToggleProps_Children,
-  ScreenToggleProps_Homebridge,
-  ScreenToggleProps_SetView,
-  ScreenToggleProps_View,
-  ScreenToggleReturns,
-  ScreenToggleRoot,
-  ScreenToggleSetTheme,
-  ScreenToggleTheme,
-  ScreenToggleThemeState,
-} from '../types/config-ui.d.ts';
+  Components_ScreenToggle_ScreenToggle_Background,
+  Components_ScreenToggle_ScreenToggle_Mount,
+  Components_ScreenToggle_ScreenToggle_Props,
+  Components_ScreenToggle_ScreenToggle_Props_Children,
+  Components_ScreenToggle_ScreenToggle_Props_Homebridge,
+  Components_ScreenToggle_ScreenToggle_Props_SetView,
+  Components_ScreenToggle_ScreenToggle_Props_View,
+  Components_ScreenToggle_ScreenToggle_Returns,
+  Components_ScreenToggle_ScreenToggle_Root,
+  Components_ScreenToggle_ScreenToggle_SetTheme,
+  Components_ScreenToggle_ScreenToggle_Theme,
+  Components_ScreenToggle_ScreenToggle_ThemeState,
+} from '../types/components/screen-toggle.d.ts';
 
 /**
  * Components - Screen Toggle - Screen Toggle.
@@ -23,26 +23,26 @@ import type {
  *
  * @constructor
  *
- * @returns {ScreenToggleReturns}
+ * @returns {Components_ScreenToggle_ScreenToggle_Returns}
  *
  * @since 1.0.0
  */
-function ScreenToggle(props: ScreenToggleProps): ScreenToggleReturns {
-  const children: ScreenToggleProps_Children = props['children'];
-  const homebridge: ScreenToggleProps_Homebridge = props['homebridge'];
-  const setView: ScreenToggleProps_SetView = props['setView'];
-  const view: ScreenToggleProps_View = props['view'];
+function ScreenToggle(props: Components_ScreenToggle_ScreenToggle_Props): Components_ScreenToggle_ScreenToggle_Returns {
+  const children: Components_ScreenToggle_ScreenToggle_Props_Children = props['children'];
+  const homebridge: Components_ScreenToggle_ScreenToggle_Props_Homebridge = props['homebridge'];
+  const setView: Components_ScreenToggle_ScreenToggle_Props_SetView = props['setView'];
+  const view: Components_ScreenToggle_ScreenToggle_Props_View = props['view'];
 
-  const themeState: ScreenToggleThemeState = useState<ScreenToggleTheme>('light');
-  const theme: ScreenToggleTheme = themeState[0];
-  const setTheme: ScreenToggleSetTheme = themeState[1];
+  const themeState: Components_ScreenToggle_ScreenToggle_ThemeState = useState<Components_ScreenToggle_ScreenToggle_Theme>('light');
+  const theme: Components_ScreenToggle_ScreenToggle_Theme = themeState[0];
+  const setTheme: Components_ScreenToggle_ScreenToggle_SetTheme = themeState[1];
 
   useEffect(() => {
     if (homebridge === undefined) {
-      const root: ScreenToggleRoot = document.getElementById('root');
+      const root: Components_ScreenToggle_ScreenToggle_Root = document.getElementById('root');
 
       if (root !== null && root.shadowRoot !== null) {
-        const mount: ScreenToggleMount = root.shadowRoot.querySelector('.adt-pulse-app');
+        const mount: Components_ScreenToggle_ScreenToggle_Mount = root.shadowRoot.querySelector('.adt-pulse-app');
 
         if (mount !== null) {
           mount.setAttribute('data-bs-theme', theme);
@@ -58,7 +58,7 @@ function ScreenToggle(props: ScreenToggleProps): ScreenToggleReturns {
 
   // Standalone previews have an extra screen toggle.
   if (homebridge === undefined) {
-    const background: ScreenToggleBackground = (theme === 'dark') ? 'bg-secondary navbar-dark' : 'bg-light navbar-light';
+    const background: Components_ScreenToggle_ScreenToggle_Background = (theme === 'dark') ? 'bg-secondary navbar-dark' : 'bg-light navbar-light';
 
     return (
       <>

@@ -48,7 +48,7 @@ vi.mock('node:readline', () => ({
 }));
 
 vi.mock('../../lib/api.js', () => ({
-  ADTPulseAPI: function MockApi() {
+  Runner: function MockApi() {
     return {
       login: testMocks.login,
       getGatewayInformation: testMocks.other,

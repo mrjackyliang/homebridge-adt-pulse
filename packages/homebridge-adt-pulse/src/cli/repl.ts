@@ -3,30 +3,30 @@ import repl from 'node:repl';
 import { CLIHeader } from '@cbnventures/nova/toolkit';
 import chalk from 'chalk';
 
-import { ADTPulseAPI } from '../lib/api.js';
-import { ADTPulseAuth } from '../lib/auth.js';
+import { Runner as ADTPulseAPI } from '../lib/api.js';
+import { Runner as ADTPulseAuth } from '../lib/auth.js';
 import { debugLog } from '../lib/utility.js';
 import { resolveCliIdentity } from './identity.js';
 
 import type {
-  Cli_Repl_ADTPulseRepl_Api,
-  Cli_Repl_ADTPulseRepl_Auth,
-  Cli_Repl_ADTPulseRepl_Constructor_Action_Returns,
-  Cli_Repl_ADTPulseRepl_DisplayHelpHeader_Identity,
-  Cli_Repl_ADTPulseRepl_DisplayHelpHeader_Returns,
-  Cli_Repl_ADTPulseRepl_DisplayHelpMenu_Returns,
-  Cli_Repl_ADTPulseRepl_DisplayStartupHeader_Identity,
-  Cli_Repl_ADTPulseRepl_DisplayStartupHeader_Returns,
-  Cli_Repl_ADTPulseRepl_ReplServer,
-  Cli_Repl_ADTPulseRepl_SetApiInstance_Fingerprint,
-  Cli_Repl_ADTPulseRepl_SetApiInstance_Password,
-  Cli_Repl_ADTPulseRepl_SetApiInstance_Returns,
-  Cli_Repl_ADTPulseRepl_SetApiInstance_Subdomain,
-  Cli_Repl_ADTPulseRepl_SetApiInstance_Username,
-  Cli_Repl_ADTPulseRepl_SetAuthInstance_Password,
-  Cli_Repl_ADTPulseRepl_SetAuthInstance_Returns,
-  Cli_Repl_ADTPulseRepl_SetAuthInstance_Subdomain,
-  Cli_Repl_ADTPulseRepl_SetAuthInstance_Username,
+  Cli_Repl_Runner_Api,
+  Cli_Repl_Runner_Auth,
+  Cli_Repl_Runner_Constructor_Action_Returns,
+  Cli_Repl_Runner_DisplayHelpHeader_Identity,
+  Cli_Repl_Runner_DisplayHelpHeader_Returns,
+  Cli_Repl_Runner_DisplayHelpMenu_Returns,
+  Cli_Repl_Runner_DisplayStartupHeader_Identity,
+  Cli_Repl_Runner_DisplayStartupHeader_Returns,
+  Cli_Repl_Runner_ReplServer,
+  Cli_Repl_Runner_SetApiInstance_Fingerprint,
+  Cli_Repl_Runner_SetApiInstance_Password,
+  Cli_Repl_Runner_SetApiInstance_Returns,
+  Cli_Repl_Runner_SetApiInstance_Subdomain,
+  Cli_Repl_Runner_SetApiInstance_Username,
+  Cli_Repl_Runner_SetAuthInstance_Password,
+  Cli_Repl_Runner_SetAuthInstance_Returns,
+  Cli_Repl_Runner_SetAuthInstance_Subdomain,
+  Cli_Repl_Runner_SetAuthInstance_Username,
 } from '../types/cli/repl.d.ts';
 
 /**
@@ -38,7 +38,7 @@ import type {
  *
  * @since 1.0.0
  */
-class ADTPulseRepl {
+class Runner {
   /**
    * CLI - Repl - Api.
    *
@@ -49,7 +49,7 @@ class ADTPulseRepl {
    *
    * @since 1.0.0
    */
-  #api: Cli_Repl_ADTPulseRepl_Api;
+  #api: Cli_Repl_Runner_Api;
 
   /**
    * CLI - Repl - Auth.
@@ -61,7 +61,7 @@ class ADTPulseRepl {
    *
    * @since 1.0.0
    */
-  #auth: Cli_Repl_ADTPulseRepl_Auth;
+  #auth: Cli_Repl_Runner_Auth;
 
   /**
    * CLI - Repl - Repl Server.
@@ -73,7 +73,7 @@ class ADTPulseRepl {
    *
    * @since 1.0.0
    */
-  readonly #replServer: Cli_Repl_ADTPulseRepl_ReplServer;
+  readonly #replServer: Cli_Repl_Runner_ReplServer;
 
   /**
    * CLI - Repl - Constructor.
@@ -84,9 +84,9 @@ class ADTPulseRepl {
    * @since 1.0.0
    */
   public constructor() {
-    ADTPulseRepl.displayStartupHeader();
+    Runner.displayStartupHeader();
 
-    ADTPulseRepl.displayHelpMenu();
+    Runner.displayHelpMenu();
 
     // Start the REPL server.
     this.#replServer = repl.start({
@@ -100,8 +100,8 @@ class ADTPulseRepl {
     // Replace the default ".break" command.
     this.#replServer.defineCommand('break', {
       help: 'Sometimes you get stuck, this gets you out',
-      action(): Cli_Repl_ADTPulseRepl_Constructor_Action_Returns {
-        debugLog(null, 'repl.ts / ADTPulseRepl.startRepl()', 'error', 'The ".break" command is not allowed');
+      action(): Cli_Repl_Runner_Constructor_Action_Returns {
+        debugLog(null, 'repl.ts / Runner.startRepl()', 'error', 'The ".break" command is not allowed');
 
         this.displayPrompt();
 
@@ -112,8 +112,8 @@ class ADTPulseRepl {
     // Replace the default ".clear" command.
     this.#replServer.defineCommand('clear', {
       help: 'Break, and also clear the local context',
-      action(): Cli_Repl_ADTPulseRepl_Constructor_Action_Returns {
-        debugLog(null, 'repl.ts / ADTPulseRepl.startRepl()', 'error', 'The ".clear" command is not allowed');
+      action(): Cli_Repl_Runner_Constructor_Action_Returns {
+        debugLog(null, 'repl.ts / Runner.startRepl()', 'error', 'The ".clear" command is not allowed');
 
         this.displayPrompt();
 
@@ -124,8 +124,8 @@ class ADTPulseRepl {
     // Replace the default ".editor" command.
     this.#replServer.defineCommand('editor', {
       help: 'Enter editor mode',
-      action(): Cli_Repl_ADTPulseRepl_Constructor_Action_Returns {
-        debugLog(null, 'repl.ts / ADTPulseRepl.startRepl()', 'error', 'The ".editor" command is not allowed');
+      action(): Cli_Repl_Runner_Constructor_Action_Returns {
+        debugLog(null, 'repl.ts / Runner.startRepl()', 'error', 'The ".editor" command is not allowed');
 
         this.displayPrompt();
 
@@ -136,10 +136,10 @@ class ADTPulseRepl {
     // Replace the default ".help" command.
     this.#replServer.defineCommand('help', {
       help: 'Print this help message',
-      action(): Cli_Repl_ADTPulseRepl_Constructor_Action_Returns {
-        ADTPulseRepl.displayHelpHeader();
+      action(): Cli_Repl_Runner_Constructor_Action_Returns {
+        Runner.displayHelpHeader();
 
-        ADTPulseRepl.displayHelpMenu();
+        Runner.displayHelpMenu();
 
         this.displayPrompt();
 
@@ -150,8 +150,8 @@ class ADTPulseRepl {
     // Replace the default ".load" command.
     this.#replServer.defineCommand('load', {
       help: 'Load JS from a file into the REPL session',
-      action(): Cli_Repl_ADTPulseRepl_Constructor_Action_Returns {
-        debugLog(null, 'repl.ts / ADTPulseRepl.startRepl()', 'error', 'The ".load" command is not allowed');
+      action(): Cli_Repl_Runner_Constructor_Action_Returns {
+        debugLog(null, 'repl.ts / Runner.startRepl()', 'error', 'The ".load" command is not allowed');
 
         this.displayPrompt();
 
@@ -162,8 +162,8 @@ class ADTPulseRepl {
     // Replace the default ".save" command.
     this.#replServer.defineCommand('save', {
       help: 'Save all evaluated commands in this REPL session to a file',
-      action(): Cli_Repl_ADTPulseRepl_Constructor_Action_Returns {
-        debugLog(null, 'repl.ts / ADTPulseRepl.startRepl()', 'error', 'The ".save" command is not allowed');
+      action(): Cli_Repl_Runner_Constructor_Action_Returns {
+        debugLog(null, 'repl.ts / Runner.startRepl()', 'error', 'The ".save" command is not allowed');
 
         this.displayPrompt();
 
@@ -180,36 +180,36 @@ class ADTPulseRepl {
    * Validates the given portal credentials and swaps in a fresh ADTPulseAPI
    * instance, exposing it on the REPL context as the "api" global.
    *
-   * @param {Cli_Repl_ADTPulseRepl_SetApiInstance_Subdomain}   subdomain   - Subdomain.
-   * @param {Cli_Repl_ADTPulseRepl_SetApiInstance_Username}    username    - Username.
-   * @param {Cli_Repl_ADTPulseRepl_SetApiInstance_Password}    password    - Password.
-   * @param {Cli_Repl_ADTPulseRepl_SetApiInstance_Fingerprint} fingerprint - Fingerprint.
+   * @param {Cli_Repl_Runner_SetApiInstance_Subdomain}   subdomain   - Subdomain.
+   * @param {Cli_Repl_Runner_SetApiInstance_Username}    username    - Username.
+   * @param {Cli_Repl_Runner_SetApiInstance_Password}    password    - Password.
+   * @param {Cli_Repl_Runner_SetApiInstance_Fingerprint} fingerprint - Fingerprint.
    *
-   * @returns {Cli_Repl_ADTPulseRepl_SetApiInstance_Returns}
+   * @returns {Cli_Repl_Runner_SetApiInstance_Returns}
    *
    * @since 1.0.0
    */
-  public setApiInstance(subdomain: Cli_Repl_ADTPulseRepl_SetApiInstance_Subdomain, username: Cli_Repl_ADTPulseRepl_SetApiInstance_Username, password: Cli_Repl_ADTPulseRepl_SetApiInstance_Password, fingerprint: Cli_Repl_ADTPulseRepl_SetApiInstance_Fingerprint): Cli_Repl_ADTPulseRepl_SetApiInstance_Returns {
+  public setApiInstance(subdomain: Cli_Repl_Runner_SetApiInstance_Subdomain, username: Cli_Repl_Runner_SetApiInstance_Username, password: Cli_Repl_Runner_SetApiInstance_Password, fingerprint: Cli_Repl_Runner_SetApiInstance_Fingerprint): Cli_Repl_Runner_SetApiInstance_Returns {
     if (subdomain !== 'portal' && subdomain !== 'portal-ca') {
-      debugLog(null, 'repl.ts / ADTPulseRepl.setApiInstance()', 'error', 'Invalid subdomain specified. Valid values are either "portal" or "portal-ca"');
+      debugLog(null, 'repl.ts / Runner.setApiInstance()', 'error', 'Invalid subdomain specified. Valid values are either "portal" or "portal-ca"');
 
       return;
     }
 
     if (typeof username !== 'string' || username === '') {
-      debugLog(null, 'repl.ts / ADTPulseRepl.setApiInstance()', 'error', 'Username must be a string and cannot be empty');
+      debugLog(null, 'repl.ts / Runner.setApiInstance()', 'error', 'Username must be a string and cannot be empty');
 
       return;
     }
 
     if (typeof password !== 'string' || password === '') {
-      debugLog(null, 'repl.ts / ADTPulseRepl.setApiInstance()', 'error', 'Password must be a string and cannot be empty');
+      debugLog(null, 'repl.ts / Runner.setApiInstance()', 'error', 'Password must be a string and cannot be empty');
 
       return;
     }
 
     if (typeof fingerprint !== 'string' || fingerprint === '') {
-      debugLog(null, 'repl.ts / ADTPulseRepl.setApiInstance()', 'error', 'Fingerprint must be a string and cannot be empty');
+      debugLog(null, 'repl.ts / Runner.setApiInstance()', 'error', 'Fingerprint must be a string and cannot be empty');
 
       return;
     }
@@ -232,7 +232,7 @@ class ADTPulseRepl {
 
     // Check if "this.#replServer" was properly set during startup.
     if (this.#replServer === undefined) {
-      debugLog(null, 'repl.ts / ADTPulseRepl.setApiInstance()', 'error', 'Failed to set API context because "this.#replServer" is undefined');
+      debugLog(null, 'repl.ts / Runner.setApiInstance()', 'error', 'Failed to set API context because "this.#replServer" is undefined');
 
       return;
     }
@@ -240,7 +240,7 @@ class ADTPulseRepl {
     // Set the REPL server context after setting the instance.
     Reflect.set(this.#replServer.context, 'api', this.#api);
 
-    debugLog(null, 'repl.ts / ADTPulseRepl.setApiInstance()', 'success', 'API instance has been successfully set');
+    debugLog(null, 'repl.ts / Runner.setApiInstance()', 'success', 'API instance has been successfully set');
 
     return;
   }
@@ -251,29 +251,29 @@ class ADTPulseRepl {
    * Validates the given portal credentials and swaps in a fresh ADTPulseAuth
    * instance, exposing it on the REPL context as the "auth" global.
    *
-   * @param {Cli_Repl_ADTPulseRepl_SetAuthInstance_Subdomain} subdomain - Subdomain.
-   * @param {Cli_Repl_ADTPulseRepl_SetAuthInstance_Username}  username  - Username.
-   * @param {Cli_Repl_ADTPulseRepl_SetAuthInstance_Password}  password  - Password.
+   * @param {Cli_Repl_Runner_SetAuthInstance_Subdomain} subdomain - Subdomain.
+   * @param {Cli_Repl_Runner_SetAuthInstance_Username}  username  - Username.
+   * @param {Cli_Repl_Runner_SetAuthInstance_Password}  password  - Password.
    *
-   * @returns {Cli_Repl_ADTPulseRepl_SetAuthInstance_Returns}
+   * @returns {Cli_Repl_Runner_SetAuthInstance_Returns}
    *
    * @since 1.0.0
    */
-  public setAuthInstance(subdomain: Cli_Repl_ADTPulseRepl_SetAuthInstance_Subdomain, username: Cli_Repl_ADTPulseRepl_SetAuthInstance_Username, password: Cli_Repl_ADTPulseRepl_SetAuthInstance_Password): Cli_Repl_ADTPulseRepl_SetAuthInstance_Returns {
+  public setAuthInstance(subdomain: Cli_Repl_Runner_SetAuthInstance_Subdomain, username: Cli_Repl_Runner_SetAuthInstance_Username, password: Cli_Repl_Runner_SetAuthInstance_Password): Cli_Repl_Runner_SetAuthInstance_Returns {
     if (subdomain !== 'portal' && subdomain !== 'portal-ca') {
-      debugLog(null, 'repl.ts / ADTPulseRepl.setAuthInstance()', 'error', 'Invalid subdomain specified. Valid values are either "portal" or "portal-ca"');
+      debugLog(null, 'repl.ts / Runner.setAuthInstance()', 'error', 'Invalid subdomain specified. Valid values are either "portal" or "portal-ca"');
 
       return;
     }
 
     if (typeof username !== 'string' || username === '') {
-      debugLog(null, 'repl.ts / ADTPulseRepl.setAuthInstance()', 'error', 'Username must be a string and cannot be empty');
+      debugLog(null, 'repl.ts / Runner.setAuthInstance()', 'error', 'Username must be a string and cannot be empty');
 
       return;
     }
 
     if (typeof password !== 'string' || password === '') {
-      debugLog(null, 'repl.ts / ADTPulseRepl.setAuthInstance()', 'error', 'Password must be a string and cannot be empty');
+      debugLog(null, 'repl.ts / Runner.setAuthInstance()', 'error', 'Password must be a string and cannot be empty');
 
       return;
     }
@@ -289,7 +289,7 @@ class ADTPulseRepl {
 
     // Check if "this.#replServer" was properly set during startup.
     if (this.#replServer === undefined) {
-      debugLog(null, 'repl.ts / ADTPulseRepl.setAuthInstance()', 'error', 'Failed to set auth context because "this.#replServer" is undefined');
+      debugLog(null, 'repl.ts / Runner.setAuthInstance()', 'error', 'Failed to set auth context because "this.#replServer" is undefined');
 
       return;
     }
@@ -297,7 +297,7 @@ class ADTPulseRepl {
     // Set the REPL server context after setting the instance.
     Reflect.set(this.#replServer.context, 'auth', this.#auth);
 
-    debugLog(null, 'repl.ts / ADTPulseRepl.setAuthInstance()', 'success', 'Auth instance has been successfully set');
+    debugLog(null, 'repl.ts / Runner.setAuthInstance()', 'success', 'Auth instance has been successfully set');
 
     return;
   }
@@ -310,12 +310,12 @@ class ADTPulseRepl {
    *
    * @private
    *
-   * @returns {Cli_Repl_ADTPulseRepl_DisplayHelpHeader_Returns}
+   * @returns {Cli_Repl_Runner_DisplayHelpHeader_Returns}
    *
    * @since 1.0.0
    */
-  private static displayHelpHeader(): Cli_Repl_ADTPulseRepl_DisplayHelpHeader_Returns {
-    const identity: Cli_Repl_ADTPulseRepl_DisplayHelpHeader_Identity = resolveCliIdentity();
+  private static displayHelpHeader(): Cli_Repl_Runner_DisplayHelpHeader_Returns {
+    const identity: Cli_Repl_Runner_DisplayHelpHeader_Identity = resolveCliIdentity();
 
     console.info([
       CLIHeader.render([chalk.cyanBright('ADT Pulse for Homebridge Plugin REPL Help Menu')], {
@@ -341,11 +341,11 @@ class ADTPulseRepl {
    *
    * @private
    *
-   * @returns {Cli_Repl_ADTPulseRepl_DisplayHelpMenu_Returns}
+   * @returns {Cli_Repl_Runner_DisplayHelpMenu_Returns}
    *
    * @since 1.0.0
    */
-  private static displayHelpMenu(): Cli_Repl_ADTPulseRepl_DisplayHelpMenu_Returns {
+  private static displayHelpMenu(): Cli_Repl_Runner_DisplayHelpMenu_Returns {
     console.info([
       '',
       chalk.bold('Method parameter documentation:'),
@@ -408,12 +408,12 @@ class ADTPulseRepl {
    *
    * @private
    *
-   * @returns {Cli_Repl_ADTPulseRepl_DisplayStartupHeader_Returns}
+   * @returns {Cli_Repl_Runner_DisplayStartupHeader_Returns}
    *
    * @since 1.0.0
    */
-  private static displayStartupHeader(): Cli_Repl_ADTPulseRepl_DisplayStartupHeader_Returns {
-    const identity: Cli_Repl_ADTPulseRepl_DisplayStartupHeader_Identity = resolveCliIdentity();
+  private static displayStartupHeader(): Cli_Repl_Runner_DisplayStartupHeader_Returns {
+    const identity: Cli_Repl_Runner_DisplayStartupHeader_Identity = resolveCliIdentity();
 
     console.info([
       CLIHeader.render([
@@ -448,6 +448,6 @@ class ADTPulseRepl {
  *
  * @since 1.0.0
  */
-const adtPulseRepl = new ADTPulseRepl();
+const adtPulseRepl = new Runner();
 
 export default adtPulseRepl;

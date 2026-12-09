@@ -14,5 +14,5 @@ registerTypeDeclarationSuite({
   vitest,
   enable: 'all',
   typeRoots: ['src'],
-  standaloneTypeFiles: ['/config-ui.d.ts'],
+  standaloneTypeFiles: ['/shared.d.ts'],
 });

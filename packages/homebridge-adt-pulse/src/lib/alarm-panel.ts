@@ -1,4 +1,4 @@
-import { ADTPulseAPI } from './api.js';
+import { Runner as ADTPulseAPI } from './api.js';
 
 import type {
   Lib_AlarmPanel_CreateAlarmPanel_Config,

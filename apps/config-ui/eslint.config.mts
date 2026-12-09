@@ -124,9 +124,7 @@ export default [
         'error',
         {
           anchorDirectories: ['src'],
-          ignoreFiles: [
-            './src/types/config-ui.d.ts',
-          ],
+          ignoreFiles: [],
           knownNames: {},
           stripDirectories: ['types'],
         },
@@ -151,9 +149,7 @@ export default [
       '@cbnventures/nova/require-type-naming': [
         'error',
         {
-          ignoreFiles: [
-            './src/types/config-ui.d.ts',
-          ],
+          ignoreFiles: [],
         },
       ],
     },

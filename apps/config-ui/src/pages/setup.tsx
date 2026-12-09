@@ -8,22 +8,22 @@ import SetupValidate from './setup-validate';
 import SetupWelcome from './setup-welcome';
 
 import type {
-  SetupAvailableMethods,
-  SetupAvailableMethodsState,
-  SetupCurrentPage,
-  SetupCurrentPageState,
-  SetupProps,
-  SetupProps_Homebridge,
-  SetupReturns,
-  SetupSelectedMethod,
-  SetupSelectedMethodState,
-  SetupSetAvailableMethods,
-  SetupSetCurrentPage,
-  SetupSetSelectedMethod,
-  SetupSetUpdateSensors,
-  SetupUpdateSensors,
-  SetupUpdateSensorsState,
-} from '../types/config-ui.d.ts';
+  Pages_Setup_Setup_AvailableMethods,
+  Pages_Setup_Setup_AvailableMethodsState,
+  Pages_Setup_Setup_CurrentPage,
+  Pages_Setup_Setup_CurrentPageState,
+  Pages_Setup_Setup_Props,
+  Pages_Setup_Setup_Props_Homebridge,
+  Pages_Setup_Setup_Returns,
+  Pages_Setup_Setup_SelectedMethod,
+  Pages_Setup_Setup_SelectedMethodState,
+  Pages_Setup_Setup_SetAvailableMethods,
+  Pages_Setup_Setup_SetCurrentPage,
+  Pages_Setup_Setup_SetSelectedMethod,
+  Pages_Setup_Setup_SetUpdateSensors,
+  Pages_Setup_Setup_UpdateSensors,
+  Pages_Setup_Setup_UpdateSensorsState,
+} from '../types/pages/setup.d.ts';
 
 /**
  * Pages - Setup - Setup.
@@ -34,25 +34,25 @@ import type {
  *
  * @constructor
  *
- * @returns {SetupReturns}
+ * @returns {Pages_Setup_Setup_Returns}
  *
  * @since 1.0.0
  */
-function Setup(props: SetupProps): SetupReturns {
-  const homebridge: SetupProps_Homebridge = props['homebridge'];
+function Setup(props: Pages_Setup_Setup_Props): Pages_Setup_Setup_Returns {
+  const homebridge: Pages_Setup_Setup_Props_Homebridge = props['homebridge'];
 
-  const currentPageState: SetupCurrentPageState = useState<SetupCurrentPage>(0);
-  const currentPage: SetupCurrentPage = currentPageState[0];
-  const setCurrentPage: SetupSetCurrentPage = currentPageState[1];
-  const availableMethodsState: SetupAvailableMethodsState = useState<SetupAvailableMethods>([]);
-  const availableMethods: SetupAvailableMethods = availableMethodsState[0];
-  const setAvailableMethods: SetupSetAvailableMethods = availableMethodsState[1];
-  const selectedMethodState: SetupSelectedMethodState = useState<SetupSelectedMethod>('unknown');
-  const selectedMethod: SetupSelectedMethod = selectedMethodState[0];
-  const setSelectedMethod: SetupSetSelectedMethod = selectedMethodState[1];
-  const updateSensorsState: SetupUpdateSensorsState = useState<SetupUpdateSensors>(false);
-  const updateSensors: SetupUpdateSensors = updateSensorsState[0];
-  const setUpdateSensors: SetupSetUpdateSensors = updateSensorsState[1];
+  const currentPageState: Pages_Setup_Setup_CurrentPageState = useState<Pages_Setup_Setup_CurrentPage>(0);
+  const currentPage: Pages_Setup_Setup_CurrentPage = currentPageState[0];
+  const setCurrentPage: Pages_Setup_Setup_SetCurrentPage = currentPageState[1];
+  const availableMethodsState: Pages_Setup_Setup_AvailableMethodsState = useState<Pages_Setup_Setup_AvailableMethods>([]);
+  const availableMethods: Pages_Setup_Setup_AvailableMethods = availableMethodsState[0];
+  const setAvailableMethods: Pages_Setup_Setup_SetAvailableMethods = availableMethodsState[1];
+  const selectedMethodState: Pages_Setup_Setup_SelectedMethodState = useState<Pages_Setup_Setup_SelectedMethod>('unknown');
+  const selectedMethod: Pages_Setup_Setup_SelectedMethod = selectedMethodState[0];
+  const setSelectedMethod: Pages_Setup_Setup_SetSelectedMethod = selectedMethodState[1];
+  const updateSensorsState: Pages_Setup_Setup_UpdateSensorsState = useState<Pages_Setup_Setup_UpdateSensors>(false);
+  const updateSensors: Pages_Setup_Setup_UpdateSensors = updateSensorsState[0];
+  const setUpdateSensors: Pages_Setup_Setup_SetUpdateSensors = updateSensorsState[1];
 
   return (
     <div className="tab-content" id="setup-tab-content">

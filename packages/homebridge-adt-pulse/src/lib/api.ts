@@ -22,22 +22,22 @@ import {
   getFingerprintRequestHeaders,
 } from './fake.js';
 import {
-  paramNetworkId,
-  paramSat,
-  requestPathAccessSignIn,
-  requestPathAccessSignInEXxPartnerAdt,
-  requestPathAccessSignInNetworkIdXxPartnerAdt,
-  requestPathAjaxSyncCheckServTXx,
-  requestPathKeepAlive,
-  requestPathMfaMfaSignInWorkflowChallenge,
-  requestPathQuickControlArmDisarm,
-  requestPathQuickControlServRunRraCommand,
-  requestPathSummarySummary,
-  requestPathSystemDeviceId1,
-  requestPathSystemGateway,
-  requestPathSystemSystem,
-  textPanelEmergencyKeys,
-  textPanelTypeModel,
+  LIB_REGEX_PATTERN_PARAM_NETWORK_ID,
+  LIB_REGEX_PATTERN_PARAM_SAT,
+  LIB_REGEX_PATTERN_REQUEST_PATH_ACCESS_SIGN_IN,
+  LIB_REGEX_PATTERN_REQUEST_PATH_ACCESS_SIGN_IN_E_XX_PARTNER_ADT,
+  LIB_REGEX_PATTERN_REQUEST_PATH_ACCESS_SIGN_IN_NETWORK_ID_XX_PARTNER_ADT,
+  LIB_REGEX_PATTERN_REQUEST_PATH_AJAX_SYNC_CHECK_SERV_T_XX,
+  LIB_REGEX_PATTERN_REQUEST_PATH_KEEP_ALIVE,
+  LIB_REGEX_PATTERN_REQUEST_PATH_MFA_MFA_SIGN_IN_WORKFLOW_CHALLENGE,
+  LIB_REGEX_PATTERN_REQUEST_PATH_QUICK_CONTROL_ARM_DISARM,
+  LIB_REGEX_PATTERN_REQUEST_PATH_QUICK_CONTROL_SERV_RUN_RRA_COMMAND,
+  LIB_REGEX_PATTERN_REQUEST_PATH_SUMMARY_SUMMARY,
+  LIB_REGEX_PATTERN_REQUEST_PATH_SYSTEM_DEVICE_ID_1,
+  LIB_REGEX_PATTERN_REQUEST_PATH_SYSTEM_GATEWAY,
+  LIB_REGEX_PATTERN_REQUEST_PATH_SYSTEM_SYSTEM,
+  LIB_REGEX_PATTERN_TEXT_PANEL_EMERGENCY_KEYS,
+  LIB_REGEX_PATTERN_TEXT_PANEL_TYPE_MODEL,
 } from './regex.js';
 import {
   debugLog,
@@ -62,178 +62,178 @@ import {
 } from './utility.js';
 
 import type {
-  Lib_Api_ADTPulseAPI_AlarmPanel,
-  Lib_Api_ADTPulseAPI_ArmDisarmHandler_ArmDisarmForm,
-  Lib_Api_ADTPulseAPI_ArmDisarmHandler_AxiosSetArmModeRequestPath,
-  Lib_Api_ADTPulseAPI_ArmDisarmHandler_AxiosSetArmModeRequestPathValid,
-  Lib_Api_ADTPulseAPI_ArmDisarmHandler_ErrorObject,
-  Lib_Api_ADTPulseAPI_ArmDisarmHandler_ForceArmRequired,
-  Lib_Api_ADTPulseAPI_ArmDisarmHandler_ForceArmResponse,
-  Lib_Api_ADTPulseAPI_ArmDisarmHandler_IsAlarmActive,
-  Lib_Api_ADTPulseAPI_ArmDisarmHandler_Options,
-  Lib_Api_ADTPulseAPI_ArmDisarmHandler_ReadyButton_TypeGuard,
-  Lib_Api_ADTPulseAPI_ArmDisarmHandler_ReadyButtons,
-  Lib_Api_ADTPulseAPI_ArmDisarmHandler_RefreshAttempts,
-  Lib_Api_ADTPulseAPI_ArmDisarmHandler_Returns,
-  Lib_Api_ADTPulseAPI_ArmDisarmHandler_SecurityButtons,
-  Lib_Api_ADTPulseAPI_ArmDisarmHandler_SecurityButtonsResponse,
-  Lib_Api_ADTPulseAPI_ArmDisarmHandler_Sessions,
-  Lib_Api_ADTPulseAPI_ArmDisarmHandler_StateConfirmed,
-  Lib_Api_ADTPulseAPI_Connection,
-  Lib_Api_ADTPulseAPI_Constructor_Config,
-  Lib_Api_ADTPulseAPI_Constructor_InternalConfig,
-  Lib_Api_ADTPulseAPI_Credentials,
-  Lib_Api_ADTPulseAPI_ForceArmHandler_AxiosForceArmRequestPath,
-  Lib_Api_ADTPulseAPI_ForceArmHandler_AxiosForceArmRequestPathValid,
-  Lib_Api_ADTPulseAPI_ForceArmHandler_ErrorObject,
-  Lib_Api_ADTPulseAPI_ForceArmHandler_ForceArmArm,
-  Lib_Api_ADTPulseAPI_ForceArmHandler_ForceArmArmState,
-  Lib_Api_ADTPulseAPI_ForceArmHandler_ForceArmForm,
-  Lib_Api_ADTPulseAPI_ForceArmHandler_ForceArmHref,
-  Lib_Api_ADTPulseAPI_ForceArmHandler_ForceArmRelativeUrl,
-  Lib_Api_ADTPulseAPI_ForceArmHandler_ForceArmSat,
-  Lib_Api_ADTPulseAPI_ForceArmHandler_JsdomArmDisarmArmDisarmMessage,
-  Lib_Api_ADTPulseAPI_ForceArmHandler_JsdomArmDisarmDoSubmitHandlers,
-  Lib_Api_ADTPulseAPI_ForceArmHandler_ParsedArmDisarmMessage,
-  Lib_Api_ADTPulseAPI_ForceArmHandler_ParsedDoSubmitHandlers,
-  Lib_Api_ADTPulseAPI_ForceArmHandler_RelativeUrl,
-  Lib_Api_ADTPulseAPI_ForceArmHandler_Response,
-  Lib_Api_ADTPulseAPI_ForceArmHandler_Returns,
-  Lib_Api_ADTPulseAPI_ForceArmHandler_Sessions,
-  Lib_Api_ADTPulseAPI_ForceArmHandler_Tracker,
-  Lib_Api_ADTPulseAPI_GetArmActions_ArmActions,
-  Lib_Api_ADTPulseAPI_GetArmActions_OrbSecurityButtons,
-  Lib_Api_ADTPulseAPI_GetArmActions_Returns,
-  Lib_Api_ADTPulseAPI_GetGatewayInformation_AxiosSystemGatewayRequestPath,
-  Lib_Api_ADTPulseAPI_GetGatewayInformation_AxiosSystemGatewayRequestPathValid,
-  Lib_Api_ADTPulseAPI_GetGatewayInformation_ErrorObject,
-  Lib_Api_ADTPulseAPI_GetGatewayInformation_FetchedTableCells,
-  Lib_Api_ADTPulseAPI_GetGatewayInformation_GatewayInformation,
-  Lib_Api_ADTPulseAPI_GetGatewayInformation_JsdomSystemGatewayTableCells,
-  Lib_Api_ADTPulseAPI_GetGatewayInformation_Manufacturer,
-  Lib_Api_ADTPulseAPI_GetGatewayInformation_Model,
-  Lib_Api_ADTPulseAPI_GetGatewayInformation_ParsedManufacturer,
-  Lib_Api_ADTPulseAPI_GetGatewayInformation_ParsedModel,
-  Lib_Api_ADTPulseAPI_GetGatewayInformation_Returns,
-  Lib_Api_ADTPulseAPI_GetGatewayInformation_ReturnsStatus,
-  Lib_Api_ADTPulseAPI_GetGatewayInformation_Sessions,
-  Lib_Api_ADTPulseAPI_GetOrbSecurityButtons_AxiosSummaryRequestPath,
-  Lib_Api_ADTPulseAPI_GetOrbSecurityButtons_AxiosSummaryRequestPathValid,
-  Lib_Api_ADTPulseAPI_GetOrbSecurityButtons_ErrorObject,
-  Lib_Api_ADTPulseAPI_GetOrbSecurityButtons_JsdomSummaryOrbSecurityButtons,
-  Lib_Api_ADTPulseAPI_GetOrbSecurityButtons_MissingSatCode,
-  Lib_Api_ADTPulseAPI_GetOrbSecurityButtons_ParsedOrbSecurityButtons,
-  Lib_Api_ADTPulseAPI_GetOrbSecurityButtons_Returns,
-  Lib_Api_ADTPulseAPI_GetOrbSecurityButtons_Sessions,
-  Lib_Api_ADTPulseAPI_GetPanelInformation_AxiosSystemDeviceId1RequestPath,
-  Lib_Api_ADTPulseAPI_GetPanelInformation_AxiosSystemDeviceId1RequestPathValid,
-  Lib_Api_ADTPulseAPI_GetPanelInformation_EmergencyKeys,
-  Lib_Api_ADTPulseAPI_GetPanelInformation_ErrorObject,
-  Lib_Api_ADTPulseAPI_GetPanelInformation_FetchedTableCells,
-  Lib_Api_ADTPulseAPI_GetPanelInformation_JsdomSystemDeviceId1TableCells,
-  Lib_Api_ADTPulseAPI_GetPanelInformation_ManufacturerProvider,
-  Lib_Api_ADTPulseAPI_GetPanelInformation_PanelInformation,
-  Lib_Api_ADTPulseAPI_GetPanelInformation_ParsedEmergencyKeys,
-  Lib_Api_ADTPulseAPI_GetPanelInformation_ParsedManufacturer,
-  Lib_Api_ADTPulseAPI_GetPanelInformation_ParsedModel,
-  Lib_Api_ADTPulseAPI_GetPanelInformation_ParsedType,
-  Lib_Api_ADTPulseAPI_GetPanelInformation_Returns,
-  Lib_Api_ADTPulseAPI_GetPanelInformation_ReturnsStatus,
-  Lib_Api_ADTPulseAPI_GetPanelInformation_Sessions,
-  Lib_Api_ADTPulseAPI_GetPanelInformation_TypeModel,
-  Lib_Api_ADTPulseAPI_GetPanelStatus_AxiosSummaryRequestPath,
-  Lib_Api_ADTPulseAPI_GetPanelStatus_AxiosSummaryRequestPathValid,
-  Lib_Api_ADTPulseAPI_GetPanelStatus_ErrorObject,
-  Lib_Api_ADTPulseAPI_GetPanelStatus_JsdomSummaryOrbTextSummary,
-  Lib_Api_ADTPulseAPI_GetPanelStatus_MissingSatCode,
-  Lib_Api_ADTPulseAPI_GetPanelStatus_ParsedOrbTextSummary,
-  Lib_Api_ADTPulseAPI_GetPanelStatus_Returns,
-  Lib_Api_ADTPulseAPI_GetPanelStatus_Sessions,
-  Lib_Api_ADTPulseAPI_GetRequestConfig_DefaultConfig,
-  Lib_Api_ADTPulseAPI_GetRequestConfig_ExtraConfig,
-  Lib_Api_ADTPulseAPI_GetRequestConfig_Returns,
-  Lib_Api_ADTPulseAPI_GetSensorsInformation_AxiosSystemRequestPath,
-  Lib_Api_ADTPulseAPI_GetSensorsInformation_AxiosSystemRequestPathValid,
-  Lib_Api_ADTPulseAPI_GetSensorsInformation_ErrorObject,
-  Lib_Api_ADTPulseAPI_GetSensorsInformation_JsdomSystemSensorsTable,
-  Lib_Api_ADTPulseAPI_GetSensorsInformation_ParsedSensorsInformationTable,
-  Lib_Api_ADTPulseAPI_GetSensorsInformation_Returns,
-  Lib_Api_ADTPulseAPI_GetSensorsInformation_Sessions,
-  Lib_Api_ADTPulseAPI_GetSensorsStatus_AxiosSummaryRequestPath,
-  Lib_Api_ADTPulseAPI_GetSensorsStatus_AxiosSummaryRequestPathValid,
-  Lib_Api_ADTPulseAPI_GetSensorsStatus_ErrorObject,
-  Lib_Api_ADTPulseAPI_GetSensorsStatus_JsdomSummaryOrbSensors,
-  Lib_Api_ADTPulseAPI_GetSensorsStatus_MissingSatCode,
-  Lib_Api_ADTPulseAPI_GetSensorsStatus_ParsedOrbSensors,
-  Lib_Api_ADTPulseAPI_GetSensorsStatus_Returns,
-  Lib_Api_ADTPulseAPI_GetSensorsStatus_Sessions,
-  Lib_Api_ADTPulseAPI_HandleLoginFailure_ErrorMessage,
-  Lib_Api_ADTPulseAPI_HandleLoginFailure_RequestPath,
-  Lib_Api_ADTPulseAPI_HandleLoginFailure_Returns,
-  Lib_Api_ADTPulseAPI_HandleLoginFailure_Session,
-  Lib_Api_ADTPulseAPI_Internal,
-  Lib_Api_ADTPulseAPI_IsAuthenticated_Returns,
-  Lib_Api_ADTPulseAPI_Login_AxiosIndexRequestPath,
-  Lib_Api_ADTPulseAPI_Login_AxiosIndexRequestPathValid,
-  Lib_Api_ADTPulseAPI_Login_AxiosSignInRequestPath,
-  Lib_Api_ADTPulseAPI_Login_AxiosSignInRequestPathValid,
-  Lib_Api_ADTPulseAPI_Login_ErrorObject,
-  Lib_Api_ADTPulseAPI_Login_LoginForm,
-  Lib_Api_ADTPulseAPI_Login_MatchNetworkId,
-  Lib_Api_ADTPulseAPI_Login_MatchSatCode,
-  Lib_Api_ADTPulseAPI_Login_PortalVersion,
-  Lib_Api_ADTPulseAPI_Login_Returns,
-  Lib_Api_ADTPulseAPI_Login_Sessions,
-  Lib_Api_ADTPulseAPI_Logout_AxiosSignoutRequestPath,
-  Lib_Api_ADTPulseAPI_Logout_AxiosSignoutRequestPathValid,
-  Lib_Api_ADTPulseAPI_Logout_ErrorObject,
-  Lib_Api_ADTPulseAPI_Logout_Returns,
-  Lib_Api_ADTPulseAPI_Logout_Sessions,
-  Lib_Api_ADTPulseAPI_NewInformationDispatcher_Data,
-  Lib_Api_ADTPulseAPI_NewInformationDispatcher_DataDebugParser,
-  Lib_Api_ADTPulseAPI_NewInformationDispatcher_DataDoSubmitHandlers,
-  Lib_Api_ADTPulseAPI_NewInformationDispatcher_DataGatewayInformation,
-  Lib_Api_ADTPulseAPI_NewInformationDispatcher_DataHash,
-  Lib_Api_ADTPulseAPI_NewInformationDispatcher_DataOrbSecurityButtons,
-  Lib_Api_ADTPulseAPI_NewInformationDispatcher_DataPanelInformation,
-  Lib_Api_ADTPulseAPI_NewInformationDispatcher_DataPanelStatus,
-  Lib_Api_ADTPulseAPI_NewInformationDispatcher_DataPortalVersion,
-  Lib_Api_ADTPulseAPI_NewInformationDispatcher_DataSensorsInformation,
-  Lib_Api_ADTPulseAPI_NewInformationDispatcher_DataSensorsStatus,
-  Lib_Api_ADTPulseAPI_NewInformationDispatcher_DetectedNew,
-  Lib_Api_ADTPulseAPI_NewInformationDispatcher_Markup,
-  Lib_Api_ADTPulseAPI_NewInformationDispatcher_Returns,
-  Lib_Api_ADTPulseAPI_NewInformationDispatcher_Type,
-  Lib_Api_ADTPulseAPI_PerformKeepAlive_AxiosKeepAliveRequestPath,
-  Lib_Api_ADTPulseAPI_PerformKeepAlive_AxiosKeepAliveRequestPathValid,
-  Lib_Api_ADTPulseAPI_PerformKeepAlive_ErrorObject,
-  Lib_Api_ADTPulseAPI_PerformKeepAlive_Returns,
-  Lib_Api_ADTPulseAPI_PerformKeepAlive_Sessions,
-  Lib_Api_ADTPulseAPI_PerformSyncCheck_AxiosSyncCheckRequestPath,
-  Lib_Api_ADTPulseAPI_PerformSyncCheck_AxiosSyncCheckRequestPathValid,
-  Lib_Api_ADTPulseAPI_PerformSyncCheck_ErrorObject,
-  Lib_Api_ADTPulseAPI_PerformSyncCheck_Returns,
-  Lib_Api_ADTPulseAPI_PerformSyncCheck_Sessions,
-  Lib_Api_ADTPulseAPI_ResetSession_Returns,
-  Lib_Api_ADTPulseAPI_Session,
-  Lib_Api_ADTPulseAPI_SetPanelStatus_ArmDisarmResponse,
-  Lib_Api_ADTPulseAPI_SetPanelStatus_ArmFrom,
-  Lib_Api_ADTPulseAPI_SetPanelStatus_ArmTo,
-  Lib_Api_ADTPulseAPI_SetPanelStatus_ConfirmedArmState,
-  Lib_Api_ADTPulseAPI_SetPanelStatus_ConfirmedArmValue,
-  Lib_Api_ADTPulseAPI_SetPanelStatus_DisarmResponse,
-  Lib_Api_ADTPulseAPI_SetPanelStatus_ErrorObject,
-  Lib_Api_ADTPulseAPI_SetPanelStatus_ExpectedPanelStates,
-  Lib_Api_ADTPulseAPI_SetPanelStatus_ForceArmRequired,
-  Lib_Api_ADTPulseAPI_SetPanelStatus_IsAlarmActive,
-  Lib_Api_ADTPulseAPI_SetPanelStatus_IsAlarmCurrentlyActive,
-  Lib_Api_ADTPulseAPI_SetPanelStatus_PanelStatusResponse,
-  Lib_Api_ADTPulseAPI_SetPanelStatus_ReadyButton_TypeGuard,
-  Lib_Api_ADTPulseAPI_SetPanelStatus_ReadyButtons,
-  Lib_Api_ADTPulseAPI_SetPanelStatus_Returns,
-  Lib_Api_ADTPulseAPI_SetPanelStatus_SecurityButtons,
-  Lib_Api_ADTPulseAPI_SetPanelStatus_SecurityButtonsResponse,
-  Lib_Api_ADTPulseAPI_SetPanelStatus_StateConfirmed,
+  Lib_Api_Runner_AlarmPanel,
+  Lib_Api_Runner_ArmDisarmHandler_ArmDisarmForm,
+  Lib_Api_Runner_ArmDisarmHandler_AxiosSetArmModeRequestPath,
+  Lib_Api_Runner_ArmDisarmHandler_AxiosSetArmModeRequestPathValid,
+  Lib_Api_Runner_ArmDisarmHandler_ErrorObject,
+  Lib_Api_Runner_ArmDisarmHandler_ForceArmRequired,
+  Lib_Api_Runner_ArmDisarmHandler_ForceArmResponse,
+  Lib_Api_Runner_ArmDisarmHandler_IsAlarmActive,
+  Lib_Api_Runner_ArmDisarmHandler_Options,
+  Lib_Api_Runner_ArmDisarmHandler_ReadyButton_TypeGuard,
+  Lib_Api_Runner_ArmDisarmHandler_ReadyButtons,
+  Lib_Api_Runner_ArmDisarmHandler_RefreshAttempts,
+  Lib_Api_Runner_ArmDisarmHandler_Returns,
+  Lib_Api_Runner_ArmDisarmHandler_SecurityButtons,
+  Lib_Api_Runner_ArmDisarmHandler_SecurityButtonsResponse,
+  Lib_Api_Runner_ArmDisarmHandler_Sessions,
+  Lib_Api_Runner_ArmDisarmHandler_StateConfirmed,
+  Lib_Api_Runner_Connection,
+  Lib_Api_Runner_Constructor_Config,
+  Lib_Api_Runner_Constructor_InternalConfig,
+  Lib_Api_Runner_Credentials,
+  Lib_Api_Runner_ForceArmHandler_AxiosForceArmRequestPath,
+  Lib_Api_Runner_ForceArmHandler_AxiosForceArmRequestPathValid,
+  Lib_Api_Runner_ForceArmHandler_ErrorObject,
+  Lib_Api_Runner_ForceArmHandler_ForceArmArm,
+  Lib_Api_Runner_ForceArmHandler_ForceArmArmState,
+  Lib_Api_Runner_ForceArmHandler_ForceArmForm,
+  Lib_Api_Runner_ForceArmHandler_ForceArmHref,
+  Lib_Api_Runner_ForceArmHandler_ForceArmRelativeUrl,
+  Lib_Api_Runner_ForceArmHandler_ForceArmSat,
+  Lib_Api_Runner_ForceArmHandler_JsdomArmDisarmArmDisarmMessage,
+  Lib_Api_Runner_ForceArmHandler_JsdomArmDisarmDoSubmitHandlers,
+  Lib_Api_Runner_ForceArmHandler_ParsedArmDisarmMessage,
+  Lib_Api_Runner_ForceArmHandler_ParsedDoSubmitHandlers,
+  Lib_Api_Runner_ForceArmHandler_RelativeUrl,
+  Lib_Api_Runner_ForceArmHandler_Response,
+  Lib_Api_Runner_ForceArmHandler_Returns,
+  Lib_Api_Runner_ForceArmHandler_Sessions,
+  Lib_Api_Runner_ForceArmHandler_Tracker,
+  Lib_Api_Runner_GetArmActions_ArmActions,
+  Lib_Api_Runner_GetArmActions_OrbSecurityButtons,
+  Lib_Api_Runner_GetArmActions_Returns,
+  Lib_Api_Runner_GetGatewayInformation_AxiosSystemGatewayRequestPath,
+  Lib_Api_Runner_GetGatewayInformation_AxiosSystemGatewayRequestPathValid,
+  Lib_Api_Runner_GetGatewayInformation_ErrorObject,
+  Lib_Api_Runner_GetGatewayInformation_FetchedTableCells,
+  Lib_Api_Runner_GetGatewayInformation_GatewayInformation,
+  Lib_Api_Runner_GetGatewayInformation_JsdomSystemGatewayTableCells,
+  Lib_Api_Runner_GetGatewayInformation_Manufacturer,
+  Lib_Api_Runner_GetGatewayInformation_Model,
+  Lib_Api_Runner_GetGatewayInformation_ParsedManufacturer,
+  Lib_Api_Runner_GetGatewayInformation_ParsedModel,
+  Lib_Api_Runner_GetGatewayInformation_Returns,
+  Lib_Api_Runner_GetGatewayInformation_ReturnsStatus,
+  Lib_Api_Runner_GetGatewayInformation_Sessions,
+  Lib_Api_Runner_GetOrbSecurityButtons_AxiosSummaryRequestPath,
+  Lib_Api_Runner_GetOrbSecurityButtons_AxiosSummaryRequestPathValid,
+  Lib_Api_Runner_GetOrbSecurityButtons_ErrorObject,
+  Lib_Api_Runner_GetOrbSecurityButtons_JsdomSummaryOrbSecurityButtons,
+  Lib_Api_Runner_GetOrbSecurityButtons_MissingSatCode,
+  Lib_Api_Runner_GetOrbSecurityButtons_ParsedOrbSecurityButtons,
+  Lib_Api_Runner_GetOrbSecurityButtons_Returns,
+  Lib_Api_Runner_GetOrbSecurityButtons_Sessions,
+  Lib_Api_Runner_GetPanelInformation_AxiosSystemDeviceId1RequestPath,
+  Lib_Api_Runner_GetPanelInformation_AxiosSystemDeviceId1RequestPathValid,
+  Lib_Api_Runner_GetPanelInformation_EmergencyKeys,
+  Lib_Api_Runner_GetPanelInformation_ErrorObject,
+  Lib_Api_Runner_GetPanelInformation_FetchedTableCells,
+  Lib_Api_Runner_GetPanelInformation_JsdomSystemDeviceId1TableCells,
+  Lib_Api_Runner_GetPanelInformation_ManufacturerProvider,
+  Lib_Api_Runner_GetPanelInformation_PanelInformation,
+  Lib_Api_Runner_GetPanelInformation_ParsedEmergencyKeys,
+  Lib_Api_Runner_GetPanelInformation_ParsedManufacturer,
+  Lib_Api_Runner_GetPanelInformation_ParsedModel,
+  Lib_Api_Runner_GetPanelInformation_ParsedType,
+  Lib_Api_Runner_GetPanelInformation_Returns,
+  Lib_Api_Runner_GetPanelInformation_ReturnsStatus,
+  Lib_Api_Runner_GetPanelInformation_Sessions,
+  Lib_Api_Runner_GetPanelInformation_TypeModel,
+  Lib_Api_Runner_GetPanelStatus_AxiosSummaryRequestPath,
+  Lib_Api_Runner_GetPanelStatus_AxiosSummaryRequestPathValid,
+  Lib_Api_Runner_GetPanelStatus_ErrorObject,
+  Lib_Api_Runner_GetPanelStatus_JsdomSummaryOrbTextSummary,
+  Lib_Api_Runner_GetPanelStatus_MissingSatCode,
+  Lib_Api_Runner_GetPanelStatus_ParsedOrbTextSummary,
+  Lib_Api_Runner_GetPanelStatus_Returns,
+  Lib_Api_Runner_GetPanelStatus_Sessions,
+  Lib_Api_Runner_GetRequestConfig_DefaultConfig,
+  Lib_Api_Runner_GetRequestConfig_ExtraConfig,
+  Lib_Api_Runner_GetRequestConfig_Returns,
+  Lib_Api_Runner_GetSensorsInformation_AxiosSystemRequestPath,
+  Lib_Api_Runner_GetSensorsInformation_AxiosSystemRequestPathValid,
+  Lib_Api_Runner_GetSensorsInformation_ErrorObject,
+  Lib_Api_Runner_GetSensorsInformation_JsdomSystemSensorsTable,
+  Lib_Api_Runner_GetSensorsInformation_ParsedSensorsInformationTable,
+  Lib_Api_Runner_GetSensorsInformation_Returns,
+  Lib_Api_Runner_GetSensorsInformation_Sessions,
+  Lib_Api_Runner_GetSensorsStatus_AxiosSummaryRequestPath,
+  Lib_Api_Runner_GetSensorsStatus_AxiosSummaryRequestPathValid,
+  Lib_Api_Runner_GetSensorsStatus_ErrorObject,
+  Lib_Api_Runner_GetSensorsStatus_JsdomSummaryOrbSensors,
+  Lib_Api_Runner_GetSensorsStatus_MissingSatCode,
+  Lib_Api_Runner_GetSensorsStatus_ParsedOrbSensors,
+  Lib_Api_Runner_GetSensorsStatus_Returns,
+  Lib_Api_Runner_GetSensorsStatus_Sessions,
+  Lib_Api_Runner_HandleLoginFailure_ErrorMessage,
+  Lib_Api_Runner_HandleLoginFailure_RequestPath,
+  Lib_Api_Runner_HandleLoginFailure_Returns,
+  Lib_Api_Runner_HandleLoginFailure_Session,
+  Lib_Api_Runner_Internal,
+  Lib_Api_Runner_IsAuthenticated_Returns,
+  Lib_Api_Runner_Login_AxiosIndexRequestPath,
+  Lib_Api_Runner_Login_AxiosIndexRequestPathValid,
+  Lib_Api_Runner_Login_AxiosSignInRequestPath,
+  Lib_Api_Runner_Login_AxiosSignInRequestPathValid,
+  Lib_Api_Runner_Login_ErrorObject,
+  Lib_Api_Runner_Login_LoginForm,
+  Lib_Api_Runner_Login_MatchNetworkId,
+  Lib_Api_Runner_Login_MatchSatCode,
+  Lib_Api_Runner_Login_PortalVersion,
+  Lib_Api_Runner_Login_Returns,
+  Lib_Api_Runner_Login_Sessions,
+  Lib_Api_Runner_Logout_AxiosSignoutRequestPath,
+  Lib_Api_Runner_Logout_AxiosSignoutRequestPathValid,
+  Lib_Api_Runner_Logout_ErrorObject,
+  Lib_Api_Runner_Logout_Returns,
+  Lib_Api_Runner_Logout_Sessions,
+  Lib_Api_Runner_NewInformationDispatcher_Data,
+  Lib_Api_Runner_NewInformationDispatcher_DataDebugParser,
+  Lib_Api_Runner_NewInformationDispatcher_DataDoSubmitHandlers,
+  Lib_Api_Runner_NewInformationDispatcher_DataGatewayInformation,
+  Lib_Api_Runner_NewInformationDispatcher_DataHash,
+  Lib_Api_Runner_NewInformationDispatcher_DataOrbSecurityButtons,
+  Lib_Api_Runner_NewInformationDispatcher_DataPanelInformation,
+  Lib_Api_Runner_NewInformationDispatcher_DataPanelStatus,
+  Lib_Api_Runner_NewInformationDispatcher_DataPortalVersion,
+  Lib_Api_Runner_NewInformationDispatcher_DataSensorsInformation,
+  Lib_Api_Runner_NewInformationDispatcher_DataSensorsStatus,
+  Lib_Api_Runner_NewInformationDispatcher_DetectedNew,
+  Lib_Api_Runner_NewInformationDispatcher_Markup,
+  Lib_Api_Runner_NewInformationDispatcher_Returns,
+  Lib_Api_Runner_NewInformationDispatcher_Type,
+  Lib_Api_Runner_PerformKeepAlive_AxiosKeepAliveRequestPath,
+  Lib_Api_Runner_PerformKeepAlive_AxiosKeepAliveRequestPathValid,
+  Lib_Api_Runner_PerformKeepAlive_ErrorObject,
+  Lib_Api_Runner_PerformKeepAlive_Returns,
+  Lib_Api_Runner_PerformKeepAlive_Sessions,
+  Lib_Api_Runner_PerformSyncCheck_AxiosSyncCheckRequestPath,
+  Lib_Api_Runner_PerformSyncCheck_AxiosSyncCheckRequestPathValid,
+  Lib_Api_Runner_PerformSyncCheck_ErrorObject,
+  Lib_Api_Runner_PerformSyncCheck_Returns,
+  Lib_Api_Runner_PerformSyncCheck_Sessions,
+  Lib_Api_Runner_ResetSession_Returns,
+  Lib_Api_Runner_Session,
+  Lib_Api_Runner_SetPanelStatus_ArmDisarmResponse,
+  Lib_Api_Runner_SetPanelStatus_ArmFrom,
+  Lib_Api_Runner_SetPanelStatus_ArmTo,
+  Lib_Api_Runner_SetPanelStatus_ConfirmedArmState,
+  Lib_Api_Runner_SetPanelStatus_ConfirmedArmValue,
+  Lib_Api_Runner_SetPanelStatus_DisarmResponse,
+  Lib_Api_Runner_SetPanelStatus_ErrorObject,
+  Lib_Api_Runner_SetPanelStatus_ExpectedPanelStates,
+  Lib_Api_Runner_SetPanelStatus_ForceArmRequired,
+  Lib_Api_Runner_SetPanelStatus_IsAlarmActive,
+  Lib_Api_Runner_SetPanelStatus_IsAlarmCurrentlyActive,
+  Lib_Api_Runner_SetPanelStatus_PanelStatusResponse,
+  Lib_Api_Runner_SetPanelStatus_ReadyButton_TypeGuard,
+  Lib_Api_Runner_SetPanelStatus_ReadyButtons,
+  Lib_Api_Runner_SetPanelStatus_Returns,
+  Lib_Api_Runner_SetPanelStatus_SecurityButtons,
+  Lib_Api_Runner_SetPanelStatus_SecurityButtonsResponse,
+  Lib_Api_Runner_SetPanelStatus_StateConfirmed,
 } from '../types/lib/api.d.ts';
 
 /**
@@ -245,7 +245,7 @@ import type {
  *
  * @since 1.0.0
  */
-export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
+export class Runner implements Lib_Api_Runner_AlarmPanel {
   /**
    * ADT Pulse API - Connection.
    *
@@ -256,7 +256,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
    *
    * @since 1.0.0
    */
-  readonly #connection: Lib_Api_ADTPulseAPI_Connection;
+  readonly #connection: Lib_Api_Runner_Connection;
 
   /**
    * ADT Pulse API - Credentials.
@@ -268,7 +268,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
    *
    * @since 1.0.0
    */
-  readonly #credentials: Lib_Api_ADTPulseAPI_Credentials;
+  readonly #credentials: Lib_Api_Runner_Credentials;
 
   /**
    * ADT Pulse API - Internal.
@@ -280,7 +280,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
    *
    * @since 1.0.0
    */
-  readonly #internal: Lib_Api_ADTPulseAPI_Internal;
+  readonly #internal: Lib_Api_Runner_Internal;
 
   /**
    * ADT Pulse API - Session.
@@ -292,7 +292,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
    *
    * @since 1.0.0
    */
-  #session: Lib_Api_ADTPulseAPI_Session;
+  #session: Lib_Api_Runner_Session;
 
   /**
    * Lib - API - Constructor.
@@ -301,12 +301,12 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
    * internal, and session containers, and slows the arm wait time when
    * the plugin is configured for reduced operational speed.
    *
-   * @param {Lib_Api_ADTPulseAPI_Constructor_Config}         config         - Config.
-   * @param {Lib_Api_ADTPulseAPI_Constructor_InternalConfig} internalConfig - Internal config.
+   * @param {Lib_Api_Runner_Constructor_Config}         config         - Config.
+   * @param {Lib_Api_Runner_Constructor_InternalConfig} internalConfig - Internal config.
    *
    * @since 1.0.0
    */
-  public constructor(config: Lib_Api_ADTPulseAPI_Constructor_Config, internalConfig: Lib_Api_ADTPulseAPI_Constructor_InternalConfig) {
+  public constructor(config: Lib_Api_Runner_Constructor_Config, internalConfig: Lib_Api_Runner_Constructor_InternalConfig) {
     // Set connection options.
     this.#connection = {
       subdomain: config['subdomain'],
@@ -348,7 +348,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
     // If the config specifies that plugin should run under reduced speed mode.
     if (config['speed'] !== 1) {
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.constructor()', 'warn', `Plugin is now running under ${config['speed']}x operational speed. You may see slower device updates`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.constructor()', 'warn', `Plugin is now running under ${config['speed']}x operational speed. You may see slower device updates`);
       }
 
       // Should be statically calculated to prevent excessive waiting.
@@ -384,26 +384,26 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
    * authenticated session and capture the portal version, network ID,
    * and backup sat code needed by later requests.
    *
-   * @returns {Lib_Api_ADTPulseAPI_Login_Returns}
+   * @returns {Lib_Api_Runner_Login_Returns}
    *
    * @since 1.0.0
    */
-  public async login(): Lib_Api_ADTPulseAPI_Login_Returns {
-    let errorObject: Lib_Api_ADTPulseAPI_Login_ErrorObject = undefined;
+  public async login(): Lib_Api_Runner_Login_Returns {
+    let errorObject: Lib_Api_Runner_Login_ErrorObject = undefined;
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.login()', 'info', `Attempting to login to "${this.#internal['baseUrl']}"`);
+      debugLog(this.#internal['logger'], 'api.ts / Runner.login()', 'info', `Attempting to login to "${this.#internal['baseUrl']}"`);
     }
 
     try {
-      const sessions: Lib_Api_ADTPulseAPI_Login_Sessions = {};
+      const sessions: Lib_Api_Runner_Login_Sessions = {};
 
       // Check if "this instance" was already authenticated.
       if (this.isAuthenticated() === true) {
         if (this.#internal['debug'] === true) {
           debugLog(
             this.#internal['logger'],
-            'api.ts / ADTPulseAPI.login()',
+            'api.ts / Runner.login()',
             'info',
             [
               'Already logged in',
@@ -440,7 +440,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // Check for server error response.
       if (sessions['axiosIndex'].status >= 400) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.login()', 'error', `The remote server responded with a HTTP ${sessions['axiosIndex'].status} status code`);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.login()', 'error', `The remote server responded with a HTTP ${sessions['axiosIndex'].status} status code`);
         }
 
         return {
@@ -455,7 +455,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // If the "ClientRequest" object does not exist in the Axios response.
       if (typeof sessions['axiosIndex']['request'] === 'undefined') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.login()', 'error', 'The HTTP client responded without the "request" object');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.login()', 'error', 'The HTTP client responded without the "request" object');
         }
 
         return {
@@ -467,18 +467,18 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         };
       }
 
-      const axiosIndexRequestPath: Lib_Api_ADTPulseAPI_Login_AxiosIndexRequestPath = sessions['axiosIndex']['request'].path;
-      const axiosIndexRequestPathValid: Lib_Api_ADTPulseAPI_Login_AxiosIndexRequestPathValid = requestPathAccessSignIn.test(axiosIndexRequestPath);
+      const axiosIndexRequestPath: Lib_Api_Runner_Login_AxiosIndexRequestPath = sessions['axiosIndex']['request'].path;
+      const axiosIndexRequestPathValid: Lib_Api_Runner_Login_AxiosIndexRequestPathValid = LIB_REGEX_PATTERN_REQUEST_PATH_ACCESS_SIGN_IN.test(axiosIndexRequestPath);
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.login()', 'info', `Request path ➜ ${axiosIndexRequestPath}`);
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.login()', 'info', `Request path valid ➜ ${axiosIndexRequestPathValid}`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.login()', 'info', `Request path ➜ ${axiosIndexRequestPath}`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.login()', 'info', `Request path valid ➜ ${axiosIndexRequestPathValid}`);
       }
 
       // If the final URL of sessions.axiosIndex is not the sign-in page.
       if (axiosIndexRequestPathValid === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.login()', 'error', `"${axiosIndexRequestPath} is not the sign-in page`);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.login()', 'error', `"${axiosIndexRequestPath} is not the sign-in page`);
         }
 
         // Check if "this instance" was not signed in during this time.
@@ -494,7 +494,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       }
 
       // Build an "application/x-www-form-urlencoded" form for use with logging in.
-      const loginForm: Lib_Api_ADTPulseAPI_Login_LoginForm = new URLSearchParams();
+      const loginForm: Lib_Api_Runner_Login_LoginForm = new URLSearchParams();
 
       loginForm.append('usernameForm', this.#credentials['username']);
       loginForm.append('passwordForm', this.#credentials['password']);
@@ -511,7 +511,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
        *
        * @since 1.0.0
        */
-      this.#session.portalVersion = axiosIndexRequestPath.replace(requestPathAccessSignIn, '$2') as Lib_Api_ADTPulseAPI_Login_PortalVersion;
+      this.#session.portalVersion = axiosIndexRequestPath.replace(LIB_REGEX_PATTERN_REQUEST_PATH_ACCESS_SIGN_IN, '$2') as Lib_Api_Runner_Login_PortalVersion;
 
       /**
        * Check if "portalVersion" needs documenting or testing.
@@ -542,7 +542,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // Check for server error response.
       if (sessions['axiosSignIn'].status >= 400) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.login()', 'error', `The remote server responded with a HTTP ${sessions['axiosSignIn'].status} status code`);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.login()', 'error', `The remote server responded with a HTTP ${sessions['axiosSignIn'].status} status code`);
         }
 
         return {
@@ -557,7 +557,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // If the "ClientRequest" object does not exist in the Axios response.
       if (typeof sessions['axiosSignIn']['request'] === 'undefined') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.login()', 'error', 'The HTTP client responded without the "request" object');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.login()', 'error', 'The HTTP client responded without the "request" object');
         }
 
         return {
@@ -569,18 +569,18 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         };
       }
 
-      const axiosSignInRequestPath: Lib_Api_ADTPulseAPI_Login_AxiosSignInRequestPath = sessions['axiosSignIn']['request'].path;
-      const axiosSignInRequestPathValid: Lib_Api_ADTPulseAPI_Login_AxiosSignInRequestPathValid = requestPathSummarySummary.test(axiosSignInRequestPath);
+      const axiosSignInRequestPath: Lib_Api_Runner_Login_AxiosSignInRequestPath = sessions['axiosSignIn']['request'].path;
+      const axiosSignInRequestPathValid: Lib_Api_Runner_Login_AxiosSignInRequestPathValid = LIB_REGEX_PATTERN_REQUEST_PATH_SUMMARY_SUMMARY.test(axiosSignInRequestPath);
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.login()', 'info', `Request path ➜ ${axiosSignInRequestPath}`);
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.login()', 'info', `Request path valid ➜ ${axiosSignInRequestPathValid}`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.login()', 'info', `Request path ➜ ${axiosSignInRequestPath}`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.login()', 'info', `Request path valid ➜ ${axiosSignInRequestPathValid}`);
       }
 
       // If the final URL of sessions.axiosSignIn is not the summary page.
       if (axiosSignInRequestPathValid === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.login()', 'error', `"${axiosSignInRequestPath}" is not the summary page`);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.login()', 'error', `"${axiosSignInRequestPath}" is not the summary page`);
         }
 
         // Check if "this instance" was not signed in during this time.
@@ -598,7 +598,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // Make sure we are able to use the "String.prototype.match()" method on the response data.
       if (typeof sessions['axiosSignIn'].data !== 'string') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.login()', 'error', 'The response body of the summary page is not of type "string"');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.login()', 'error', 'The response body of the summary page is not of type "string"');
         }
 
         return {
@@ -619,7 +619,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
        *
        * @since 1.0.0
        */
-      const matchNetworkId: Lib_Api_ADTPulseAPI_Login_MatchNetworkId = sessions['axiosSignIn'].data.match(paramNetworkId);
+      const matchNetworkId: Lib_Api_Runner_Login_MatchNetworkId = sessions['axiosSignIn'].data.match(LIB_REGEX_PATTERN_PARAM_NETWORK_ID);
       this.#session.networkId = (matchNetworkId !== null && matchNetworkId.length >= 2) ? matchNetworkId[1]! : null;
 
       /**
@@ -631,12 +631,12 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
        *
        * @since 1.0.0
        */
-      const matchSatCode: Lib_Api_ADTPulseAPI_Login_MatchSatCode = sessions['axiosSignIn'].data.match(paramSat);
+      const matchSatCode: Lib_Api_Runner_Login_MatchSatCode = sessions['axiosSignIn'].data.match(LIB_REGEX_PATTERN_PARAM_SAT);
       this.#session.backupSatCode = (matchSatCode !== null && matchSatCode.length >= 2) ? matchSatCode[1]! : null;
 
       // If backup sat code was unavailable at this time.
       if (this.#session['backupSatCode'] === null && this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.login()', 'warn', 'Unable to backup sat code, will try again when system becomes available');
+        debugLog(this.#internal['logger'], 'api.ts / Runner.login()', 'warn', 'Unable to backup sat code, will try again when system becomes available');
       }
 
       // Mark the session for "this instance" as authenticated.
@@ -645,7 +645,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       if (this.#internal['debug'] === true) {
         debugLog(
           this.#internal['logger'],
-          'api.ts / ADTPulseAPI.login()',
+          'api.ts / Runner.login()',
           'success',
           [
             'Login successful',
@@ -676,7 +676,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
     }
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.login()', 'error', 'Method encountered an error during execution');
+      debugLog(this.#internal['logger'], 'api.ts / Runner.login()', 'error', 'Method encountered an error during execution');
       stackTracer('serialize-error', errorObject);
     }
 
@@ -695,26 +695,26 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
    * Emulates the portal sign-out flow so the session ends cleanly on the
    * server, then resets local session state for future logins.
    *
-   * @returns {Lib_Api_ADTPulseAPI_Logout_Returns}
+   * @returns {Lib_Api_Runner_Logout_Returns}
    *
    * @since 1.0.0
    */
-  public async logout(): Lib_Api_ADTPulseAPI_Logout_Returns {
-    let errorObject: Lib_Api_ADTPulseAPI_Logout_ErrorObject = undefined;
+  public async logout(): Lib_Api_Runner_Logout_Returns {
+    let errorObject: Lib_Api_Runner_Logout_ErrorObject = undefined;
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.logout()', 'info', `Attempting to logout of "${this.#internal['baseUrl']}"`);
+      debugLog(this.#internal['logger'], 'api.ts / Runner.logout()', 'info', `Attempting to logout of "${this.#internal['baseUrl']}"`);
     }
 
     try {
-      const sessions: Lib_Api_ADTPulseAPI_Logout_Sessions = {};
+      const sessions: Lib_Api_Runner_Logout_Sessions = {};
 
       // Check if "this instance" was already de-authenticated.
       if (this.isAuthenticated() === false) {
         if (this.#internal['debug'] === true) {
           debugLog(
             this.#internal['logger'],
-            'api.ts / ADTPulseAPI.logout()',
+            'api.ts / Runner.logout()',
             'info',
             [
               'Already logged out',
@@ -756,7 +756,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // Check for server error response.
       if (sessions['axiosSignout'].status >= 400) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.logout()', 'error', `The remote server responded with a HTTP ${sessions['axiosSignout'].status} status code`);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.logout()', 'error', `The remote server responded with a HTTP ${sessions['axiosSignout'].status} status code`);
         }
 
         return {
@@ -771,7 +771,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // If the "ClientRequest" object does not exist in the Axios response.
       if (typeof sessions['axiosSignout']['request'] === 'undefined') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.logout()', 'error', 'The HTTP client responded without the "request" object');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.logout()', 'error', 'The HTTP client responded without the "request" object');
         }
 
         return {
@@ -783,18 +783,18 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         };
       }
 
-      const axiosSignoutRequestPath: Lib_Api_ADTPulseAPI_Logout_AxiosSignoutRequestPath = sessions['axiosSignout']['request'].path;
-      const axiosSignoutRequestPathValid: Lib_Api_ADTPulseAPI_Logout_AxiosSignoutRequestPathValid = requestPathAccessSignInNetworkIdXxPartnerAdt.test(axiosSignoutRequestPath);
+      const axiosSignoutRequestPath: Lib_Api_Runner_Logout_AxiosSignoutRequestPath = sessions['axiosSignout']['request'].path;
+      const axiosSignoutRequestPathValid: Lib_Api_Runner_Logout_AxiosSignoutRequestPathValid = LIB_REGEX_PATTERN_REQUEST_PATH_ACCESS_SIGN_IN_NETWORK_ID_XX_PARTNER_ADT.test(axiosSignoutRequestPath);
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.logout()', 'info', `Request path ➜ ${axiosSignoutRequestPath}`);
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.logout()', 'info', `Request path valid ➜ ${axiosSignoutRequestPathValid}`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.logout()', 'info', `Request path ➜ ${axiosSignoutRequestPath}`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.logout()', 'info', `Request path valid ➜ ${axiosSignoutRequestPathValid}`);
       }
 
       // If the final URL of sessions.axiosSignout is not the sign-in page with "networkid" and "partner=adt" parameters.
       if (axiosSignoutRequestPathValid === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.logout()', 'error', `"${axiosSignoutRequestPath}" is not the sign-in page with "networkid" and "partner=adt" parameters`);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.logout()', 'error', `"${axiosSignoutRequestPath}" is not the sign-in page with "networkid" and "partner=adt" parameters`);
         }
 
         // Check if "this instance" was not signed in during this time.
@@ -815,7 +815,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       if (this.#internal['debug'] === true) {
         debugLog(
           this.#internal['logger'],
-          'api.ts / ADTPulseAPI.logout()',
+          'api.ts / Runner.logout()',
           'success',
           [
             'Logout successful',
@@ -846,7 +846,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
     }
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.logout()', 'error', 'Method encountered an error during execution');
+      debugLog(this.#internal['logger'], 'api.ts / Runner.logout()', 'error', 'Method encountered an error during execution');
       stackTracer('serialize-error', errorObject);
     }
 
@@ -865,19 +865,19 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
    * Scrapes the system gateway page so the plugin can expose gateway
    * details, such as manufacturer, model, network, and update times.
    *
-   * @returns {Lib_Api_ADTPulseAPI_GetGatewayInformation_Returns}
+   * @returns {Lib_Api_Runner_GetGatewayInformation_Returns}
    *
    * @since 1.0.0
    */
-  public async getGatewayInformation(): Lib_Api_ADTPulseAPI_GetGatewayInformation_Returns {
-    let errorObject: Lib_Api_ADTPulseAPI_GetGatewayInformation_ErrorObject = undefined;
+  public async getGatewayInformation(): Lib_Api_Runner_GetGatewayInformation_Returns {
+    let errorObject: Lib_Api_Runner_GetGatewayInformation_ErrorObject = undefined;
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getGatewayInformation()', 'info', `Attempting to retrieve gateway information from "${this.#internal['baseUrl']}"`);
+      debugLog(this.#internal['logger'], 'api.ts / Runner.getGatewayInformation()', 'info', `Attempting to retrieve gateway information from "${this.#internal['baseUrl']}"`);
     }
 
     try {
-      const sessions: Lib_Api_ADTPulseAPI_GetGatewayInformation_Sessions = {};
+      const sessions: Lib_Api_Runner_GetGatewayInformation_Sessions = {};
 
       // sessions.axiosSystemGateway: Load the system gateway page.
       sessions.axiosSystemGateway = await this.#session['httpClient'].get<unknown>(
@@ -894,7 +894,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // Check for server error response.
       if (sessions['axiosSystemGateway'].status >= 400) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getGatewayInformation()', 'error', `The remote server responded with a HTTP ${sessions['axiosSystemGateway'].status} status code`);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.getGatewayInformation()', 'error', `The remote server responded with a HTTP ${sessions['axiosSystemGateway'].status} status code`);
         }
 
         return {
@@ -909,7 +909,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // If the "ClientRequest" object does not exist in the Axios response.
       if (typeof sessions['axiosSystemGateway']['request'] === 'undefined') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getGatewayInformation()', 'error', 'The HTTP client responded without the "request" object');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.getGatewayInformation()', 'error', 'The HTTP client responded without the "request" object');
         }
 
         return {
@@ -921,18 +921,18 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         };
       }
 
-      const axiosSystemGatewayRequestPath: Lib_Api_ADTPulseAPI_GetGatewayInformation_AxiosSystemGatewayRequestPath = sessions['axiosSystemGateway']['request'].path;
-      const axiosSystemGatewayRequestPathValid: Lib_Api_ADTPulseAPI_GetGatewayInformation_AxiosSystemGatewayRequestPathValid = requestPathSystemGateway.test(axiosSystemGatewayRequestPath);
+      const axiosSystemGatewayRequestPath: Lib_Api_Runner_GetGatewayInformation_AxiosSystemGatewayRequestPath = sessions['axiosSystemGateway']['request'].path;
+      const axiosSystemGatewayRequestPathValid: Lib_Api_Runner_GetGatewayInformation_AxiosSystemGatewayRequestPathValid = LIB_REGEX_PATTERN_REQUEST_PATH_SYSTEM_GATEWAY.test(axiosSystemGatewayRequestPath);
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getGatewayInformation()', 'info', `Request path ➜ ${axiosSystemGatewayRequestPath}`);
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getGatewayInformation()', 'info', `Request path valid ➜ ${axiosSystemGatewayRequestPathValid}`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.getGatewayInformation()', 'info', `Request path ➜ ${axiosSystemGatewayRequestPath}`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.getGatewayInformation()', 'info', `Request path valid ➜ ${axiosSystemGatewayRequestPathValid}`);
       }
 
       // If the final URL of sessions.axiosSystemGateway is not the system gateway page.
       if (axiosSystemGatewayRequestPathValid === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getGatewayInformation()', 'error', `"${axiosSystemGatewayRequestPath}" is not the system gateway page`);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.getGatewayInformation()', 'error', `"${axiosSystemGatewayRequestPath}" is not the system gateway page`);
         }
 
         // Check if "this instance" was not signed in during this time.
@@ -950,7 +950,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // Make sure we are able to use JSDOM on the response data.
       if (typeof sessions['axiosSystemGateway'].data !== 'string') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getGatewayInformation()', 'error', 'The response body of the system gateway page is not of type "string"');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.getGatewayInformation()', 'error', 'The response body of the system gateway page is not of type "string"');
         }
 
         return {
@@ -982,8 +982,8 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
        *
        * @since 1.0.0
        */
-      const jsdomSystemGatewayTableCells: Lib_Api_ADTPulseAPI_GetGatewayInformation_JsdomSystemGatewayTableCells = sessions['jsdomSystemGateway'].window.document.querySelectorAll('td');
-      const fetchedTableCells: Lib_Api_ADTPulseAPI_GetGatewayInformation_FetchedTableCells = fetchTableCells(
+      const jsdomSystemGatewayTableCells: Lib_Api_Runner_GetGatewayInformation_JsdomSystemGatewayTableCells = sessions['jsdomSystemGateway'].window.document.querySelectorAll('td');
+      const fetchedTableCells: Lib_Api_Runner_GetGatewayInformation_FetchedTableCells = fetchTableCells(
         jsdomSystemGatewayTableCells,
         [
           'Broadband Connection Status:',
@@ -1008,17 +1008,17 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         1,
         1,
       );
-      const manufacturer: Lib_Api_ADTPulseAPI_GetGatewayInformation_Manufacturer = _.get(fetchedTableCells, [
+      const manufacturer: Lib_Api_Runner_GetGatewayInformation_Manufacturer = _.get(fetchedTableCells, [
         'Manufacturer:',
         0,
       ], null);
-      const model: Lib_Api_ADTPulseAPI_GetGatewayInformation_Model = _.get(fetchedTableCells, [
+      const model: Lib_Api_Runner_GetGatewayInformation_Model = _.get(fetchedTableCells, [
         'Model:',
         0,
       ], null);
-      const parsedManufacturer: Lib_Api_ADTPulseAPI_GetGatewayInformation_ParsedManufacturer = findGatewayManufacturerModel('manufacturer', manufacturer, model);
-      const parsedModel: Lib_Api_ADTPulseAPI_GetGatewayInformation_ParsedModel = findGatewayManufacturerModel('model', manufacturer, model);
-      const gatewayInformation: Lib_Api_ADTPulseAPI_GetGatewayInformation_GatewayInformation = {
+      const parsedManufacturer: Lib_Api_Runner_GetGatewayInformation_ParsedManufacturer = findGatewayManufacturerModel('manufacturer', manufacturer, model);
+      const parsedModel: Lib_Api_Runner_GetGatewayInformation_ParsedModel = findGatewayManufacturerModel('model', manufacturer, model);
+      const gatewayInformation: Lib_Api_Runner_GetGatewayInformation_GatewayInformation = {
         communication: {
           broadbandConnectionStatus: _.get(fetchedTableCells, [
             'Broadband Connection Status:',
@@ -1078,7 +1078,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         status: _.get(fetchedTableCells, [
           'Status:',
           0,
-        ], null) as Lib_Api_ADTPulseAPI_GetGatewayInformation_ReturnsStatus,
+        ], null) as Lib_Api_Runner_GetGatewayInformation_ReturnsStatus,
         update: {
           last: _.get(fetchedTableCells, [
             'Last Update:',
@@ -1120,7 +1120,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       });
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getGatewayInformation()', 'success', `Successfully retrieved gateway information from "${this.#internal['baseUrl']}"`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.getGatewayInformation()', 'success', `Successfully retrieved gateway information from "${this.#internal['baseUrl']}"`);
       }
 
       return {
@@ -1133,7 +1133,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
     }
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getGatewayInformation()', 'error', 'Method encountered an error during execution');
+      debugLog(this.#internal['logger'], 'api.ts / Runner.getGatewayInformation()', 'error', 'Method encountered an error during execution');
       stackTracer('serialize-error', errorObject);
     }
 
@@ -1152,19 +1152,19 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
    * Scrapes the system device page so the plugin can expose panel details,
    * such as manufacturer, type, model, emergency keys, and status.
    *
-   * @returns {Lib_Api_ADTPulseAPI_GetPanelInformation_Returns}
+   * @returns {Lib_Api_Runner_GetPanelInformation_Returns}
    *
    * @since 1.0.0
    */
-  public async getPanelInformation(): Lib_Api_ADTPulseAPI_GetPanelInformation_Returns {
-    let errorObject: Lib_Api_ADTPulseAPI_GetPanelInformation_ErrorObject = undefined;
+  public async getPanelInformation(): Lib_Api_Runner_GetPanelInformation_Returns {
+    let errorObject: Lib_Api_Runner_GetPanelInformation_ErrorObject = undefined;
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getPanelInformation()', 'info', `Attempting to retrieve panel information from "${this.#internal['baseUrl']}"`);
+      debugLog(this.#internal['logger'], 'api.ts / Runner.getPanelInformation()', 'info', `Attempting to retrieve panel information from "${this.#internal['baseUrl']}"`);
     }
 
     try {
-      const sessions: Lib_Api_ADTPulseAPI_GetPanelInformation_Sessions = {};
+      const sessions: Lib_Api_Runner_GetPanelInformation_Sessions = {};
 
       // sessions.axiosSystemDeviceId1: Load the system device id 1 page.
       sessions.axiosSystemDeviceId1 = await this.#session['httpClient'].get<unknown>(
@@ -1180,7 +1180,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // Check for server error response.
       if (sessions['axiosSystemDeviceId1'].status >= 400) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getPanelInformation()', 'error', `The remote server responded with a HTTP ${sessions['axiosSystemDeviceId1'].status} status code`);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.getPanelInformation()', 'error', `The remote server responded with a HTTP ${sessions['axiosSystemDeviceId1'].status} status code`);
         }
 
         return {
@@ -1195,7 +1195,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // If the "ClientRequest" object does not exist in the Axios response.
       if (typeof sessions['axiosSystemDeviceId1']['request'] === 'undefined') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getPanelInformation()', 'error', 'The HTTP client responded without the "request" object');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.getPanelInformation()', 'error', 'The HTTP client responded without the "request" object');
         }
 
         return {
@@ -1207,18 +1207,18 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         };
       }
 
-      const axiosSystemDeviceId1RequestPath: Lib_Api_ADTPulseAPI_GetPanelInformation_AxiosSystemDeviceId1RequestPath = sessions['axiosSystemDeviceId1']['request'].path;
-      const axiosSystemDeviceId1RequestPathValid: Lib_Api_ADTPulseAPI_GetPanelInformation_AxiosSystemDeviceId1RequestPathValid = requestPathSystemDeviceId1.test(axiosSystemDeviceId1RequestPath);
+      const axiosSystemDeviceId1RequestPath: Lib_Api_Runner_GetPanelInformation_AxiosSystemDeviceId1RequestPath = sessions['axiosSystemDeviceId1']['request'].path;
+      const axiosSystemDeviceId1RequestPathValid: Lib_Api_Runner_GetPanelInformation_AxiosSystemDeviceId1RequestPathValid = LIB_REGEX_PATTERN_REQUEST_PATH_SYSTEM_DEVICE_ID_1.test(axiosSystemDeviceId1RequestPath);
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getPanelInformation()', 'info', `Request path ➜ ${axiosSystemDeviceId1RequestPath}`);
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getPanelInformation()', 'info', `Request path valid ➜ ${axiosSystemDeviceId1RequestPathValid}`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.getPanelInformation()', 'info', `Request path ➜ ${axiosSystemDeviceId1RequestPath}`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.getPanelInformation()', 'info', `Request path valid ➜ ${axiosSystemDeviceId1RequestPathValid}`);
       }
 
       // If the final URL of sessions.axiosSystemDeviceId1 is not the system device id 1 page.
       if (axiosSystemDeviceId1RequestPathValid === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getPanelInformation()', 'error', `"${axiosSystemDeviceId1RequestPath}" is not the system device id 1 page`);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.getPanelInformation()', 'error', `"${axiosSystemDeviceId1RequestPath}" is not the system device id 1 page`);
         }
 
         // Check if "this instance" was not signed in during this time.
@@ -1236,7 +1236,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // Make sure we are able to use JSDOM on the response data.
       if (typeof sessions['axiosSystemDeviceId1'].data !== 'string') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getPanelInformation()', 'error', 'The response body of the system device id 1 page is not of type "string"');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.getPanelInformation()', 'error', 'The response body of the system device id 1 page is not of type "string"');
         }
 
         return {
@@ -1268,8 +1268,8 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
        *
        * @since 1.0.0
        */
-      const jsdomSystemDeviceId1TableCells: Lib_Api_ADTPulseAPI_GetPanelInformation_JsdomSystemDeviceId1TableCells = sessions['jsdomSystemDeviceId1'].window.document.querySelectorAll('td');
-      const fetchedTableCells: Lib_Api_ADTPulseAPI_GetPanelInformation_FetchedTableCells = fetchTableCells(
+      const jsdomSystemDeviceId1TableCells: Lib_Api_Runner_GetPanelInformation_JsdomSystemDeviceId1TableCells = sessions['jsdomSystemDeviceId1'].window.document.querySelectorAll('td');
+      const fetchedTableCells: Lib_Api_Runner_GetPanelInformation_FetchedTableCells = fetchTableCells(
         jsdomSystemDeviceId1TableCells,
         [
           'Emergency Keys:',
@@ -1281,23 +1281,23 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         1,
         1,
       );
-      const emergencyKeys: Lib_Api_ADTPulseAPI_GetPanelInformation_EmergencyKeys = _.get(fetchedTableCells, [
+      const emergencyKeys: Lib_Api_Runner_GetPanelInformation_EmergencyKeys = _.get(fetchedTableCells, [
         'Emergency Keys:',
         0,
       ], null);
-      const manufacturerProvider: Lib_Api_ADTPulseAPI_GetPanelInformation_ManufacturerProvider = _.get(fetchedTableCells, [
+      const manufacturerProvider: Lib_Api_Runner_GetPanelInformation_ManufacturerProvider = _.get(fetchedTableCells, [
         'Manufacturer/Provider:',
         0,
       ], null);
-      const typeModel: Lib_Api_ADTPulseAPI_GetPanelInformation_TypeModel = _.get(fetchedTableCells, [
+      const typeModel: Lib_Api_Runner_GetPanelInformation_TypeModel = _.get(fetchedTableCells, [
         'Type/Model:',
         0,
       ], null);
-      const parsedEmergencyKeys: Lib_Api_ADTPulseAPI_GetPanelInformation_ParsedEmergencyKeys = (emergencyKeys !== null) ? emergencyKeys.match(new RegExp(textPanelEmergencyKeys, 'g')) : null;
-      const parsedManufacturer: Lib_Api_ADTPulseAPI_GetPanelInformation_ParsedManufacturer = findPanelManufacturer(manufacturerProvider, typeModel);
-      const parsedType: Lib_Api_ADTPulseAPI_GetPanelInformation_ParsedType = (typeModel !== null && typeModel.includes(' - ') === true) ? typeModel.replace(textPanelTypeModel, '$1') : null;
-      const parsedModel: Lib_Api_ADTPulseAPI_GetPanelInformation_ParsedModel = (typeModel !== null) ? typeModel.replace(textPanelTypeModel, '$2') : null;
-      const panelInformation: Lib_Api_ADTPulseAPI_GetPanelInformation_PanelInformation = {
+      const parsedEmergencyKeys: Lib_Api_Runner_GetPanelInformation_ParsedEmergencyKeys = (emergencyKeys !== null) ? emergencyKeys.match(new RegExp(LIB_REGEX_PATTERN_TEXT_PANEL_EMERGENCY_KEYS, 'g')) : null;
+      const parsedManufacturer: Lib_Api_Runner_GetPanelInformation_ParsedManufacturer = findPanelManufacturer(manufacturerProvider, typeModel);
+      const parsedType: Lib_Api_Runner_GetPanelInformation_ParsedType = (typeModel !== null && typeModel.includes(' - ') === true) ? typeModel.replace(LIB_REGEX_PATTERN_TEXT_PANEL_TYPE_MODEL, '$1') : null;
+      const parsedModel: Lib_Api_Runner_GetPanelInformation_ParsedModel = (typeModel !== null) ? typeModel.replace(LIB_REGEX_PATTERN_TEXT_PANEL_TYPE_MODEL, '$2') : null;
+      const panelInformation: Lib_Api_Runner_GetPanelInformation_PanelInformation = {
         emergencyKeys: parsedEmergencyKeys,
         manufacturer: parsedManufacturer,
         masterCode: _.get(fetchedTableCells, [
@@ -1310,7 +1310,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         status: _.get(fetchedTableCells, [
           'Status:',
           0,
-        ], null) as Lib_Api_ADTPulseAPI_GetPanelInformation_ReturnsStatus,
+        ], null) as Lib_Api_Runner_GetPanelInformation_ReturnsStatus,
       };
 
       /**
@@ -1332,7 +1332,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       });
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getPanelInformation()', 'success', `Successfully retrieved panel information from "${this.#internal['baseUrl']}"`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.getPanelInformation()', 'success', `Successfully retrieved panel information from "${this.#internal['baseUrl']}"`);
       }
 
       return {
@@ -1345,7 +1345,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
     }
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getPanelInformation()', 'error', 'Method encountered an error during execution');
+      debugLog(this.#internal['logger'], 'api.ts / Runner.getPanelInformation()', 'error', 'Method encountered an error during execution');
       stackTracer('serialize-error', errorObject);
     }
 
@@ -1364,19 +1364,19 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
    * Scrapes the summary page orb text so the plugin can report the current
    * panel arm state, statuses, and notes to Homebridge accessories.
    *
-   * @returns {Lib_Api_ADTPulseAPI_GetPanelStatus_Returns}
+   * @returns {Lib_Api_Runner_GetPanelStatus_Returns}
    *
    * @since 1.0.0
    */
-  public async getPanelStatus(): Lib_Api_ADTPulseAPI_GetPanelStatus_Returns {
-    let errorObject: Lib_Api_ADTPulseAPI_GetPanelStatus_ErrorObject = undefined;
+  public async getPanelStatus(): Lib_Api_Runner_GetPanelStatus_Returns {
+    let errorObject: Lib_Api_Runner_GetPanelStatus_ErrorObject = undefined;
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getPanelStatus()', 'info', `Attempting to retrieve panel status from "${this.#internal['baseUrl']}"`);
+      debugLog(this.#internal['logger'], 'api.ts / Runner.getPanelStatus()', 'info', `Attempting to retrieve panel status from "${this.#internal['baseUrl']}"`);
     }
 
     try {
-      const sessions: Lib_Api_ADTPulseAPI_GetPanelStatus_Sessions = {};
+      const sessions: Lib_Api_Runner_GetPanelStatus_Sessions = {};
 
       // sessions.axiosSummary: Load the summary page.
       sessions.axiosSummary = await this.#session['httpClient'].get<unknown>(
@@ -1392,7 +1392,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // Check for server error response.
       if (sessions['axiosSummary'].status >= 400) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getPanelStatus()', 'error', `The remote server responded with a HTTP ${sessions['axiosSummary'].status} status code`);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.getPanelStatus()', 'error', `The remote server responded with a HTTP ${sessions['axiosSummary'].status} status code`);
         }
 
         return {
@@ -1407,7 +1407,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // If the "ClientRequest" object does not exist in the Axios response.
       if (typeof sessions['axiosSummary']['request'] === 'undefined') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getPanelStatus()', 'error', 'The HTTP client responded without the "request" object');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.getPanelStatus()', 'error', 'The HTTP client responded without the "request" object');
         }
 
         return {
@@ -1419,18 +1419,18 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         };
       }
 
-      const axiosSummaryRequestPath: Lib_Api_ADTPulseAPI_GetPanelStatus_AxiosSummaryRequestPath = sessions['axiosSummary']['request'].path;
-      const axiosSummaryRequestPathValid: Lib_Api_ADTPulseAPI_GetPanelStatus_AxiosSummaryRequestPathValid = requestPathSummarySummary.test(axiosSummaryRequestPath);
+      const axiosSummaryRequestPath: Lib_Api_Runner_GetPanelStatus_AxiosSummaryRequestPath = sessions['axiosSummary']['request'].path;
+      const axiosSummaryRequestPathValid: Lib_Api_Runner_GetPanelStatus_AxiosSummaryRequestPathValid = LIB_REGEX_PATTERN_REQUEST_PATH_SUMMARY_SUMMARY.test(axiosSummaryRequestPath);
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getPanelStatus()', 'info', `Request path ➜ ${axiosSummaryRequestPath}`);
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getPanelStatus()', 'info', `Request path valid ➜ ${axiosSummaryRequestPathValid}`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.getPanelStatus()', 'info', `Request path ➜ ${axiosSummaryRequestPath}`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.getPanelStatus()', 'info', `Request path valid ➜ ${axiosSummaryRequestPathValid}`);
       }
 
       // If the final URL of sessions.axiosSummary is not the summary page.
       if (axiosSummaryRequestPathValid === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getPanelStatus()', 'error', `"${axiosSummaryRequestPath}" is not the summary page`);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.getPanelStatus()', 'error', `"${axiosSummaryRequestPath}" is not the summary page`);
         }
 
         // Check if "this instance" was not signed in during this time.
@@ -1448,7 +1448,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // Make sure we are able to use JSDOM on the response data.
       if (typeof sessions['axiosSummary'].data !== 'string') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getPanelStatus()', 'error', 'The response body of the summary page is not of type "string"');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.getPanelStatus()', 'error', 'The response body of the summary page is not of type "string"');
         }
 
         return {
@@ -1462,11 +1462,11 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
 
       // Recover sat code if it was missing during login.
       if (this.#session['backupSatCode'] === null) {
-        const missingSatCode: Lib_Api_ADTPulseAPI_GetPanelStatus_MissingSatCode = fetchMissingSatCode(sessions['axiosSummary']);
+        const missingSatCode: Lib_Api_Runner_GetPanelStatus_MissingSatCode = fetchMissingSatCode(sessions['axiosSummary']);
 
         if (missingSatCode !== null) {
           if (this.#internal['debug'] === true) {
-            debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getPanelStatus()', 'success', 'Backup sat code was successfully recovered from previous failed retrieval');
+            debugLog(this.#internal['logger'], 'api.ts / Runner.getPanelStatus()', 'success', 'Backup sat code was successfully recovered from previous failed retrieval');
           }
 
           this.#session.backupSatCode = missingSatCode;
@@ -1493,8 +1493,8 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
        *
        * @since 1.0.0
        */
-      const jsdomSummaryOrbTextSummary: Lib_Api_ADTPulseAPI_GetPanelStatus_JsdomSummaryOrbTextSummary = sessions['jsdomSummary'].window.document.querySelector('#divOrbTextSummary');
-      const parsedOrbTextSummary: Lib_Api_ADTPulseAPI_GetPanelStatus_ParsedOrbTextSummary = parseOrbTextSummary(jsdomSummaryOrbTextSummary);
+      const jsdomSummaryOrbTextSummary: Lib_Api_Runner_GetPanelStatus_JsdomSummaryOrbTextSummary = sessions['jsdomSummary'].window.document.querySelector('#divOrbTextSummary');
+      const parsedOrbTextSummary: Lib_Api_Runner_GetPanelStatus_ParsedOrbTextSummary = parseOrbTextSummary(jsdomSummaryOrbTextSummary);
 
       /**
        * Check if "panelStatus" needs documenting or testing.
@@ -1515,7 +1515,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       });
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getPanelStatus()', 'success', `Successfully retrieved panel status from "${this.#internal['baseUrl']}"`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.getPanelStatus()', 'success', `Successfully retrieved panel status from "${this.#internal['baseUrl']}"`);
       }
 
       return {
@@ -1528,7 +1528,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
     }
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getPanelStatus()', 'error', 'Method encountered an error during execution');
+      debugLog(this.#internal['logger'], 'api.ts / Runner.getPanelStatus()', 'error', 'Method encountered an error during execution');
       stackTracer('serialize-error', errorObject);
     }
 
@@ -1548,19 +1548,19 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
    * first when needed, then arming to the requested state through the
    * arm disarm handler (force arming included when required).
    *
-   * @param {Lib_Api_ADTPulseAPI_SetPanelStatus_ArmFrom}       armFrom       - Arm from.
-   * @param {Lib_Api_ADTPulseAPI_SetPanelStatus_ArmTo}         armTo         - Arm to.
-   * @param {Lib_Api_ADTPulseAPI_SetPanelStatus_IsAlarmActive} isAlarmActive - Is alarm active.
+   * @param {Lib_Api_Runner_SetPanelStatus_ArmFrom}       armFrom       - Arm from.
+   * @param {Lib_Api_Runner_SetPanelStatus_ArmTo}         armTo         - Arm to.
+   * @param {Lib_Api_Runner_SetPanelStatus_IsAlarmActive} isAlarmActive - Is alarm active.
    *
-   * @returns {Lib_Api_ADTPulseAPI_SetPanelStatus_Returns}
+   * @returns {Lib_Api_Runner_SetPanelStatus_Returns}
    *
    * @since 3.5.8
    */
-  public async setPanelStatus(armFrom: Lib_Api_ADTPulseAPI_SetPanelStatus_ArmFrom, armTo: Lib_Api_ADTPulseAPI_SetPanelStatus_ArmTo, isAlarmActive: Lib_Api_ADTPulseAPI_SetPanelStatus_IsAlarmActive): Lib_Api_ADTPulseAPI_SetPanelStatus_Returns {
-    let errorObject: Lib_Api_ADTPulseAPI_SetPanelStatus_ErrorObject = undefined;
+  public async setPanelStatus(armFrom: Lib_Api_Runner_SetPanelStatus_ArmFrom, armTo: Lib_Api_Runner_SetPanelStatus_ArmTo, isAlarmActive: Lib_Api_Runner_SetPanelStatus_IsAlarmActive): Lib_Api_Runner_SetPanelStatus_Returns {
+    let errorObject: Lib_Api_Runner_SetPanelStatus_ErrorObject = undefined;
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.setPanelStatus()', 'info', `Attempting to update panel status from "${armFrom}" to "${armTo}" at "${this.#internal['baseUrl']}"`);
+      debugLog(this.#internal['logger'], 'api.ts / Runner.setPanelStatus()', 'info', `Attempting to update panel status from "${armFrom}" to "${armTo}" at "${this.#internal['baseUrl']}"`);
     }
 
     if (
@@ -1625,7 +1625,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       )
     ) {
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.setPanelStatus()', 'info', `No need to change arm state from "${armFrom}" to "${armTo}" due to its equivalence`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.setPanelStatus()', 'info', `No need to change arm state from "${armFrom}" to "${armTo}" due to its equivalence`);
       }
 
       return {
@@ -1640,18 +1640,18 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
 
     // If alarm is currently ringing.
     if (this.#internal['debug'] === true && isAlarmActive === true) {
-      debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.setPanelStatus()', 'warn', `Alarm is currently ringing and arm state is being changed from "${armFrom}" to "${armTo}"`);
+      debugLog(this.#internal['logger'], 'api.ts / Runner.setPanelStatus()', 'warn', `Alarm is currently ringing and arm state is being changed from "${armFrom}" to "${armTo}"`);
     }
 
     try {
-      let isAlarmCurrentlyActive: Lib_Api_ADTPulseAPI_SetPanelStatus_IsAlarmCurrentlyActive = isAlarmActive;
+      let isAlarmCurrentlyActive: Lib_Api_Runner_SetPanelStatus_IsAlarmCurrentlyActive = isAlarmActive;
 
       // Get the security buttons.
-      const securityButtonsResponse: Lib_Api_ADTPulseAPI_SetPanelStatus_SecurityButtonsResponse = await this.getOrbSecurityButtons();
+      const securityButtonsResponse: Lib_Api_Runner_SetPanelStatus_SecurityButtonsResponse = await this.getOrbSecurityButtons();
 
       if (securityButtonsResponse['success'] === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.setPanelStatus()', 'error', 'An error occurred while retrieving security buttons');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.setPanelStatus()', 'error', 'An error occurred while retrieving security buttons');
         }
 
         return {
@@ -1661,11 +1661,11 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         };
       }
 
-      const securityButtons: Lib_Api_ADTPulseAPI_SetPanelStatus_SecurityButtons = securityButtonsResponse['info'];
+      const securityButtons: Lib_Api_Runner_SetPanelStatus_SecurityButtons = securityButtonsResponse['info'];
 
       // Only keep all ready (enabled) orb security buttons.
-      let readyButtons: Lib_Api_ADTPulseAPI_SetPanelStatus_ReadyButtons = securityButtons.filter((securityButton): securityButton is Lib_Api_ADTPulseAPI_SetPanelStatus_ReadyButton_TypeGuard => securityButton['buttonDisabled'] === false);
-      let stateConfirmed: Lib_Api_ADTPulseAPI_SetPanelStatus_StateConfirmed = true;
+      let readyButtons: Lib_Api_Runner_SetPanelStatus_ReadyButtons = securityButtons.filter((securityButton): securityButton is Lib_Api_Runner_SetPanelStatus_ReadyButton_TypeGuard => securityButton['buttonDisabled'] === false);
+      let stateConfirmed: Lib_Api_Runner_SetPanelStatus_StateConfirmed = true;
 
       // Generate "fake" ready buttons if arming tasks become stuck (backup sat code required).
       if (readyButtons.length === 0 && this.#session['backupSatCode'] !== null) {
@@ -1677,7 +1677,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         stateConfirmed = false;
 
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.setPanelStatus()', 'warn', 'No security buttons were found. Replacing stuck orb security buttons with fake buttons');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.setPanelStatus()', 'warn', 'No security buttons were found. Replacing stuck orb security buttons with fake buttons');
           stackTracer('fake-ready-buttons', {
             before: securityButtons,
             after: readyButtons,
@@ -1688,7 +1688,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // If arming tasks become stuck, but no backup sat code was available, return an error.
       if (readyButtons.length === 0 && this.#session['backupSatCode'] === null) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.setPanelStatus()', 'error', 'No security buttons were found and replacement failed because no backup sat code exists');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.setPanelStatus()', 'error', 'No security buttons were found and replacement failed because no backup sat code exists');
         }
 
         return {
@@ -1703,7 +1703,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // Make sure there is at least 1 security button available.
       if (readyButtons.length < 1) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.setPanelStatus()', 'error', 'Security buttons are not found on the summary page');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.setPanelStatus()', 'error', 'Security buttons are not found on the summary page');
         }
 
         return {
@@ -1726,7 +1726,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
           'disarmed',
         ].includes(readyButtons[0]!['urlParams']['armState']) === false) {
           if (this.#internal['debug'] === true) {
-            debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.setPanelStatus()', 'error', 'Test mode is active and system is not disarmed');
+            debugLog(this.#internal['logger'], 'api.ts / Runner.setPanelStatus()', 'error', 'Test mode is active and system is not disarmed');
           }
 
           return {
@@ -1748,7 +1748,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         'disarmed',
       ].includes(readyButtons[0]!['urlParams']['armState']) === false) {
         // Accessing index 0 is guaranteed, because of the check above.
-        const disarmResponse: Lib_Api_ADTPulseAPI_SetPanelStatus_DisarmResponse = await this.armDisarmHandler(
+        const disarmResponse: Lib_Api_Runner_SetPanelStatus_DisarmResponse = await this.armDisarmHandler(
           isAlarmCurrentlyActive,
           {
             relativeUrl: readyButtons[0]!['relativeUrl'],
@@ -1761,7 +1761,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
 
         if (disarmResponse['success'] === false) {
           if (this.#internal['debug'] === true) {
-            debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.setPanelStatus()', 'error', 'An error occurred in the arm disarm handler (while disarming)');
+            debugLog(this.#internal['logger'], 'api.ts / Runner.setPanelStatus()', 'error', 'An error occurred in the arm disarm handler (while disarming)');
           }
 
           return {
@@ -1774,7 +1774,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         // Make sure there is at least 1 security button available.
         if (disarmResponse['info']['readyButtons'].length < 1) {
           if (this.#internal['debug'] === true) {
-            debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.setPanelStatus()', 'error', 'Arm disarm handler failed to find new security buttons');
+            debugLog(this.#internal['logger'], 'api.ts / Runner.setPanelStatus()', 'error', 'Arm disarm handler failed to find new security buttons');
           }
 
           return {
@@ -1797,12 +1797,12 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       }
 
       // Track if force arming was required.
-      let forceArmRequired: Lib_Api_ADTPulseAPI_SetPanelStatus_ForceArmRequired = false;
+      let forceArmRequired: Lib_Api_Runner_SetPanelStatus_ForceArmRequired = false;
 
       // Set the arm state based on "armTo" if system is not being disarmed.
       if (armTo !== 'off') {
         // Accessing index 0 is guaranteed, because of the check above.
-        const armDisarmResponse: Lib_Api_ADTPulseAPI_SetPanelStatus_ArmDisarmResponse = await this.armDisarmHandler(
+        const armDisarmResponse: Lib_Api_Runner_SetPanelStatus_ArmDisarmResponse = await this.armDisarmHandler(
           false, // At this point, alarm should not be active.
           {
             relativeUrl: readyButtons[0]!['relativeUrl'],
@@ -1815,7 +1815,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
 
         if (armDisarmResponse['success'] === false) {
           if (this.#internal['debug'] === true) {
-            debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.setPanelStatus()', 'error', 'An error occurred in the arm disarm handler (while arming)');
+            debugLog(this.#internal['logger'], 'api.ts / Runner.setPanelStatus()', 'error', 'An error occurred in the arm disarm handler (while arming)');
           }
 
           return {
@@ -1843,8 +1843,8 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
 
       if (stateConfirmed === false) {
         // The portal can leave its button on "Arming …" after a forced arm, so check the summary status line, which HomeKit reads too.
-        const panelStatusResponse: Lib_Api_ADTPulseAPI_SetPanelStatus_PanelStatusResponse = await this.getPanelStatus();
-        const expectedPanelStates: Lib_Api_ADTPulseAPI_SetPanelStatus_ExpectedPanelStates = {
+        const panelStatusResponse: Lib_Api_Runner_SetPanelStatus_PanelStatusResponse = await this.getPanelStatus();
+        const expectedPanelStates: Lib_Api_Runner_SetPanelStatus_ExpectedPanelStates = {
           away: 'Armed Away',
           night: 'Armed Night',
           off: 'Disarmed',
@@ -1856,7 +1856,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
           && panelStatusResponse['info']['panelStates'].includes(expectedPanelStates[armTo]) === true
         ) {
           if (this.#internal['debug'] === true) {
-            debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.setPanelStatus()', 'success', `Successfully updated panel status from "${armFrom}" to "${armTo}" at "${this.#internal['baseUrl']}" (confirmed by the panel status "${panelStatusResponse['info']['rawData']['node']}")`);
+            debugLog(this.#internal['logger'], 'api.ts / Runner.setPanelStatus()', 'success', `Successfully updated panel status from "${armFrom}" to "${armTo}" at "${this.#internal['baseUrl']}" (confirmed by the panel status "${panelStatusResponse['info']['rawData']['node']}")`);
           }
 
           return {
@@ -1870,7 +1870,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         }
 
         if (this.#internal['debug'] === true && panelStatusResponse['success'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.setPanelStatus()', 'warn', `The panel status reads "${panelStatusResponse['info']['rawData']['node']}" while "${armTo}" was requested`);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.setPanelStatus()', 'warn', `The panel status reads "${panelStatusResponse['info']['rawData']['node']}" while "${armTo}" was requested`);
         }
 
         return {
@@ -1882,8 +1882,8 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         };
       }
 
-      const confirmedArmState: Lib_Api_ADTPulseAPI_SetPanelStatus_ConfirmedArmState = readyButtons[0]!['urlParams']['armState'];
-      let confirmedArmValue: Lib_Api_ADTPulseAPI_SetPanelStatus_ConfirmedArmValue = undefined;
+      const confirmedArmState: Lib_Api_Runner_SetPanelStatus_ConfirmedArmState = readyButtons[0]!['urlParams']['armState'];
+      let confirmedArmValue: Lib_Api_Runner_SetPanelStatus_ConfirmedArmValue = undefined;
 
       switch (confirmedArmState) {
         case 'away': {
@@ -1935,7 +1935,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       }
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.setPanelStatus()', 'success', `Successfully updated panel status from "${armFrom}" to "${armTo}" at "${this.#internal['baseUrl']}"`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.setPanelStatus()', 'success', `Successfully updated panel status from "${armFrom}" to "${armTo}" at "${this.#internal['baseUrl']}"`);
       }
 
       return {
@@ -1951,7 +1951,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
     }
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.setPanelStatus()', 'error', 'Method encountered an error during execution');
+      debugLog(this.#internal['logger'], 'api.ts / Runner.setPanelStatus()', 'error', 'Method encountered an error during execution');
       stackTracer('serialize-error', errorObject);
     }
 
@@ -1970,19 +1970,19 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
    * Scrapes the system page sensor table so the plugin can enumerate
    * installed sensors with their device types, names, statuses, and zones.
    *
-   * @returns {Lib_Api_ADTPulseAPI_GetSensorsInformation_Returns}
+   * @returns {Lib_Api_Runner_GetSensorsInformation_Returns}
    *
    * @since 1.0.0
    */
-  public async getSensorsInformation(): Lib_Api_ADTPulseAPI_GetSensorsInformation_Returns {
-    let errorObject: Lib_Api_ADTPulseAPI_GetSensorsInformation_ErrorObject = undefined;
+  public async getSensorsInformation(): Lib_Api_Runner_GetSensorsInformation_Returns {
+    let errorObject: Lib_Api_Runner_GetSensorsInformation_ErrorObject = undefined;
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getSensorsInformation()', 'info', `Attempting to retrieve sensors information from "${this.#internal['baseUrl']}"`);
+      debugLog(this.#internal['logger'], 'api.ts / Runner.getSensorsInformation()', 'info', `Attempting to retrieve sensors information from "${this.#internal['baseUrl']}"`);
     }
 
     try {
-      const sessions: Lib_Api_ADTPulseAPI_GetSensorsInformation_Sessions = {};
+      const sessions: Lib_Api_Runner_GetSensorsInformation_Sessions = {};
 
       // sessions.axiosSystem: Load the system page.
       sessions.axiosSystem = await this.#session['httpClient'].get<unknown>(
@@ -1998,7 +1998,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // Check for server error response.
       if (sessions['axiosSystem'].status >= 400) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getSensorsInformation()', 'error', `The remote server responded with a HTTP ${sessions['axiosSystem'].status} status code`);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.getSensorsInformation()', 'error', `The remote server responded with a HTTP ${sessions['axiosSystem'].status} status code`);
         }
 
         return {
@@ -2013,7 +2013,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // If the "ClientRequest" object does not exist in the Axios response.
       if (typeof sessions['axiosSystem']['request'] === 'undefined') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getSensorsInformation()', 'error', 'The HTTP client responded without the "request" object');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.getSensorsInformation()', 'error', 'The HTTP client responded without the "request" object');
         }
 
         return {
@@ -2025,18 +2025,18 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         };
       }
 
-      const axiosSystemRequestPath: Lib_Api_ADTPulseAPI_GetSensorsInformation_AxiosSystemRequestPath = sessions['axiosSystem']['request'].path;
-      const axiosSystemRequestPathValid: Lib_Api_ADTPulseAPI_GetSensorsInformation_AxiosSystemRequestPathValid = requestPathSystemSystem.test(axiosSystemRequestPath);
+      const axiosSystemRequestPath: Lib_Api_Runner_GetSensorsInformation_AxiosSystemRequestPath = sessions['axiosSystem']['request'].path;
+      const axiosSystemRequestPathValid: Lib_Api_Runner_GetSensorsInformation_AxiosSystemRequestPathValid = LIB_REGEX_PATTERN_REQUEST_PATH_SYSTEM_SYSTEM.test(axiosSystemRequestPath);
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getSensorsInformation()', 'info', `Request path ➜ ${axiosSystemRequestPath}`);
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getSensorsInformation()', 'info', `Request path valid ➜ ${axiosSystemRequestPathValid}`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.getSensorsInformation()', 'info', `Request path ➜ ${axiosSystemRequestPath}`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.getSensorsInformation()', 'info', `Request path valid ➜ ${axiosSystemRequestPathValid}`);
       }
 
       // If the final URL of sessions.axiosSystem is not the system page.
       if (axiosSystemRequestPathValid === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getSensorsInformation()', 'error', `"${axiosSystemRequestPath}" is not the system page`);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.getSensorsInformation()', 'error', `"${axiosSystemRequestPath}" is not the system page`);
         }
 
         // Check if "this instance" was not signed in during this time.
@@ -2054,7 +2054,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // Make sure we are able to use JSDOM on the response data.
       if (typeof sessions['axiosSystem'].data !== 'string') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getSensorsInformation()', 'error', 'The response body of the system page is not of type "string"');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.getSensorsInformation()', 'error', 'The response body of the system page is not of type "string"');
         }
 
         return {
@@ -2086,8 +2086,8 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
        *
        * @since 1.0.0
        */
-      const jsdomSystemSensorsTable: Lib_Api_ADTPulseAPI_GetSensorsInformation_JsdomSystemSensorsTable = sessions['jsdomSystem'].window.document.querySelectorAll('#systemContentList tr[class^=\'p_row\'] tr.p_listRow');
-      const parsedSensorsInformationTable: Lib_Api_ADTPulseAPI_GetSensorsInformation_ParsedSensorsInformationTable = parseSensorsTable('sensors-information', jsdomSystemSensorsTable) as Lib_Api_ADTPulseAPI_GetSensorsInformation_ParsedSensorsInformationTable;
+      const jsdomSystemSensorsTable: Lib_Api_Runner_GetSensorsInformation_JsdomSystemSensorsTable = sessions['jsdomSystem'].window.document.querySelectorAll('#systemContentList tr[class^=\'p_row\'] tr.p_listRow');
+      const parsedSensorsInformationTable: Lib_Api_Runner_GetSensorsInformation_ParsedSensorsInformationTable = parseSensorsTable('sensors-information', jsdomSystemSensorsTable) as Lib_Api_Runner_GetSensorsInformation_ParsedSensorsInformationTable;
 
       /**
        * Check if "sensorsInformation" needs documenting or testing.
@@ -2108,7 +2108,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       });
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getSensorsInformation()', 'success', `Successfully retrieved sensors information from "${this.#internal['baseUrl']}"`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.getSensorsInformation()', 'success', `Successfully retrieved sensors information from "${this.#internal['baseUrl']}"`);
       }
 
       return {
@@ -2123,7 +2123,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
     }
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getSensorsInformation()', 'error', 'Method encountered an error during execution');
+      debugLog(this.#internal['logger'], 'api.ts / Runner.getSensorsInformation()', 'error', 'Method encountered an error during execution');
       stackTracer('serialize-error', errorObject);
     }
 
@@ -2142,19 +2142,19 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
    * Scrapes the summary page orb sensors so the plugin can report each
    * sensor's current icon, name, status, and zone in real time.
    *
-   * @returns {Lib_Api_ADTPulseAPI_GetSensorsStatus_Returns}
+   * @returns {Lib_Api_Runner_GetSensorsStatus_Returns}
    *
    * @since 1.0.0
    */
-  public async getSensorsStatus(): Lib_Api_ADTPulseAPI_GetSensorsStatus_Returns {
-    let errorObject: Lib_Api_ADTPulseAPI_GetSensorsStatus_ErrorObject = undefined;
+  public async getSensorsStatus(): Lib_Api_Runner_GetSensorsStatus_Returns {
+    let errorObject: Lib_Api_Runner_GetSensorsStatus_ErrorObject = undefined;
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getSensorsStatus()', 'info', `Attempting to retrieve sensors status from "${this.#internal['baseUrl']}"`);
+      debugLog(this.#internal['logger'], 'api.ts / Runner.getSensorsStatus()', 'info', `Attempting to retrieve sensors status from "${this.#internal['baseUrl']}"`);
     }
 
     try {
-      const sessions: Lib_Api_ADTPulseAPI_GetSensorsStatus_Sessions = {};
+      const sessions: Lib_Api_Runner_GetSensorsStatus_Sessions = {};
 
       // sessions.axiosSummary: Load the summary page.
       sessions.axiosSummary = await this.#session['httpClient'].get<unknown>(
@@ -2170,7 +2170,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // Check for server error response.
       if (sessions['axiosSummary'].status >= 400) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getSensorsStatus()', 'error', `The remote server responded with a HTTP ${sessions['axiosSummary'].status} status code`);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.getSensorsStatus()', 'error', `The remote server responded with a HTTP ${sessions['axiosSummary'].status} status code`);
         }
 
         return {
@@ -2185,7 +2185,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // If the "ClientRequest" object does not exist in the Axios response.
       if (typeof sessions['axiosSummary']['request'] === 'undefined') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getSensorsStatus()', 'error', 'The HTTP client responded without the "request" object');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.getSensorsStatus()', 'error', 'The HTTP client responded without the "request" object');
         }
 
         return {
@@ -2197,18 +2197,18 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         };
       }
 
-      const axiosSummaryRequestPath: Lib_Api_ADTPulseAPI_GetSensorsStatus_AxiosSummaryRequestPath = sessions['axiosSummary']['request'].path;
-      const axiosSummaryRequestPathValid: Lib_Api_ADTPulseAPI_GetSensorsStatus_AxiosSummaryRequestPathValid = requestPathSummarySummary.test(axiosSummaryRequestPath);
+      const axiosSummaryRequestPath: Lib_Api_Runner_GetSensorsStatus_AxiosSummaryRequestPath = sessions['axiosSummary']['request'].path;
+      const axiosSummaryRequestPathValid: Lib_Api_Runner_GetSensorsStatus_AxiosSummaryRequestPathValid = LIB_REGEX_PATTERN_REQUEST_PATH_SUMMARY_SUMMARY.test(axiosSummaryRequestPath);
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getSensorsStatus()', 'info', `Request path ➜ ${axiosSummaryRequestPath}`);
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getSensorsStatus()', 'info', `Request path valid ➜ ${axiosSummaryRequestPathValid}`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.getSensorsStatus()', 'info', `Request path ➜ ${axiosSummaryRequestPath}`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.getSensorsStatus()', 'info', `Request path valid ➜ ${axiosSummaryRequestPathValid}`);
       }
 
       // If the final URL of sessions.axiosSummary is not the summary page.
       if (axiosSummaryRequestPathValid === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getSensorsStatus()', 'error', `"${axiosSummaryRequestPath}" is not the summary page`);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.getSensorsStatus()', 'error', `"${axiosSummaryRequestPath}" is not the summary page`);
         }
 
         // Check if "this instance" was not signed in during this time.
@@ -2226,7 +2226,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // Make sure we are able to use JSDOM on the response data.
       if (typeof sessions['axiosSummary'].data !== 'string') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getSensorsStatus()', 'error', 'The response body of the summary page is not of type "string"');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.getSensorsStatus()', 'error', 'The response body of the summary page is not of type "string"');
         }
 
         return {
@@ -2240,11 +2240,11 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
 
       // Recover sat code if it was missing during login.
       if (this.#session['backupSatCode'] === null) {
-        const missingSatCode: Lib_Api_ADTPulseAPI_GetSensorsStatus_MissingSatCode = fetchMissingSatCode(sessions['axiosSummary']);
+        const missingSatCode: Lib_Api_Runner_GetSensorsStatus_MissingSatCode = fetchMissingSatCode(sessions['axiosSummary']);
 
         if (missingSatCode !== null) {
           if (this.#internal['debug'] === true) {
-            debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getSensorsStatus()', 'success', 'Backup sat code was successfully recovered from previous failed retrieval');
+            debugLog(this.#internal['logger'], 'api.ts / Runner.getSensorsStatus()', 'success', 'Backup sat code was successfully recovered from previous failed retrieval');
           }
 
           this.#session.backupSatCode = missingSatCode;
@@ -2271,8 +2271,8 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
        *
        * @since 1.0.0
        */
-      const jsdomSummaryOrbSensors: Lib_Api_ADTPulseAPI_GetSensorsStatus_JsdomSummaryOrbSensors = sessions['jsdomSummary'].window.document.querySelectorAll('#orbSensorsList tr.p_listRow');
-      const parsedOrbSensors: Lib_Api_ADTPulseAPI_GetSensorsStatus_ParsedOrbSensors = parseOrbSensors(jsdomSummaryOrbSensors);
+      const jsdomSummaryOrbSensors: Lib_Api_Runner_GetSensorsStatus_JsdomSummaryOrbSensors = sessions['jsdomSummary'].window.document.querySelectorAll('#orbSensorsList tr.p_listRow');
+      const parsedOrbSensors: Lib_Api_Runner_GetSensorsStatus_ParsedOrbSensors = parseOrbSensors(jsdomSummaryOrbSensors);
 
       /**
        * Check if "sensorsStatus" needs documenting or testing.
@@ -2293,7 +2293,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       });
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getSensorsStatus()', 'success', `Successfully retrieved sensors status from "${this.#internal['baseUrl']}"`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.getSensorsStatus()', 'success', `Successfully retrieved sensors status from "${this.#internal['baseUrl']}"`);
       }
 
       return {
@@ -2308,7 +2308,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
     }
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getSensorsStatus()', 'error', 'Method encountered an error during execution');
+      debugLog(this.#internal['logger'], 'api.ts / Runner.getSensorsStatus()', 'error', 'Method encountered an error during execution');
       stackTracer('serialize-error', errorObject);
     }
 
@@ -2327,19 +2327,19 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
    * Scrapes the summary page security buttons so arm and disarm actions
    * can reuse the exact URLs, parameters, and sat codes the portal expects.
    *
-   * @returns {Lib_Api_ADTPulseAPI_GetOrbSecurityButtons_Returns}
+   * @returns {Lib_Api_Runner_GetOrbSecurityButtons_Returns}
    *
    * @since 1.0.0
    */
-  public async getOrbSecurityButtons(): Lib_Api_ADTPulseAPI_GetOrbSecurityButtons_Returns {
-    let errorObject: Lib_Api_ADTPulseAPI_GetOrbSecurityButtons_ErrorObject = undefined;
+  public async getOrbSecurityButtons(): Lib_Api_Runner_GetOrbSecurityButtons_Returns {
+    let errorObject: Lib_Api_Runner_GetOrbSecurityButtons_ErrorObject = undefined;
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getOrbSecurityButtons()', 'info', `Attempting to retrieve orb security buttons from "${this.#internal['baseUrl']}"`);
+      debugLog(this.#internal['logger'], 'api.ts / Runner.getOrbSecurityButtons()', 'info', `Attempting to retrieve orb security buttons from "${this.#internal['baseUrl']}"`);
     }
 
     try {
-      const sessions: Lib_Api_ADTPulseAPI_GetOrbSecurityButtons_Sessions = {};
+      const sessions: Lib_Api_Runner_GetOrbSecurityButtons_Sessions = {};
 
       // sessions.axiosSummary: Load the summary page.
       sessions.axiosSummary = await this.#session['httpClient'].get<unknown>(
@@ -2355,7 +2355,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // Check for server error response.
       if (sessions['axiosSummary'].status >= 400) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getOrbSecurityButtons()', 'error', `The remote server responded with a HTTP ${sessions['axiosSummary'].status} status code`);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.getOrbSecurityButtons()', 'error', `The remote server responded with a HTTP ${sessions['axiosSummary'].status} status code`);
         }
 
         return {
@@ -2370,7 +2370,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // If the "ClientRequest" object does not exist in the Axios response.
       if (typeof sessions['axiosSummary']['request'] === 'undefined') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getOrbSecurityButtons()', 'error', 'The HTTP client responded without the "request" object');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.getOrbSecurityButtons()', 'error', 'The HTTP client responded without the "request" object');
         }
 
         return {
@@ -2382,18 +2382,18 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         };
       }
 
-      const axiosSummaryRequestPath: Lib_Api_ADTPulseAPI_GetOrbSecurityButtons_AxiosSummaryRequestPath = sessions['axiosSummary']['request'].path;
-      const axiosSummaryRequestPathValid: Lib_Api_ADTPulseAPI_GetOrbSecurityButtons_AxiosSummaryRequestPathValid = requestPathSummarySummary.test(axiosSummaryRequestPath);
+      const axiosSummaryRequestPath: Lib_Api_Runner_GetOrbSecurityButtons_AxiosSummaryRequestPath = sessions['axiosSummary']['request'].path;
+      const axiosSummaryRequestPathValid: Lib_Api_Runner_GetOrbSecurityButtons_AxiosSummaryRequestPathValid = LIB_REGEX_PATTERN_REQUEST_PATH_SUMMARY_SUMMARY.test(axiosSummaryRequestPath);
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getOrbSecurityButtons()', 'info', `Request path ➜ ${axiosSummaryRequestPath}`);
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getOrbSecurityButtons()', 'info', `Request path valid ➜ ${axiosSummaryRequestPathValid}`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.getOrbSecurityButtons()', 'info', `Request path ➜ ${axiosSummaryRequestPath}`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.getOrbSecurityButtons()', 'info', `Request path valid ➜ ${axiosSummaryRequestPathValid}`);
       }
 
       // If the final URL of sessions.axiosSummary is not the summary page.
       if (axiosSummaryRequestPathValid === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getOrbSecurityButtons()', 'error', `"${axiosSummaryRequestPath}" is not the summary page`);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.getOrbSecurityButtons()', 'error', `"${axiosSummaryRequestPath}" is not the summary page`);
         }
 
         // Check if "this instance" was not signed in during this time.
@@ -2411,7 +2411,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // Make sure we are able to use JSDOM on the response data.
       if (typeof sessions['axiosSummary'].data !== 'string') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getOrbSecurityButtons()', 'error', 'The response body of the summary page is not of type "string"');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.getOrbSecurityButtons()', 'error', 'The response body of the summary page is not of type "string"');
         }
 
         return {
@@ -2425,11 +2425,11 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
 
       // Recover sat code if it was missing during login.
       if (this.#session['backupSatCode'] === null) {
-        const missingSatCode: Lib_Api_ADTPulseAPI_GetOrbSecurityButtons_MissingSatCode = fetchMissingSatCode(sessions['axiosSummary']);
+        const missingSatCode: Lib_Api_Runner_GetOrbSecurityButtons_MissingSatCode = fetchMissingSatCode(sessions['axiosSummary']);
 
         if (missingSatCode !== null) {
           if (this.#internal['debug'] === true) {
-            debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getOrbSecurityButtons()', 'success', 'Backup sat code was successfully recovered from previous failed retrieval');
+            debugLog(this.#internal['logger'], 'api.ts / Runner.getOrbSecurityButtons()', 'success', 'Backup sat code was successfully recovered from previous failed retrieval');
           }
 
           this.#session.backupSatCode = missingSatCode;
@@ -2456,8 +2456,8 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
        *
        * @since 1.0.0
        */
-      const jsdomSummaryOrbSecurityButtons: Lib_Api_ADTPulseAPI_GetOrbSecurityButtons_JsdomSummaryOrbSecurityButtons = sessions['jsdomSummary'].window.document.querySelectorAll('#divOrbSecurityButtons input');
-      const parsedOrbSecurityButtons: Lib_Api_ADTPulseAPI_GetOrbSecurityButtons_ParsedOrbSecurityButtons = parseOrbSecurityButtons(jsdomSummaryOrbSecurityButtons);
+      const jsdomSummaryOrbSecurityButtons: Lib_Api_Runner_GetOrbSecurityButtons_JsdomSummaryOrbSecurityButtons = sessions['jsdomSummary'].window.document.querySelectorAll('#divOrbSecurityButtons input');
+      const parsedOrbSecurityButtons: Lib_Api_Runner_GetOrbSecurityButtons_ParsedOrbSecurityButtons = parseOrbSecurityButtons(jsdomSummaryOrbSecurityButtons);
 
       /**
        * Check if "orbSecurityButtons" needs documenting or testing.
@@ -2481,7 +2481,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       this.#session.isCleanState = isSessionCleanState(parsedOrbSecurityButtons);
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getOrbSecurityButtons()', 'success', `Successfully retrieved orb security buttons from "${this.#internal['baseUrl']}"`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.getOrbSecurityButtons()', 'success', `Successfully retrieved orb security buttons from "${this.#internal['baseUrl']}"`);
       }
 
       return {
@@ -2494,7 +2494,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
     }
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.getOrbSecurityButtons()', 'error', 'Method encountered an error during execution');
+      debugLog(this.#internal['logger'], 'api.ts / Runner.getOrbSecurityButtons()', 'error', 'Method encountered an error during execution');
       stackTracer('serialize-error', errorObject);
     }
 
@@ -2513,12 +2513,12 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
    * Reads the orb security buttons and translates their labels into arm actions
    * so the platform and accessories never handle the portal's button vocabulary.
    *
-   * @returns {Lib_Api_ADTPulseAPI_GetArmActions_Returns}
+   * @returns {Lib_Api_Runner_GetArmActions_Returns}
    *
    * @since 3.5.11
    */
-  public async getArmActions(): Lib_Api_ADTPulseAPI_GetArmActions_Returns {
-    const orbSecurityButtons: Lib_Api_ADTPulseAPI_GetArmActions_OrbSecurityButtons = await this.getOrbSecurityButtons();
+  public async getArmActions(): Lib_Api_Runner_GetArmActions_Returns {
+    const orbSecurityButtons: Lib_Api_Runner_GetArmActions_OrbSecurityButtons = await this.getOrbSecurityButtons();
 
     if (orbSecurityButtons['success'] === false) {
       return {
@@ -2528,7 +2528,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       };
     }
 
-    const armActions: Lib_Api_ADTPulseAPI_GetArmActions_ArmActions = [];
+    const armActions: Lib_Api_Runner_GetArmActions_ArmActions = [];
 
     // Buttons without a ready label (pending or unlabeled) do not offer an action.
     for (const orbSecurityButton of orbSecurityButtons['info']) {
@@ -2577,19 +2577,19 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
    * Polls the portal sync check endpoint so the plugin knows when device
    * state changed and a fresh scrape of the portal pages is worthwhile.
    *
-   * @returns {Lib_Api_ADTPulseAPI_PerformSyncCheck_Returns}
+   * @returns {Lib_Api_Runner_PerformSyncCheck_Returns}
    *
    * @since 1.0.0
    */
-  public async performSyncCheck(): Lib_Api_ADTPulseAPI_PerformSyncCheck_Returns {
-    let errorObject: Lib_Api_ADTPulseAPI_PerformSyncCheck_ErrorObject = undefined;
+  public async performSyncCheck(): Lib_Api_Runner_PerformSyncCheck_Returns {
+    let errorObject: Lib_Api_Runner_PerformSyncCheck_ErrorObject = undefined;
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.performSyncCheck()', 'info', `Attempting to perform a sync check from "${this.#internal['baseUrl']}"`);
+      debugLog(this.#internal['logger'], 'api.ts / Runner.performSyncCheck()', 'info', `Attempting to perform a sync check from "${this.#internal['baseUrl']}"`);
     }
 
     try {
-      const sessions: Lib_Api_ADTPulseAPI_PerformSyncCheck_Sessions = {};
+      const sessions: Lib_Api_Runner_PerformSyncCheck_Sessions = {};
 
       // sessions.axiosSyncCheck: Load the sync check page.
       sessions.axiosSyncCheck = await this.#session['httpClient'].get<unknown>(
@@ -2610,7 +2610,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // Check for server error response.
       if (sessions['axiosSyncCheck'].status >= 400) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.performSyncCheck()', 'error', `The remote server responded with a HTTP ${sessions['axiosSyncCheck'].status} status code`);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.performSyncCheck()', 'error', `The remote server responded with a HTTP ${sessions['axiosSyncCheck'].status} status code`);
         }
 
         return {
@@ -2625,7 +2625,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // If the "ClientRequest" object does not exist in the Axios response.
       if (typeof sessions['axiosSyncCheck']['request'] === 'undefined') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.performSyncCheck()', 'error', 'The HTTP client responded without the "request" object');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.performSyncCheck()', 'error', 'The HTTP client responded without the "request" object');
         }
 
         return {
@@ -2637,18 +2637,18 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         };
       }
 
-      const axiosSyncCheckRequestPath: Lib_Api_ADTPulseAPI_PerformSyncCheck_AxiosSyncCheckRequestPath = sessions['axiosSyncCheck']['request'].path;
-      const axiosSyncCheckRequestPathValid: Lib_Api_ADTPulseAPI_PerformSyncCheck_AxiosSyncCheckRequestPathValid = requestPathAjaxSyncCheckServTXx.test(axiosSyncCheckRequestPath);
+      const axiosSyncCheckRequestPath: Lib_Api_Runner_PerformSyncCheck_AxiosSyncCheckRequestPath = sessions['axiosSyncCheck']['request'].path;
+      const axiosSyncCheckRequestPathValid: Lib_Api_Runner_PerformSyncCheck_AxiosSyncCheckRequestPathValid = LIB_REGEX_PATTERN_REQUEST_PATH_AJAX_SYNC_CHECK_SERV_T_XX.test(axiosSyncCheckRequestPath);
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.performSyncCheck()', 'info', `Request path ➜ ${axiosSyncCheckRequestPath}`);
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.performSyncCheck()', 'info', `Request path valid ➜ ${axiosSyncCheckRequestPathValid}`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.performSyncCheck()', 'info', `Request path ➜ ${axiosSyncCheckRequestPath}`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.performSyncCheck()', 'info', `Request path valid ➜ ${axiosSyncCheckRequestPathValid}`);
       }
 
       // If the final URL of sessions.axiosSyncCheck is not the sync check page.
       if (axiosSyncCheckRequestPathValid === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.performSyncCheck()', 'error', `"${axiosSyncCheckRequestPath}" is not the sync check page`);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.performSyncCheck()', 'error', `"${axiosSyncCheckRequestPath}" is not the sync check page`);
         }
 
         // Check if "this instance" was not signed in during this time.
@@ -2666,7 +2666,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // Make sure we are able to validate the response data.
       if (typeof sessions['axiosSyncCheck'].data !== 'string') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.performSyncCheck()', 'error', 'The response body of the sync check page is not of type "string"');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.performSyncCheck()', 'error', 'The response body of the sync check page is not of type "string"');
         }
 
         return {
@@ -2681,7 +2681,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // Make sure the sync code is valid.
       if (isPortalSyncCode(sessions['axiosSyncCheck'].data) === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.performSyncCheck()', 'error', 'The sync code structure is invalid');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.performSyncCheck()', 'error', 'The sync code structure is invalid');
         }
 
         return {
@@ -2694,7 +2694,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       }
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.performSyncCheck()', 'success', `Successfully performed a sync check from "${this.#internal['baseUrl']}"`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.performSyncCheck()', 'success', `Successfully performed a sync check from "${this.#internal['baseUrl']}"`);
       }
 
       return {
@@ -2718,7 +2718,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
     }
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.performSyncCheck()', 'error', 'Method encountered an error during execution');
+      debugLog(this.#internal['logger'], 'api.ts / Runner.performSyncCheck()', 'error', 'Method encountered an error during execution');
       stackTracer('serialize-error', errorObject);
     }
 
@@ -2737,19 +2737,19 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
    * Pings the portal keep alive endpoint so the authenticated session
    * does not expire while the plugin remains idle between updates.
    *
-   * @returns {Lib_Api_ADTPulseAPI_PerformKeepAlive_Returns}
+   * @returns {Lib_Api_Runner_PerformKeepAlive_Returns}
    *
    * @since 1.0.0
    */
-  public async performKeepAlive(): Lib_Api_ADTPulseAPI_PerformKeepAlive_Returns {
-    let errorObject: Lib_Api_ADTPulseAPI_PerformKeepAlive_ErrorObject = undefined;
+  public async performKeepAlive(): Lib_Api_Runner_PerformKeepAlive_Returns {
+    let errorObject: Lib_Api_Runner_PerformKeepAlive_ErrorObject = undefined;
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.performKeepAlive()', 'info', `Attempting to perform a keep alive from "${this.#internal['baseUrl']}"`);
+      debugLog(this.#internal['logger'], 'api.ts / Runner.performKeepAlive()', 'info', `Attempting to perform a keep alive from "${this.#internal['baseUrl']}"`);
     }
 
     try {
-      const sessions: Lib_Api_ADTPulseAPI_PerformKeepAlive_Sessions = {};
+      const sessions: Lib_Api_Runner_PerformKeepAlive_Sessions = {};
 
       // sessions.axiosKeepAlive: Load the keep alive page.
       sessions.axiosKeepAlive = await this.#session['httpClient'].post<unknown>(
@@ -2774,7 +2774,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // Check for server error response.
       if (sessions['axiosKeepAlive'].status >= 400) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.performKeepAlive()', 'error', `The remote server responded with a HTTP ${sessions['axiosKeepAlive'].status} status code`);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.performKeepAlive()', 'error', `The remote server responded with a HTTP ${sessions['axiosKeepAlive'].status} status code`);
         }
 
         return {
@@ -2789,7 +2789,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // If the "ClientRequest" object does not exist in the Axios response.
       if (typeof sessions['axiosKeepAlive']['request'] === 'undefined') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.performKeepAlive()', 'error', 'The HTTP client responded without the "request" object');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.performKeepAlive()', 'error', 'The HTTP client responded without the "request" object');
         }
 
         return {
@@ -2801,18 +2801,18 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         };
       }
 
-      const axiosKeepAliveRequestPath: Lib_Api_ADTPulseAPI_PerformKeepAlive_AxiosKeepAliveRequestPath = sessions['axiosKeepAlive']['request'].path;
-      const axiosKeepAliveRequestPathValid: Lib_Api_ADTPulseAPI_PerformKeepAlive_AxiosKeepAliveRequestPathValid = requestPathKeepAlive.test(axiosKeepAliveRequestPath);
+      const axiosKeepAliveRequestPath: Lib_Api_Runner_PerformKeepAlive_AxiosKeepAliveRequestPath = sessions['axiosKeepAlive']['request'].path;
+      const axiosKeepAliveRequestPathValid: Lib_Api_Runner_PerformKeepAlive_AxiosKeepAliveRequestPathValid = LIB_REGEX_PATTERN_REQUEST_PATH_KEEP_ALIVE.test(axiosKeepAliveRequestPath);
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.performKeepAlive()', 'info', `Request path ➜ ${axiosKeepAliveRequestPath}`);
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.performKeepAlive()', 'info', `Request path valid ➜ ${axiosKeepAliveRequestPathValid}`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.performKeepAlive()', 'info', `Request path ➜ ${axiosKeepAliveRequestPath}`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.performKeepAlive()', 'info', `Request path valid ➜ ${axiosKeepAliveRequestPathValid}`);
       }
 
       // If the final URL of sessions.axiosKeepAlive is not the keep alive page.
       if (axiosKeepAliveRequestPathValid === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.performKeepAlive()', 'error', `"${axiosKeepAliveRequestPath}" is not the keep alive page`);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.performKeepAlive()', 'error', `"${axiosKeepAliveRequestPath}" is not the keep alive page`);
         }
 
         // Check if "this instance" was not signed in during this time.
@@ -2828,7 +2828,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       }
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.performKeepAlive()', 'success', `Successfully performed a keep alive from "${this.#internal['baseUrl']}"`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.performKeepAlive()', 'success', `Successfully performed a keep alive from "${this.#internal['baseUrl']}"`);
       }
 
       return {
@@ -2841,7 +2841,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
     }
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.performKeepAlive()', 'error', 'Method encountered an error during execution');
+      debugLog(this.#internal['logger'], 'api.ts / Runner.performKeepAlive()', 'error', 'Method encountered an error during execution');
       stackTracer('serialize-error', errorObject);
     }
 
@@ -2860,11 +2860,11 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
    * Reports whether this instance currently holds an authenticated portal
    * session, letting callers decide if a login is required first.
    *
-   * @returns {Lib_Api_ADTPulseAPI_IsAuthenticated_Returns}
+   * @returns {Lib_Api_Runner_IsAuthenticated_Returns}
    *
    * @since 1.0.0
    */
-  public isAuthenticated(): Lib_Api_ADTPulseAPI_IsAuthenticated_Returns {
+  public isAuthenticated(): Lib_Api_Runner_IsAuthenticated_Returns {
     return this.#session['isAuthenticated'];
   }
 
@@ -2874,11 +2874,11 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
    * Replaces the session container with a pristine one, including a new
    * cookie jar, so stale credentials never leak into the next login.
    *
-   * @returns {Lib_Api_ADTPulseAPI_ResetSession_Returns}
+   * @returns {Lib_Api_Runner_ResetSession_Returns}
    *
    * @since 1.0.0
    */
-  public resetSession(): Lib_Api_ADTPulseAPI_ResetSession_Returns {
+  public resetSession(): Lib_Api_Runner_ResetSession_Returns {
     this.#session = {
       backupSatCode: null,
       httpClient: wrapper(axios.create({
@@ -2901,20 +2901,20 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
    * arming when doors or windows are open, and returns refreshed ready
    * buttons so callers can continue chaining state changes.
    *
-   * @param {Lib_Api_ADTPulseAPI_ArmDisarmHandler_IsAlarmActive} isAlarmActive - Is alarm active.
-   * @param {Lib_Api_ADTPulseAPI_ArmDisarmHandler_Options}       options       - Options.
+   * @param {Lib_Api_Runner_ArmDisarmHandler_IsAlarmActive} isAlarmActive - Is alarm active.
+   * @param {Lib_Api_Runner_ArmDisarmHandler_Options}       options       - Options.
    *
    * @private
    *
-   * @returns {Lib_Api_ADTPulseAPI_ArmDisarmHandler_Returns}
+   * @returns {Lib_Api_Runner_ArmDisarmHandler_Returns}
    *
    * @since 3.5.8
    */
-  private async armDisarmHandler(isAlarmActive: Lib_Api_ADTPulseAPI_ArmDisarmHandler_IsAlarmActive, options: Lib_Api_ADTPulseAPI_ArmDisarmHandler_Options): Lib_Api_ADTPulseAPI_ArmDisarmHandler_Returns {
-    let errorObject: Lib_Api_ADTPulseAPI_ArmDisarmHandler_ErrorObject = undefined;
+  private async armDisarmHandler(isAlarmActive: Lib_Api_Runner_ArmDisarmHandler_IsAlarmActive, options: Lib_Api_Runner_ArmDisarmHandler_Options): Lib_Api_Runner_ArmDisarmHandler_Returns {
+    let errorObject: Lib_Api_Runner_ArmDisarmHandler_ErrorObject = undefined;
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.armDisarmHandler()', 'info', `Attempting to update arm state from "${options['armState']}" to "${options['arm']}" on "${this.#internal['baseUrl']}"`);
+      debugLog(this.#internal['logger'], 'api.ts / Runner.armDisarmHandler()', 'info', `Attempting to update arm state from "${options['armState']}" to "${options['arm']}" on "${this.#internal['baseUrl']}"`);
     }
 
     // If system is being set to the current arm state (e.g. disarmed to off) and alarm is not active.
@@ -2944,7 +2944,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       )
     ) {
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.armDisarmHandler()', 'info', `No need to change arm state from "${options['armState']}" to "${options['arm']}" due to its equivalence`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.armDisarmHandler()', 'info', `No need to change arm state from "${options['armState']}" to "${options['arm']}" due to its equivalence`);
       }
 
       return {
@@ -2959,10 +2959,10 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
     }
 
     try {
-      const sessions: Lib_Api_ADTPulseAPI_ArmDisarmHandler_Sessions = {};
+      const sessions: Lib_Api_Runner_ArmDisarmHandler_Sessions = {};
 
       // Build an "application/x-www-form-urlencoded" form for use with arming and disarming.
-      const armDisarmForm: Lib_Api_ADTPulseAPI_ArmDisarmHandler_ArmDisarmForm = new URLSearchParams();
+      const armDisarmForm: Lib_Api_Runner_ArmDisarmHandler_ArmDisarmForm = new URLSearchParams();
 
       armDisarmForm.append('href', options['href']);
       armDisarmForm.append('armstate', options['armState']);
@@ -2999,7 +2999,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // Check for server error response.
       if (sessions['axiosSetArmMode'].status >= 400) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.armDisarmHandler()', 'error', `The remote server responded with a HTTP ${sessions['axiosSetArmMode'].status} status code`);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.armDisarmHandler()', 'error', `The remote server responded with a HTTP ${sessions['axiosSetArmMode'].status} status code`);
         }
 
         return {
@@ -3014,7 +3014,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // If the "ClientRequest" object does not exist in the Axios response.
       if (typeof sessions['axiosSetArmMode']['request'] === 'undefined') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.armDisarmHandler()', 'error', 'The HTTP client responded without the "request" object');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.armDisarmHandler()', 'error', 'The HTTP client responded without the "request" object');
         }
 
         return {
@@ -3026,18 +3026,18 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         };
       }
 
-      const axiosSetArmModeRequestPath: Lib_Api_ADTPulseAPI_ArmDisarmHandler_AxiosSetArmModeRequestPath = sessions['axiosSetArmMode']['request'].path;
-      const axiosSetArmModeRequestPathValid: Lib_Api_ADTPulseAPI_ArmDisarmHandler_AxiosSetArmModeRequestPathValid = requestPathQuickControlArmDisarm.test(axiosSetArmModeRequestPath);
+      const axiosSetArmModeRequestPath: Lib_Api_Runner_ArmDisarmHandler_AxiosSetArmModeRequestPath = sessions['axiosSetArmMode']['request'].path;
+      const axiosSetArmModeRequestPathValid: Lib_Api_Runner_ArmDisarmHandler_AxiosSetArmModeRequestPathValid = LIB_REGEX_PATTERN_REQUEST_PATH_QUICK_CONTROL_ARM_DISARM.test(axiosSetArmModeRequestPath);
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.armDisarmHandler()', 'info', `Request path ➜ ${axiosSetArmModeRequestPath}`);
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.armDisarmHandler()', 'info', `Request path valid ➜ ${axiosSetArmModeRequestPathValid}`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.armDisarmHandler()', 'info', `Request path ➜ ${axiosSetArmModeRequestPath}`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.armDisarmHandler()', 'info', `Request path valid ➜ ${axiosSetArmModeRequestPathValid}`);
       }
 
       // If the final URL of sessions.axiosSetArmMode is not the arm disarm page.
       if (axiosSetArmModeRequestPathValid === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.armDisarmHandler()', 'error', `"${axiosSetArmModeRequestPath}" is not the arm disarm page`);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.armDisarmHandler()', 'error', `"${axiosSetArmModeRequestPath}" is not the arm disarm page`);
         }
 
         // Check if "this instance" was not signed in during this time.
@@ -3053,16 +3053,16 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       }
 
       // Track if force arming was required.
-      let forceArmRequired: Lib_Api_ADTPulseAPI_ArmDisarmHandler_ForceArmRequired = false;
+      let forceArmRequired: Lib_Api_Runner_ArmDisarmHandler_ForceArmRequired = false;
 
       // No need to force arm if system is not being set to arm.
       if (options['arm'] !== 'off') {
         // Passing the force arming task to the handler.
-        const forceArmResponse: Lib_Api_ADTPulseAPI_ArmDisarmHandler_ForceArmResponse = await this.forceArmHandler(sessions['axiosSetArmMode'], options['relativeUrl']);
+        const forceArmResponse: Lib_Api_Runner_ArmDisarmHandler_ForceArmResponse = await this.forceArmHandler(sessions['axiosSetArmMode'], options['relativeUrl']);
 
         if (forceArmResponse['success'] === false) {
           if (this.#internal['debug'] === true) {
-            debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.armDisarmHandler()', 'error', 'An error occurred in the force arm handler');
+            debugLog(this.#internal['logger'], 'api.ts / Runner.armDisarmHandler()', 'error', 'An error occurred in the force arm handler');
           }
 
           return {
@@ -3079,8 +3079,8 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       await sleep(this.#internal['waitTimeAfterArm']);
 
       // Get the security buttons.
-      let securityButtonsResponse: Lib_Api_ADTPulseAPI_ArmDisarmHandler_SecurityButtonsResponse = await this.getOrbSecurityButtons();
-      let refreshAttempts: Lib_Api_ADTPulseAPI_ArmDisarmHandler_RefreshAttempts = 0;
+      let securityButtonsResponse: Lib_Api_Runner_ArmDisarmHandler_SecurityButtonsResponse = await this.getOrbSecurityButtons();
+      let refreshAttempts: Lib_Api_Runner_ArmDisarmHandler_RefreshAttempts = 0;
 
       // Some panels take longer to finish arming (such as "Arming Night"), so keep re-reading every 2 seconds, for up to 20 seconds, while every button is still disabled.
       while (
@@ -3098,7 +3098,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
 
       if (securityButtonsResponse['success'] === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.armDisarmHandler()', 'error', 'An error occurred while retrieving security buttons');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.armDisarmHandler()', 'error', 'An error occurred while retrieving security buttons');
         }
 
         return {
@@ -3108,10 +3108,10 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         };
       }
 
-      const securityButtons: Lib_Api_ADTPulseAPI_ArmDisarmHandler_SecurityButtons = securityButtonsResponse['info'];
+      const securityButtons: Lib_Api_Runner_ArmDisarmHandler_SecurityButtons = securityButtonsResponse['info'];
 
-      let readyButtons: Lib_Api_ADTPulseAPI_ArmDisarmHandler_ReadyButtons = securityButtons.filter((securityButton): securityButton is Lib_Api_ADTPulseAPI_ArmDisarmHandler_ReadyButton_TypeGuard => securityButton['buttonDisabled'] === false);
-      let stateConfirmed: Lib_Api_ADTPulseAPI_ArmDisarmHandler_StateConfirmed = true;
+      let readyButtons: Lib_Api_Runner_ArmDisarmHandler_ReadyButtons = securityButtons.filter((securityButton): securityButton is Lib_Api_Runner_ArmDisarmHandler_ReadyButton_TypeGuard => securityButton['buttonDisabled'] === false);
+      let stateConfirmed: Lib_Api_Runner_ArmDisarmHandler_StateConfirmed = true;
 
       // Generate "fake" ready buttons if arming tasks become stuck.
       if (readyButtons.length === 0) {
@@ -3123,7 +3123,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         stateConfirmed = false;
 
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.armDisarmHandler()', 'warn', 'No security buttons were found. Replacing stuck orb security buttons with fake buttons');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.armDisarmHandler()', 'warn', 'No security buttons were found. Replacing stuck orb security buttons with fake buttons');
           stackTracer('fake-ready-buttons', {
             before: securityButtons,
             after: readyButtons,
@@ -3132,7 +3132,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       }
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.armDisarmHandler()', 'success', `Successfully updated arm state from "${options['armState']}" to "${options['arm']}" on "${this.#internal['baseUrl']}"`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.armDisarmHandler()', 'success', `Successfully updated arm state from "${options['armState']}" to "${options['arm']}" on "${this.#internal['baseUrl']}"`);
       }
 
       return {
@@ -3149,7 +3149,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
     }
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.armDisarmHandler()', 'error', 'Method encountered an error during execution');
+      debugLog(this.#internal['logger'], 'api.ts / Runner.armDisarmHandler()', 'error', 'Method encountered an error during execution');
       stackTracer('serialize-error', errorObject);
     }
 
@@ -3168,29 +3168,29 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
    * Completes arming when the portal interrupts with an "Arm Anyway"
    * prompt, pressing the correct force arm button on the user's behalf.
    *
-   * @param {Lib_Api_ADTPulseAPI_ForceArmHandler_Response}    response    - Response.
-   * @param {Lib_Api_ADTPulseAPI_ForceArmHandler_RelativeUrl} relativeUrl - Relative url.
+   * @param {Lib_Api_Runner_ForceArmHandler_Response}    response    - Response.
+   * @param {Lib_Api_Runner_ForceArmHandler_RelativeUrl} relativeUrl - Relative url.
    *
    * @private
    *
-   * @returns {Lib_Api_ADTPulseAPI_ForceArmHandler_Returns}
+   * @returns {Lib_Api_Runner_ForceArmHandler_Returns}
    *
    * @since 1.0.0
    */
-  private async forceArmHandler(response: Lib_Api_ADTPulseAPI_ForceArmHandler_Response, relativeUrl: Lib_Api_ADTPulseAPI_ForceArmHandler_RelativeUrl): Lib_Api_ADTPulseAPI_ForceArmHandler_Returns {
-    let errorObject: Lib_Api_ADTPulseAPI_ForceArmHandler_ErrorObject = undefined;
+  private async forceArmHandler(response: Lib_Api_Runner_ForceArmHandler_Response, relativeUrl: Lib_Api_Runner_ForceArmHandler_RelativeUrl): Lib_Api_Runner_ForceArmHandler_Returns {
+    let errorObject: Lib_Api_Runner_ForceArmHandler_ErrorObject = undefined;
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.forceArmHandler()', 'info', `Attempting to force arm on "${this.#internal['baseUrl']}"`);
+      debugLog(this.#internal['logger'], 'api.ts / Runner.forceArmHandler()', 'info', `Attempting to force arm on "${this.#internal['baseUrl']}"`);
     }
 
     try {
-      const sessions: Lib_Api_ADTPulseAPI_ForceArmHandler_Sessions = {};
+      const sessions: Lib_Api_Runner_ForceArmHandler_Sessions = {};
 
       // Make sure we are able to use JSDOM on the response data.
       if (typeof response.data !== 'string') {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.forceArmHandler()', 'error', 'The response body of the arm disarm page is not of type "string"');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.forceArmHandler()', 'error', 'The response body of the arm disarm page is not of type "string"');
         }
 
         return {
@@ -3222,10 +3222,10 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
        *
        * @since 1.0.0
        */
-      const jsdomArmDisarmDoSubmitHandlers: Lib_Api_ADTPulseAPI_ForceArmHandler_JsdomArmDisarmDoSubmitHandlers = sessions['jsdomArmDisarm'].window.document.querySelectorAll('.p_whiteBoxMiddleCenter .p_armDisarmWrapper input');
-      const jsdomArmDisarmArmDisarmMessage: Lib_Api_ADTPulseAPI_ForceArmHandler_JsdomArmDisarmArmDisarmMessage = sessions['jsdomArmDisarm'].window.document.querySelector('.p_armDisarmWrapper div:first-child');
-      const parsedArmDisarmMessage: Lib_Api_ADTPulseAPI_ForceArmHandler_ParsedArmDisarmMessage = parseArmDisarmMessage(jsdomArmDisarmArmDisarmMessage);
-      const parsedDoSubmitHandlers: Lib_Api_ADTPulseAPI_ForceArmHandler_ParsedDoSubmitHandlers = parseDoSubmitHandlers(jsdomArmDisarmDoSubmitHandlers);
+      const jsdomArmDisarmDoSubmitHandlers: Lib_Api_Runner_ForceArmHandler_JsdomArmDisarmDoSubmitHandlers = sessions['jsdomArmDisarm'].window.document.querySelectorAll('.p_whiteBoxMiddleCenter .p_armDisarmWrapper input');
+      const jsdomArmDisarmArmDisarmMessage: Lib_Api_Runner_ForceArmHandler_JsdomArmDisarmArmDisarmMessage = sessions['jsdomArmDisarm'].window.document.querySelector('.p_armDisarmWrapper div:first-child');
+      const parsedArmDisarmMessage: Lib_Api_Runner_ForceArmHandler_ParsedArmDisarmMessage = parseArmDisarmMessage(jsdomArmDisarmArmDisarmMessage);
+      const parsedDoSubmitHandlers: Lib_Api_Runner_ForceArmHandler_ParsedDoSubmitHandlers = parseDoSubmitHandlers(jsdomArmDisarmDoSubmitHandlers);
 
       /**
        * Check if "doSubmitHandlers" needs documenting or testing.
@@ -3250,7 +3250,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         // In test mode, system must detect at least 1 door or window open.
         if (this.#internal['testMode']['enabled'] === true) {
           if (this.#internal['debug'] === true) {
-            debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.forceArmHandler()', 'error', 'Test mode is active but no doors or windows were open');
+            debugLog(this.#internal['logger'], 'api.ts / Runner.forceArmHandler()', 'error', 'Test mode is active but no doors or windows were open');
           }
 
           return {
@@ -3263,7 +3263,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         }
 
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.forceArmHandler()', 'info', 'Force arming not required');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.forceArmHandler()', 'info', 'Force arming not required');
         }
 
         return {
@@ -3276,23 +3276,23 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       }
 
       // Helps track the latest force arming response because the use of the loop.
-      const tracker: Lib_Api_ADTPulseAPI_ForceArmHandler_Tracker = {
+      const tracker: Lib_Api_Runner_ForceArmHandler_Tracker = {
         complete: false,
         errorMessage: null,
         requestUrl: null,
       };
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.forceArmHandler()', 'warn', `Portal message ➜ "${parsedArmDisarmMessage}"`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.forceArmHandler()', 'warn', `Portal message ➜ "${parsedArmDisarmMessage}"`);
       }
 
       // Purpose of this loop is to determine the correct button position for force arming.
       for (const parsedDoSubmitHandler of parsedDoSubmitHandlers) {
-        const forceArmRelativeUrl: Lib_Api_ADTPulseAPI_ForceArmHandler_ForceArmRelativeUrl = parsedDoSubmitHandler['relativeUrl'];
-        const forceArmSat: Lib_Api_ADTPulseAPI_ForceArmHandler_ForceArmSat = parsedDoSubmitHandler['urlParams']['sat'];
-        const forceArmHref: Lib_Api_ADTPulseAPI_ForceArmHandler_ForceArmHref = parsedDoSubmitHandler['urlParams']['href'];
-        const forceArmArmState: Lib_Api_ADTPulseAPI_ForceArmHandler_ForceArmArmState = parsedDoSubmitHandler['urlParams']['armState'];
-        const forceArmArm: Lib_Api_ADTPulseAPI_ForceArmHandler_ForceArmArm = parsedDoSubmitHandler['urlParams']['arm'];
+        const forceArmRelativeUrl: Lib_Api_Runner_ForceArmHandler_ForceArmRelativeUrl = parsedDoSubmitHandler['relativeUrl'];
+        const forceArmSat: Lib_Api_Runner_ForceArmHandler_ForceArmSat = parsedDoSubmitHandler['urlParams']['sat'];
+        const forceArmHref: Lib_Api_Runner_ForceArmHandler_ForceArmHref = parsedDoSubmitHandler['urlParams']['href'];
+        const forceArmArmState: Lib_Api_Runner_ForceArmHandler_ForceArmArmState = parsedDoSubmitHandler['urlParams']['armState'];
+        const forceArmArm: Lib_Api_Runner_ForceArmHandler_ForceArmArm = parsedDoSubmitHandler['urlParams']['arm'];
 
         if (
           (
@@ -3306,7 +3306,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         }
 
         // Build an "application/x-www-form-urlencoded" form for use with force arming.
-        const forceArmForm: Lib_Api_ADTPulseAPI_ForceArmHandler_ForceArmForm = new URLSearchParams();
+        const forceArmForm: Lib_Api_Runner_ForceArmHandler_ForceArmForm = new URLSearchParams();
 
         forceArmForm.append('sat', forceArmSat);
         forceArmForm.append('href', forceArmHref);
@@ -3344,7 +3344,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         // Check for server error response.
         if (sessions['axiosForceArm'].status >= 400) {
           if (this.#internal['debug'] === true) {
-            debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.forceArmHandler()', 'error', `The remote server responded with a HTTP ${sessions['axiosForceArm'].status} status code`);
+            debugLog(this.#internal['logger'], 'api.ts / Runner.forceArmHandler()', 'error', `The remote server responded with a HTTP ${sessions['axiosForceArm'].status} status code`);
           }
 
           return {
@@ -3359,7 +3359,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
         // If the "ClientRequest" object does not exist in the Axios response.
         if (typeof sessions['axiosForceArm']['request'] === 'undefined') {
           if (this.#internal['debug'] === true) {
-            debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.forceArmHandler()', 'error', 'The HTTP client responded without the "request" object');
+            debugLog(this.#internal['logger'], 'api.ts / Runner.forceArmHandler()', 'error', 'The HTTP client responded without the "request" object');
           }
 
           return {
@@ -3371,12 +3371,12 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
           };
         }
 
-        const axiosForceArmRequestPath: Lib_Api_ADTPulseAPI_ForceArmHandler_AxiosForceArmRequestPath = sessions['axiosForceArm']['request'].path;
-        const axiosForceArmRequestPathValid: Lib_Api_ADTPulseAPI_ForceArmHandler_AxiosForceArmRequestPathValid = requestPathQuickControlServRunRraCommand.test(axiosForceArmRequestPath);
+        const axiosForceArmRequestPath: Lib_Api_Runner_ForceArmHandler_AxiosForceArmRequestPath = sessions['axiosForceArm']['request'].path;
+        const axiosForceArmRequestPathValid: Lib_Api_Runner_ForceArmHandler_AxiosForceArmRequestPathValid = LIB_REGEX_PATTERN_REQUEST_PATH_QUICK_CONTROL_SERV_RUN_RRA_COMMAND.test(axiosForceArmRequestPath);
 
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.forceArmHandler()', 'info', `Request path ➜ ${axiosForceArmRequestPath}`);
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.forceArmHandler()', 'info', `Request path valid ➜ ${axiosForceArmRequestPathValid}`);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.forceArmHandler()', 'info', `Request path ➜ ${axiosForceArmRequestPath}`);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.forceArmHandler()', 'info', `Request path valid ➜ ${axiosForceArmRequestPathValid}`);
         }
 
         // If the final URL of sessions.axiosForceArm is not the run rra command page.
@@ -3421,7 +3421,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // If "tracker.errorMessage" has a pending error message to display.
       if (tracker['errorMessage'] !== null) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.forceArmHandler()', 'error', tracker['errorMessage']);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.forceArmHandler()', 'error', tracker['errorMessage']);
         }
 
         // If "this instance" was not signed in at this time.
@@ -3439,7 +3439,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       // If force arming failed because the "Arm Anyway" button was not found.
       if (tracker['complete'] === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.forceArmHandler()', 'error', 'Force arming failed because the "Arm Anyway" button was not found');
+          debugLog(this.#internal['logger'], 'api.ts / Runner.forceArmHandler()', 'error', 'Force arming failed because the "Arm Anyway" button was not found');
         }
 
         return {
@@ -3452,7 +3452,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
       }
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.forceArmHandler()', 'success', `Successfully forced arm on "${this.#internal['baseUrl']}"`);
+        debugLog(this.#internal['logger'], 'api.ts / Runner.forceArmHandler()', 'success', `Successfully forced arm on "${this.#internal['baseUrl']}"`);
       }
 
       return {
@@ -3467,7 +3467,7 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
     }
 
     if (this.#internal['debug'] === true) {
-      debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.forceArmHandler()', 'error', 'Method encountered an error during execution');
+      debugLog(this.#internal['logger'], 'api.ts / Runner.forceArmHandler()', 'error', 'Method encountered an error during execution');
       stackTracer('serialize-error', errorObject);
     }
 
@@ -3486,69 +3486,69 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
    * Routes newly scraped data to the matching detector so unknown portal
    * responses can be reported once, deduplicated by content hash.
    *
-   * @param {Lib_Api_ADTPulseAPI_NewInformationDispatcher_Type} type - Type.
-   * @param {Lib_Api_ADTPulseAPI_NewInformationDispatcher_Data} data - Data.
+   * @param {Lib_Api_Runner_NewInformationDispatcher_Type} type - Type.
+   * @param {Lib_Api_Runner_NewInformationDispatcher_Data} data - Data.
    *
    * @private
    *
-   * @returns {Lib_Api_ADTPulseAPI_NewInformationDispatcher_Returns}
+   * @returns {Lib_Api_Runner_NewInformationDispatcher_Returns}
    *
    * @since 1.0.0
    */
-  private async newInformationDispatcher(type: Lib_Api_ADTPulseAPI_NewInformationDispatcher_Type, data: Lib_Api_ADTPulseAPI_NewInformationDispatcher_Data): Lib_Api_ADTPulseAPI_NewInformationDispatcher_Returns {
-    const dataHash: Lib_Api_ADTPulseAPI_NewInformationDispatcher_DataHash = generateHash(data);
+  private async newInformationDispatcher(type: Lib_Api_Runner_NewInformationDispatcher_Type, data: Lib_Api_Runner_NewInformationDispatcher_Data): Lib_Api_Runner_NewInformationDispatcher_Returns {
+    const dataHash: Lib_Api_Runner_NewInformationDispatcher_DataHash = generateHash(data);
 
     // If the detector has not reported this event before.
     if (this.#internal['reportedHashes'].find((reportedHash) => dataHash === reportedHash) === undefined) {
-      let detectedNew: Lib_Api_ADTPulseAPI_NewInformationDispatcher_DetectedNew = false;
+      let detectedNew: Lib_Api_Runner_NewInformationDispatcher_DetectedNew = false;
 
       // Determine what information needs to be checked.
       switch (type) {
         case 'debug-parser': {
           // Portal page markers are read here, so the detector only receives neutral flags.
-          const markup: Lib_Api_ADTPulseAPI_NewInformationDispatcher_Markup = parseDebugParserMarkup((data as Lib_Api_ADTPulseAPI_NewInformationDispatcher_DataDebugParser)['rawHtml']);
+          const markup: Lib_Api_Runner_NewInformationDispatcher_Markup = parseDebugParserMarkup((data as Lib_Api_Runner_NewInformationDispatcher_DataDebugParser)['rawHtml']);
 
-          detectedNew = await detectGlobalDebugParser(data as Lib_Api_ADTPulseAPI_NewInformationDispatcher_DataDebugParser, markup, this.#internal['logger'], this.#internal['debug']);
+          detectedNew = await detectGlobalDebugParser(data as Lib_Api_Runner_NewInformationDispatcher_DataDebugParser, markup, this.#internal['logger'], this.#internal['debug']);
           break;
         }
 
         case 'do-submit-handlers': {
-          detectedNew = await detectApiDoSubmitHandlers(data as Lib_Api_ADTPulseAPI_NewInformationDispatcher_DataDoSubmitHandlers, this.#internal['logger'], this.#internal['debug']);
+          detectedNew = await detectApiDoSubmitHandlers(data as Lib_Api_Runner_NewInformationDispatcher_DataDoSubmitHandlers, this.#internal['logger'], this.#internal['debug']);
           break;
         }
 
         case 'gateway-information': {
-          detectedNew = await detectApiGatewayInformation(data as Lib_Api_ADTPulseAPI_NewInformationDispatcher_DataGatewayInformation, this.#internal['logger'], this.#internal['debug']);
+          detectedNew = await detectApiGatewayInformation(data as Lib_Api_Runner_NewInformationDispatcher_DataGatewayInformation, this.#internal['logger'], this.#internal['debug']);
           break;
         }
 
         case 'orb-security-buttons': {
-          detectedNew = await detectApiOrbSecurityButtons(data as Lib_Api_ADTPulseAPI_NewInformationDispatcher_DataOrbSecurityButtons, this.#internal['logger'], this.#internal['debug']);
+          detectedNew = await detectApiOrbSecurityButtons(data as Lib_Api_Runner_NewInformationDispatcher_DataOrbSecurityButtons, this.#internal['logger'], this.#internal['debug']);
           break;
         }
 
         case 'panel-information': {
-          detectedNew = await detectApiPanelInformation(data as Lib_Api_ADTPulseAPI_NewInformationDispatcher_DataPanelInformation, this.#internal['logger'], this.#internal['debug']);
+          detectedNew = await detectApiPanelInformation(data as Lib_Api_Runner_NewInformationDispatcher_DataPanelInformation, this.#internal['logger'], this.#internal['debug']);
           break;
         }
 
         case 'panel-status': {
-          detectedNew = await detectApiPanelStatus(data as Lib_Api_ADTPulseAPI_NewInformationDispatcher_DataPanelStatus, this.#internal['logger'], this.#internal['debug']);
+          detectedNew = await detectApiPanelStatus(data as Lib_Api_Runner_NewInformationDispatcher_DataPanelStatus, this.#internal['logger'], this.#internal['debug']);
           break;
         }
 
         case 'portal-version': {
-          detectedNew = await detectGlobalPortalVersion(data as Lib_Api_ADTPulseAPI_NewInformationDispatcher_DataPortalVersion, this.#internal['logger'], this.#internal['debug']);
+          detectedNew = await detectGlobalPortalVersion(data as Lib_Api_Runner_NewInformationDispatcher_DataPortalVersion, this.#internal['logger'], this.#internal['debug']);
           break;
         }
 
         case 'sensors-information': {
-          detectedNew = await detectApiSensorsInformation(data as Lib_Api_ADTPulseAPI_NewInformationDispatcher_DataSensorsInformation, this.#internal['logger'], this.#internal['debug']);
+          detectedNew = await detectApiSensorsInformation(data as Lib_Api_Runner_NewInformationDispatcher_DataSensorsInformation, this.#internal['logger'], this.#internal['debug']);
           break;
         }
 
         case 'sensors-status': {
-          detectedNew = await detectApiSensorsStatus(data as Lib_Api_ADTPulseAPI_NewInformationDispatcher_DataSensorsStatus, this.#internal['logger'], this.#internal['debug']);
+          detectedNew = await detectApiSensorsStatus(data as Lib_Api_Runner_NewInformationDispatcher_DataSensorsStatus, this.#internal['logger'], this.#internal['debug']);
           break;
         }
 
@@ -3572,16 +3572,16 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
    * Builds the Axios request configuration that disguises the plugin as a
    * real Chrome browser, merging in caller overrides when provided.
    *
-   * @param {Lib_Api_ADTPulseAPI_GetRequestConfig_ExtraConfig} extraConfig - Extra config.
+   * @param {Lib_Api_Runner_GetRequestConfig_ExtraConfig} extraConfig - Extra config.
    *
    * @private
    *
-   * @returns {Lib_Api_ADTPulseAPI_GetRequestConfig_Returns}
+   * @returns {Lib_Api_Runner_GetRequestConfig_Returns}
    *
    * @since 1.0.0
    */
-  private getRequestConfig(extraConfig?: Lib_Api_ADTPulseAPI_GetRequestConfig_ExtraConfig): Lib_Api_ADTPulseAPI_GetRequestConfig_Returns {
-    const defaultConfig: Lib_Api_ADTPulseAPI_GetRequestConfig_DefaultConfig = {
+  private getRequestConfig(extraConfig?: Lib_Api_Runner_GetRequestConfig_ExtraConfig): Lib_Api_Runner_GetRequestConfig_Returns {
+    const defaultConfig: Lib_Api_Runner_GetRequestConfig_DefaultConfig = {
       family: 4,
       headers: {
         'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
@@ -3618,41 +3618,41 @@ export class ADTPulseAPI implements Lib_Api_ADTPulseAPI_AlarmPanel {
    * Detects when a request was redirected to a sign-in or MFA page, logs
    * the likely cause, and resets the session so a clean login can occur.
    *
-   * @param {Lib_Api_ADTPulseAPI_HandleLoginFailure_RequestPath} requestPath - Request path.
-   * @param {Lib_Api_ADTPulseAPI_HandleLoginFailure_Session}     session     - Session.
+   * @param {Lib_Api_Runner_HandleLoginFailure_RequestPath} requestPath - Request path.
+   * @param {Lib_Api_Runner_HandleLoginFailure_Session}     session     - Session.
    *
    * @private
    *
-   * @returns {Lib_Api_ADTPulseAPI_HandleLoginFailure_Returns}
+   * @returns {Lib_Api_Runner_HandleLoginFailure_Returns}
    *
    * @since 1.0.0
    */
-  private handleLoginFailure(requestPath: Lib_Api_ADTPulseAPI_HandleLoginFailure_RequestPath, session: Lib_Api_ADTPulseAPI_HandleLoginFailure_Session): Lib_Api_ADTPulseAPI_HandleLoginFailure_Returns {
+  private handleLoginFailure(requestPath: Lib_Api_Runner_HandleLoginFailure_RequestPath, session: Lib_Api_Runner_HandleLoginFailure_Session): Lib_Api_Runner_HandleLoginFailure_Returns {
     if (requestPath === null) {
       return;
     }
 
     if (
-      requestPathAccessSignIn.test(requestPath) === true
-      || requestPathAccessSignInEXxPartnerAdt.test(requestPath) === true
-      || requestPathMfaMfaSignInWorkflowChallenge.test(requestPath) === true
+      LIB_REGEX_PATTERN_REQUEST_PATH_ACCESS_SIGN_IN.test(requestPath) === true
+      || LIB_REGEX_PATTERN_REQUEST_PATH_ACCESS_SIGN_IN_E_XX_PARTNER_ADT.test(requestPath) === true
+      || LIB_REGEX_PATTERN_REQUEST_PATH_MFA_MFA_SIGN_IN_WORKFLOW_CHALLENGE.test(requestPath) === true
     ) {
       if (this.#internal['debug'] === true) {
-        const errorMessage: Lib_Api_ADTPulseAPI_HandleLoginFailure_ErrorMessage = fetchErrorMessage(session);
+        const errorMessage: Lib_Api_Runner_HandleLoginFailure_ErrorMessage = fetchErrorMessage(session);
 
         // Determine if "this instance" was redirected to the sign-in page.
-        if (requestPathAccessSignIn.test(requestPath) === true || requestPathAccessSignInEXxPartnerAdt.test(requestPath) === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.handleLoginFailure()', 'error', 'Either the username or password is incorrect, fingerprint format is invalid, or was signed out due to inactivity');
+        if (LIB_REGEX_PATTERN_REQUEST_PATH_ACCESS_SIGN_IN.test(requestPath) === true || LIB_REGEX_PATTERN_REQUEST_PATH_ACCESS_SIGN_IN_E_XX_PARTNER_ADT.test(requestPath) === true) {
+          debugLog(this.#internal['logger'], 'api.ts / Runner.handleLoginFailure()', 'error', 'Either the username or password is incorrect, fingerprint format is invalid, or was signed out due to inactivity');
         }
 
         // Determine if "this instance" was redirected to the multi-factor authentication challenge page.
-        if (requestPathMfaMfaSignInWorkflowChallenge.test(requestPath) === true) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.handleLoginFailure()', 'error', 'Either the fingerprint was revoked or "Trust this device" was not selected after completing the multi-factor authentication challenge');
+        if (LIB_REGEX_PATTERN_REQUEST_PATH_MFA_MFA_SIGN_IN_WORKFLOW_CHALLENGE.test(requestPath) === true) {
+          debugLog(this.#internal['logger'], 'api.ts / Runner.handleLoginFailure()', 'error', 'Either the fingerprint was revoked or "Trust this device" was not selected after completing the multi-factor authentication challenge');
         }
 
         // Show the portal error message if it exists.
         if (errorMessage !== null) {
-          debugLog(this.#internal['logger'], 'api.ts / ADTPulseAPI.handleLoginFailure()', 'warn', `Portal message ➜ "${errorMessage}"`);
+          debugLog(this.#internal['logger'], 'api.ts / Runner.handleLoginFailure()', 'warn', `Portal message ➜ "${errorMessage}"`);
         }
       }
 

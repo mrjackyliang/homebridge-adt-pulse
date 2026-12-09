@@ -18,6 +18,28 @@ this file with `universal.md`, the applicable language conventions,
 - Never infer a Nova contract from another consumer unless the user explicitly
   asks for comparison or consistency across a named group of repositories.
 
+## Vision and Project Rules
+
+`VISION.md` and `PROJECT_RULES.md` are seeded once and then owned by the
+repository. Keep both files current whenever structure or behavior changes.
+
+- Describe the present. Leave history, migrations, status logs, and shipped
+  roadmap items to git and the changelog. Fold answered open questions into
+  the canonical section that now owns the answer.
+- Describe folders and what each owns; do not list individual files outside
+  the Key Files table.
+- Do not write counts of files, tests, locales, presets, apps, or other
+  collections. Name the collection and point to where it is defined.
+- Do not restate rules owned by `CLAUDE.md`, `AGENTS.md`, or `conventions/*.md`.
+  Record only rules unique to the repository.
+- Record a deliberate departure from a convention only after the user approves
+  it, as "Exception to `conventions/<file>.md`:" followed by the rule and the
+  reason. Otherwise change the code to follow the convention.
+- Leave the template's guide comment under a section that has no content yet;
+  do not replace it with filler such as "None currently documented".
+- Release Process lists only repository-specific steps. Commit, tag, push,
+  publish, and deployment remain user decisions.
+
 ## Work from the Project Root
 
 Run Nova from the repository root containing `nova.config.json`. Workspace
@@ -141,8 +163,10 @@ not a scaffold default or a requirement for third-party consumers.
 - Do not add it to generated scaffolds.
 - Do not add it to client or third-party repositories unless the user explicitly
   requests local Nova development there.
-- Before a consumer release, replace development-only linkage with the published
-  Nova version through the repository's approved rollout workflow.
+- Before cutting a consumer release, publish `@cbnventures/nova` first and
+  update the version pin in `package.json` to that published version, keeping
+  local `link-nova` development linkage intact on maintainer machines (do not
+  unlink `node_modules/@cbnventures/nova` or delete `scripts/link-nova.mjs`).
 
 ## Verification
 

@@ -4,24 +4,24 @@ import { Controller, useFieldArray, useWatch } from 'react-hook-form';
 import { styles } from '../styles/pages/settings-sensors.js';
 
 import type {
-  SettingsSensorsAppend,
-  SettingsSensorsFieldArray,
-  SettingsSensorsGetSensorHeader,
-  SettingsSensorsGetSensorHeaderIndex,
-  SettingsSensorsGetSensorHeaderReturns,
-  SettingsSensorsGetSensorHeaderSensor,
-  SettingsSensorsGetSensorHeaderSensorAdtName,
-  SettingsSensorsGetSensorHeaderSensorName,
-  SettingsSensorsOpenSensor,
-  SettingsSensorsOpenSensorState,
-  SettingsSensorsProps,
-  SettingsSensorsProps_Control,
-  SettingsSensorsRemove,
-  SettingsSensorsReturns,
-  SettingsSensorsSensors,
-  SettingsSensorsSetOpenSensor,
-  SettingsSensorsWatch,
-} from '../types/config-ui.d.ts';
+  Pages_SettingsSensors_SettingsSensors_Append,
+  Pages_SettingsSensors_SettingsSensors_FieldArray,
+  Pages_SettingsSensors_SettingsSensors_GetSensorHeader,
+  Pages_SettingsSensors_SettingsSensors_GetSensorHeader_Index,
+  Pages_SettingsSensors_SettingsSensors_GetSensorHeader_Returns,
+  Pages_SettingsSensors_SettingsSensors_GetSensorHeader_Sensor,
+  Pages_SettingsSensors_SettingsSensors_GetSensorHeader_SensorAdtName,
+  Pages_SettingsSensors_SettingsSensors_GetSensorHeader_SensorName,
+  Pages_SettingsSensors_SettingsSensors_OpenSensor,
+  Pages_SettingsSensors_SettingsSensors_OpenSensorState,
+  Pages_SettingsSensors_SettingsSensors_Props,
+  Pages_SettingsSensors_SettingsSensors_Props_Control,
+  Pages_SettingsSensors_SettingsSensors_Remove,
+  Pages_SettingsSensors_SettingsSensors_Returns,
+  Pages_SettingsSensors_SettingsSensors_Sensors,
+  Pages_SettingsSensors_SettingsSensors_SetOpenSensor,
+  Pages_SettingsSensors_SettingsSensors_Watch,
+} from '../types/pages/settings-sensors.d.ts';
 
 /**
  * Pages - Settings Sensors - Settings Sensors.
@@ -32,27 +32,27 @@ import type {
  *
  * @constructor
  *
- * @returns {SettingsSensorsReturns}
+ * @returns {Pages_SettingsSensors_SettingsSensors_Returns}
  *
  * @since 1.0.0
  */
-function SettingsSensors(props: SettingsSensorsProps): SettingsSensorsReturns {
-  const control: SettingsSensorsProps_Control = props['control'];
+function SettingsSensors(props: Pages_SettingsSensors_SettingsSensors_Props): Pages_SettingsSensors_SettingsSensors_Returns {
+  const control: Pages_SettingsSensors_SettingsSensors_Props_Control = props['control'];
 
-  const fieldArray: SettingsSensorsFieldArray = useFieldArray({
+  const fieldArray: Pages_SettingsSensors_SettingsSensors_FieldArray = useFieldArray({
     control,
     name: 'sensors',
   });
-  const sensors: SettingsSensorsSensors = fieldArray.fields;
-  const append: SettingsSensorsAppend = fieldArray.append;
-  const remove: SettingsSensorsRemove = fieldArray.remove;
-  const watch: SettingsSensorsWatch = useWatch({
+  const sensors: Pages_SettingsSensors_SettingsSensors_Sensors = fieldArray.fields;
+  const append: Pages_SettingsSensors_SettingsSensors_Append = fieldArray.append;
+  const remove: Pages_SettingsSensors_SettingsSensors_Remove = fieldArray.remove;
+  const watch: Pages_SettingsSensors_SettingsSensors_Watch = useWatch({
     control,
     name: 'sensors',
   }) ?? [];
-  const openSensorState: SettingsSensorsOpenSensorState = useState<SettingsSensorsOpenSensor>(null);
-  const openSensor: SettingsSensorsOpenSensor = openSensorState[0];
-  const setOpenSensor: SettingsSensorsSetOpenSensor = openSensorState[1];
+  const openSensorState: Pages_SettingsSensors_SettingsSensors_OpenSensorState = useState<Pages_SettingsSensors_SettingsSensors_OpenSensor>(null);
+  const openSensor: Pages_SettingsSensors_SettingsSensors_OpenSensor = openSensorState[0];
+  const setOpenSensor: Pages_SettingsSensors_SettingsSensors_SetOpenSensor = openSensorState[1];
 
   /**
    * Pages - Settings Sensors - Settings Sensors - Get Sensor Header.
@@ -61,14 +61,14 @@ function SettingsSensors(props: SettingsSensorsProps): SettingsSensorsReturns {
    * the custom display name, the ADT-assigned name, or a fallback label when
    * the sensor has not been named yet.
    *
-   * @param {SettingsSensorsGetSensorHeaderIndex} index - Index.
+   * @param {Pages_SettingsSensors_SettingsSensors_GetSensorHeader_Index} index - Index.
    *
-   * @returns {SettingsSensorsGetSensorHeaderReturns}
+   * @returns {Pages_SettingsSensors_SettingsSensors_GetSensorHeader_Returns}
    *
    * @since 1.0.0
    */
-  const getSensorHeader: SettingsSensorsGetSensorHeader = (index: SettingsSensorsGetSensorHeaderIndex): SettingsSensorsGetSensorHeaderReturns => {
-    const sensor: SettingsSensorsGetSensorHeaderSensor = watch[index];
+  const getSensorHeader: Pages_SettingsSensors_SettingsSensors_GetSensorHeader = (index: Pages_SettingsSensors_SettingsSensors_GetSensorHeader_Index): Pages_SettingsSensors_SettingsSensors_GetSensorHeader_Returns => {
+    const sensor: Pages_SettingsSensors_SettingsSensors_GetSensorHeader_Sensor = watch[index];
 
     if (sensor === undefined) {
       return {
@@ -77,8 +77,8 @@ function SettingsSensors(props: SettingsSensorsProps): SettingsSensorsReturns {
       };
     }
 
-    const sensorName: SettingsSensorsGetSensorHeaderSensorName = sensor['name'];
-    const sensorAdtName: SettingsSensorsGetSensorHeaderSensorAdtName = sensor['adtName'];
+    const sensorName: Pages_SettingsSensors_SettingsSensors_GetSensorHeader_SensorName = sensor['name'];
+    const sensorAdtName: Pages_SettingsSensors_SettingsSensors_GetSensorHeader_SensorAdtName = sensor['adtName'];
 
     if (
       sensorName !== undefined

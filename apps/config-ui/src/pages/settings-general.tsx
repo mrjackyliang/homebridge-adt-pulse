@@ -2,19 +2,19 @@ import React from 'react';
 import { Controller } from 'react-hook-form';
 
 import type {
-  SettingsGeneralHandleOptionsChange,
-  SettingsGeneralHandleOptionsChangeChecked,
-  SettingsGeneralHandleOptionsChangePreviousValues,
-  SettingsGeneralHandleOptionsChangeReturns,
-  SettingsGeneralHandleOptionsChangeUpdatedValues,
-  SettingsGeneralHandleOptionsChangeValue,
-  SettingsGeneralOptionsCheckboxes,
-  SettingsGeneralProps,
-  SettingsGeneralProps_Control,
-  SettingsGeneralProps_GetValues,
-  SettingsGeneralProps_SetValue,
-  SettingsGeneralReturns,
-} from '../types/config-ui.d.ts';
+  Pages_SettingsGeneral_SettingsGeneral_HandleOptionsChange,
+  Pages_SettingsGeneral_SettingsGeneral_HandleOptionsChange_Checked,
+  Pages_SettingsGeneral_SettingsGeneral_HandleOptionsChange_PreviousValues,
+  Pages_SettingsGeneral_SettingsGeneral_HandleOptionsChange_Returns,
+  Pages_SettingsGeneral_SettingsGeneral_HandleOptionsChange_UpdatedValues,
+  Pages_SettingsGeneral_SettingsGeneral_HandleOptionsChange_Value,
+  Pages_SettingsGeneral_SettingsGeneral_OptionsCheckboxes,
+  Pages_SettingsGeneral_SettingsGeneral_Props,
+  Pages_SettingsGeneral_SettingsGeneral_Props_Control,
+  Pages_SettingsGeneral_SettingsGeneral_Props_GetValues,
+  Pages_SettingsGeneral_SettingsGeneral_Props_SetValue,
+  Pages_SettingsGeneral_SettingsGeneral_Returns,
+} from '../types/pages/settings-general.d.ts';
 
 /**
  * Pages - Settings General - Settings General.
@@ -25,17 +25,17 @@ import type {
  *
  * @constructor
  *
- * @returns {SettingsGeneralReturns}
+ * @returns {Pages_SettingsGeneral_SettingsGeneral_Returns}
  *
  * @since 1.0.0
  */
-function SettingsGeneral(props: SettingsGeneralProps): SettingsGeneralReturns {
-  const control: SettingsGeneralProps_Control = props['control'];
-  const getValues: SettingsGeneralProps_GetValues = props['getValues'];
-  const setValue: SettingsGeneralProps_SetValue = props['setValue'];
+function SettingsGeneral(props: Pages_SettingsGeneral_SettingsGeneral_Props): Pages_SettingsGeneral_SettingsGeneral_Returns {
+  const control: Pages_SettingsGeneral_SettingsGeneral_Props_Control = props['control'];
+  const getValues: Pages_SettingsGeneral_SettingsGeneral_Props_GetValues = props['getValues'];
+  const setValue: Pages_SettingsGeneral_SettingsGeneral_Props_SetValue = props['setValue'];
 
   // Checkboxes for "Advanced Options".
-  const optionsCheckboxes: SettingsGeneralOptionsCheckboxes = [
+  const optionsCheckboxes: Pages_SettingsGeneral_SettingsGeneral_OptionsCheckboxes = [
     {
       id: 'disable-alarm-ringing-switch',
       label: 'Disable "Alarm Ringing" switch',
@@ -54,15 +54,15 @@ function SettingsGeneral(props: SettingsGeneralProps): SettingsGeneralReturns {
    * Keeps the "options" form value in sync with the advanced option checkboxes by
    * appending the option when it becomes checked and removing it when unchecked.
    *
-   * @param {SettingsGeneralHandleOptionsChangeChecked} checked - Checked.
-   * @param {SettingsGeneralHandleOptionsChangeValue}   value   - Value.
+   * @param {Pages_SettingsGeneral_SettingsGeneral_HandleOptionsChange_Checked} checked - Checked.
+   * @param {Pages_SettingsGeneral_SettingsGeneral_HandleOptionsChange_Value}   value   - Value.
    *
-   * @returns {SettingsGeneralHandleOptionsChangeReturns}
+   * @returns {Pages_SettingsGeneral_SettingsGeneral_HandleOptionsChange_Returns}
    *
    * @since 1.0.0
    */
-  const handleOptionsChange: SettingsGeneralHandleOptionsChange = (checked: SettingsGeneralHandleOptionsChangeChecked, value: SettingsGeneralHandleOptionsChangeValue): SettingsGeneralHandleOptionsChangeReturns => {
-    const previousValues: SettingsGeneralHandleOptionsChangePreviousValues = getValues('options') ?? [];
+  const handleOptionsChange: Pages_SettingsGeneral_SettingsGeneral_HandleOptionsChange = (checked: Pages_SettingsGeneral_SettingsGeneral_HandleOptionsChange_Checked, value: Pages_SettingsGeneral_SettingsGeneral_HandleOptionsChange_Value): Pages_SettingsGeneral_SettingsGeneral_HandleOptionsChange_Returns => {
+    const previousValues: Pages_SettingsGeneral_SettingsGeneral_HandleOptionsChange_PreviousValues = getValues('options') ?? [];
 
     if (checked === true) {
       if (previousValues.includes(value) === false) {
@@ -72,7 +72,7 @@ function SettingsGeneral(props: SettingsGeneralProps): SettingsGeneralReturns {
         ]);
       }
     } else {
-      const updatedValues: SettingsGeneralHandleOptionsChangeUpdatedValues = previousValues.filter((previousValue) => previousValue !== value);
+      const updatedValues: Pages_SettingsGeneral_SettingsGeneral_HandleOptionsChange_UpdatedValues = previousValues.filter((previousValue) => previousValue !== value);
 
       setValue('options', updatedValues);
     }
