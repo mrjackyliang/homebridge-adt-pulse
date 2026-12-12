@@ -1,6 +1,6 @@
 {
   "name": "homebridge-adt-pulse-app-config-ui",
-  "version": "3.5.13",
+  "version": "3.5.14",
   "license": "MIT",
   "type": "module",
   "private": true,
@@ -24,14 +24,14 @@
     "node": "^22 || ^24 || ^26"
   },
   "dependencies": {
-    "@cbnventures/nova": "0.61.1",
+    "@cbnventures/nova": "0.62.1",
     "@hookform/resolvers": "5.9.1",
     "bootstrap": "5.3.8",
     "lodash": "4.18.1",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "react-hook-form": "7.89.0",
-    "zod": "4.4.3"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@homebridge/plugin-ui-utils": "2.2.6",
@@ -49,7 +49,7 @@
     "jsdom": "25.0.1",
     "shx": "0.4.0",
     "typescript": "6.0.3",
-    "vite": "7.3.6",
+    "vite": "7.3.8",
     "vitest": "4.1.12"
   }
 }

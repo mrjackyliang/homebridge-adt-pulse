@@ -34,7 +34,7 @@ env:
 jobs:
   build:
     runs-on: "ubuntu-24.04"
-    timeout-minutes: 30
+    timeout-minutes: 60
     permissions:
       contents: "read"
     outputs:
@@ -69,7 +69,7 @@ jobs:
 
       - name: "Check project"
         id: "nova-check"
-        timeout-minutes: 30
+        timeout-minutes: 60
         env:
           GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
         run: |
@@ -81,13 +81,13 @@ jobs:
 
       - name: "Build project"
         id: "nova-build"
-        timeout-minutes: 30
+        timeout-minutes: 60
         run: |
           npm run build -- --workspace homebridge-adt-pulse-app-config-ui --workspace homebridge-adt-pulse --workspace homebridge-adt-pulse-docs --artifact homebridge-adt-pulse --artifact documentation
         working-directory: "${{ env.ROOT_DIR }}"
 
       - name: "Write coverage badge"
-        timeout-minutes: 30
+        timeout-minutes: 60
         env:
           BADGE_PATH: "build/documentation/badges/coverage.json"
         run: |
@@ -141,7 +141,7 @@ jobs:
         working-directory: "${{ env.ROOT_DIR }}"
 
       - name: "Validate build artifacts"
-        timeout-minutes: 30
+        timeout-minutes: 60
         run: |
           set -euo pipefail
 
@@ -235,7 +235,7 @@ jobs:
 
       - name: "Upload assembled artifact (homebridge-adt-pulse)"
         uses: "actions/upload-artifact@v7"
-        timeout-minutes: 30
+        timeout-minutes: 60
         with:
           name: "artifact-homebridge-adt-pulse"
           retention-days: 1
@@ -246,7 +246,7 @@ jobs:
 
       - name: "Upload assembled artifact (documentation)"
         uses: "actions/upload-artifact@v7"
-        timeout-minutes: 30
+        timeout-minutes: 60
         with:
           name: "artifact-documentation"
           retention-days: 1
@@ -287,7 +287,7 @@ jobs:
   publish-npm-packages-homebridge-adt-pulse:
     needs: "build"
     runs-on: "ubuntu-24.04"
-    timeout-minutes: 30
+    timeout-minutes: 60
     permissions:
       contents: "read"
       id-token: "write"
@@ -342,7 +342,7 @@ jobs:
 
       - name: "Download build artifacts"
         uses: "actions/download-artifact@v8"
-        timeout-minutes: 30
+        timeout-minutes: 60
         with:
           name: "artifact-homebridge-adt-pulse"
           path: "build/homebridge-adt-pulse"
@@ -367,7 +367,7 @@ jobs:
           fi
 
       - name: "Publish package to npm"
-        timeout-minutes: 30
+        timeout-minutes: 60
         run: |
           if [ "${PUBLISH}" = "true" ]; then
             echo "[Publish] Production."
@@ -398,7 +398,7 @@ jobs:
   publish-github-packages-packages-homebridge-adt-pulse:
     needs: "build"
     runs-on: "ubuntu-24.04"
-    timeout-minutes: 30
+    timeout-minutes: 60
     permissions:
       contents: "read"
       packages: "write"
@@ -440,7 +440,7 @@ jobs:
 
       - name: "Download build artifacts"
         uses: "actions/download-artifact@v8"
-        timeout-minutes: 30
+        timeout-minutes: 60
         with:
           name: "artifact-homebridge-adt-pulse"
           path: "build/homebridge-adt-pulse"
@@ -476,7 +476,7 @@ jobs:
           echo "NODE_AUTH_TOKEN=${GITHUB_TOKEN}" >> "$GITHUB_ENV"
 
       - name: "Publish package to GitHub Packages"
-        timeout-minutes: 30
+        timeout-minutes: 60
         run: |
           if [ "${PUBLISH}" = "true" ]; then
             echo "[Publish] Production."
@@ -511,15 +511,15 @@ jobs:
             printf "summary_detail_0=%s\\n" "$NOVA_SUMMARY_ROW_0_DETAIL"
           } >> "$GITHUB_OUTPUT"
 
-  publish-github-pages-apps-docs:
+  prepare-github-pages-apps-docs:
     needs: "build"
     runs-on: "ubuntu-24.04"
-    timeout-minutes: 30
+    timeout-minutes: 60
     permissions:
       contents: "read"
       pages: "write"
-      id-token: "write"
     outputs:
+      pages_enabled: "${{ steps.pages-status.outputs.pages_enabled }}"
       summary_work_0: "${{ steps.nova-summary.outputs.summary_work_0 }}"
       summary_workspace_0: "${{ steps.nova-summary.outputs.summary_workspace_0 }}"
       summary_destination_0: "${{ steps.nova-summary.outputs.summary_destination_0 }}"
@@ -531,20 +531,23 @@ jobs:
 
       - name: "Download build artifacts"
         uses: "actions/download-artifact@v8"
-        timeout-minutes: 30
+        timeout-minutes: 60
         with:
           name: "artifact-documentation"
           path: "build/documentation"
 
       - name: "Check GitHub Pages status"
-        timeout-minutes: 30
+        id: "pages-status"
+        timeout-minutes: 60
         run: |
           if gh api "repos/${{ github.repository }}/pages" > /dev/null 2>&1; then
             echo "[Pages] GitHub Pages is enabled."
             echo "PAGES_ENABLED=true" >> "$GITHUB_ENV"
+            echo "pages_enabled=true" >> "$GITHUB_OUTPUT"
           else
             echo "[Pages] GitHub Pages is not enabled. Skipping deployment."
             echo "PAGES_ENABLED=false" >> "$GITHUB_ENV"
+            echo "pages_enabled=false" >> "$GITHUB_OUTPUT"
           fi
         env:
           GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
@@ -557,15 +560,46 @@ jobs:
       - name: "Upload artifact to GitHub Pages"
         if: "${{ env.PUBLISH == 'true' && env.PAGES_ENABLED == 'true' }}"
         uses: "actions/upload-pages-artifact@v5"
-        timeout-minutes: 30
+        timeout-minutes: 60
         with:
           path: "build/documentation"
 
+      - name: "Expose Nova summary rows"
+        id: "nova-summary"
+        if: "${{ always() }}"
+        timeout-minutes: 5
+        env:
+          NOVA_SUMMARY_ROW_0_WORK: "Prepare site"
+          NOVA_SUMMARY_ROW_0_WORKSPACE: "homebridge-adt-pulse-docs"
+          NOVA_SUMMARY_ROW_0_DESTINATION: "GitHub Pages artifact"
+          NOVA_SUMMARY_ROW_0_DETAIL: ""
+        run: |
+          {
+            printf "summary_work_0=%s\\n" "$NOVA_SUMMARY_ROW_0_WORK"
+            printf "summary_workspace_0=%s\\n" "$NOVA_SUMMARY_ROW_0_WORKSPACE"
+            printf "summary_destination_0=%s\\n" "$NOVA_SUMMARY_ROW_0_DESTINATION"
+            printf "summary_detail_0=%s\\n" "$NOVA_SUMMARY_ROW_0_DETAIL"
+          } >> "$GITHUB_OUTPUT"
+
+  publish-github-pages-apps-docs:
+    needs: "prepare-github-pages-apps-docs"
+    runs-on: "ubuntu-24.04"
+    timeout-minutes: 60
+    permissions:
+      contents: "read"
+      pages: "write"
+      id-token: "write"
+    outputs:
+      summary_work_0: "${{ steps.nova-summary.outputs.summary_work_0 }}"
+      summary_workspace_0: "${{ steps.nova-summary.outputs.summary_workspace_0 }}"
+      summary_destination_0: "${{ steps.nova-summary.outputs.summary_destination_0 }}"
+      summary_detail_0: "${{ steps.nova-summary.outputs.summary_detail_0 }}"
+    steps:
       - name: "Deploy to GitHub Pages"
         id: "deploy-pages"
-        if: "${{ env.PUBLISH == 'true' && env.PAGES_ENABLED == 'true' }}"
+        if: "${{ env.PUBLISH == 'true' && needs['prepare-github-pages-apps-docs'].outputs.pages_enabled == 'true' }}"
         uses: "actions/deploy-pages@v5"
-        timeout-minutes: 30
+        timeout-minutes: 60
 
       - name: "Expose Nova summary rows"
         id: "nova-summary"
@@ -586,7 +620,7 @@ jobs:
 
   summary:
     name: "Nova report"
-    needs: ["build", "publish-npm-packages-homebridge-adt-pulse", "publish-github-packages-packages-homebridge-adt-pulse", "publish-github-pages-apps-docs"]
+    needs: ["build", "publish-npm-packages-homebridge-adt-pulse", "publish-github-packages-packages-homebridge-adt-pulse", "prepare-github-pages-apps-docs", "publish-github-pages-apps-docs"]
     runs-on: "ubuntu-24.04"
     timeout-minutes: 5
     permissions:
@@ -637,19 +671,29 @@ jobs:
           NOVA_SUMMARY_ROW_3_DETAIL_OUTPUT: "${{ needs['publish-github-packages-packages-homebridge-adt-pulse'].outputs.summary_detail_0 || '' }}"
           NOVA_SUMMARY_ROW_3_RESULT: "${{ needs['publish-github-packages-packages-homebridge-adt-pulse'].result }}"
           NOVA_SUMMARY_ROW_3_PUBLISH: "true"
-          NOVA_SUMMARY_ROW_4_WORK: "Deploy site"
-          NOVA_SUMMARY_ROW_4_WORK_OUTPUT: "${{ needs['publish-github-pages-apps-docs'].outputs.summary_work_0 || '' }}"
+          NOVA_SUMMARY_ROW_4_WORK: "Prepare site"
+          NOVA_SUMMARY_ROW_4_WORK_OUTPUT: "${{ needs['prepare-github-pages-apps-docs'].outputs.summary_work_0 || '' }}"
           NOVA_SUMMARY_ROW_4_WORKSPACE: "homebridge-adt-pulse-docs"
-          NOVA_SUMMARY_ROW_4_WORKSPACE_OUTPUT: "${{ needs['publish-github-pages-apps-docs'].outputs.summary_workspace_0 || '' }}"
-          NOVA_SUMMARY_ROW_4_DESTINATION: "GitHub Pages"
-          NOVA_SUMMARY_ROW_4_DESTINATION_OUTPUT: "${{ needs['publish-github-pages-apps-docs'].outputs.summary_destination_0 || '' }}"
-          NOVA_SUMMARY_ROW_4_DETAIL_OUTPUT: "${{ needs['publish-github-pages-apps-docs'].outputs.summary_detail_0 || '' }}"
-          NOVA_SUMMARY_ROW_4_RESULT: "${{ needs['publish-github-pages-apps-docs'].result }}"
-          NOVA_SUMMARY_ROW_4_PUBLISH: "true"
+          NOVA_SUMMARY_ROW_4_WORKSPACE_OUTPUT: "${{ needs['prepare-github-pages-apps-docs'].outputs.summary_workspace_0 || '' }}"
+          NOVA_SUMMARY_ROW_4_DESTINATION: "GitHub Pages artifact"
+          NOVA_SUMMARY_ROW_4_DESTINATION_OUTPUT: "${{ needs['prepare-github-pages-apps-docs'].outputs.summary_destination_0 || '' }}"
+          NOVA_SUMMARY_ROW_4_DETAIL_OUTPUT: "${{ needs['prepare-github-pages-apps-docs'].outputs.summary_detail_0 || '' }}"
+          NOVA_SUMMARY_ROW_4_RESULT: "${{ needs['prepare-github-pages-apps-docs'].result }}"
+          NOVA_SUMMARY_ROW_4_PUBLISH: "false"
+          NOVA_SUMMARY_ROW_5_WORK: "Deploy site"
+          NOVA_SUMMARY_ROW_5_WORK_OUTPUT: "${{ needs['publish-github-pages-apps-docs'].outputs.summary_work_0 || '' }}"
+          NOVA_SUMMARY_ROW_5_WORKSPACE: "homebridge-adt-pulse-docs"
+          NOVA_SUMMARY_ROW_5_WORKSPACE_OUTPUT: "${{ needs['publish-github-pages-apps-docs'].outputs.summary_workspace_0 || '' }}"
+          NOVA_SUMMARY_ROW_5_DESTINATION: "GitHub Pages"
+          NOVA_SUMMARY_ROW_5_DESTINATION_OUTPUT: "${{ needs['publish-github-pages-apps-docs'].outputs.summary_destination_0 || '' }}"
+          NOVA_SUMMARY_ROW_5_DETAIL_OUTPUT: "${{ needs['publish-github-pages-apps-docs'].outputs.summary_detail_0 || '' }}"
+          NOVA_SUMMARY_ROW_5_RESULT: "${{ needs['publish-github-pages-apps-docs'].result }}"
+          NOVA_SUMMARY_ROW_5_PUBLISH: "true"
           NOVA_SUMMARY_JOB_0_RESULT: "${{ needs['build'].result }}"
           NOVA_SUMMARY_JOB_1_RESULT: "${{ needs['publish-npm-packages-homebridge-adt-pulse'].result }}"
           NOVA_SUMMARY_JOB_2_RESULT: "${{ needs['publish-github-packages-packages-homebridge-adt-pulse'].result }}"
-          NOVA_SUMMARY_JOB_3_RESULT: "${{ needs['publish-github-pages-apps-docs'].result }}"
+          NOVA_SUMMARY_JOB_3_RESULT: "${{ needs['prepare-github-pages-apps-docs'].result }}"
+          NOVA_SUMMARY_JOB_4_RESULT: "${{ needs['publish-github-pages-apps-docs'].result }}"
         run: |
           set -euo pipefail
 
@@ -884,10 +928,46 @@ jobs:
           printf -v NOVA_SUMMARY_ROW "| %s | %s | %s | %s |\\n" "$NOVA_SUMMARY_WORK" "$NOVA_SUMMARY_WORKSPACE" "$NOVA_SUMMARY_DESTINATION" "$NOVA_SUMMARY_RESULT"
           NOVA_SUMMARY_ROWS+="$NOVA_SUMMARY_ROW"
 
+          NOVA_SUMMARY_WORK="$NOVA_SUMMARY_ROW_5_WORK_OUTPUT"
+          if [[ -z "$NOVA_SUMMARY_WORK" ]]; then
+            NOVA_SUMMARY_WORK="$NOVA_SUMMARY_ROW_5_WORK"
+          fi
+
+          NOVA_SUMMARY_WORKSPACE="$NOVA_SUMMARY_ROW_5_WORKSPACE_OUTPUT"
+          if [[ -z "$NOVA_SUMMARY_WORKSPACE" ]]; then
+            NOVA_SUMMARY_WORKSPACE="$NOVA_SUMMARY_ROW_5_WORKSPACE"
+          fi
+
+          NOVA_SUMMARY_DESTINATION="$NOVA_SUMMARY_ROW_5_DESTINATION_OUTPUT"
+          if [[ -z "$NOVA_SUMMARY_DESTINATION" ]]; then
+            NOVA_SUMMARY_DESTINATION="$NOVA_SUMMARY_ROW_5_DESTINATION"
+          fi
+
+          NOVA_SUMMARY_DETAIL="$NOVA_SUMMARY_ROW_5_DETAIL_OUTPUT"
+          if [[ -n "$NOVA_SUMMARY_DETAIL" ]]; then
+            NOVA_SUMMARY_DESTINATION="$NOVA_SUMMARY_DESTINATION · $NOVA_SUMMARY_DETAIL"
+          fi
+
+          NOVA_SUMMARY_ROW_RESULT="$NOVA_SUMMARY_ROW_5_RESULT"
+          count_summary_result "$NOVA_SUMMARY_ROW_RESULT"
+          NOVA_SUMMARY_RESULT="$(format_summary_result "$NOVA_SUMMARY_ROW_RESULT")"
+          if [[ "$NOVA_SUMMARY_ROW_5_PUBLISH" == "true" && "$NOVA_SUMMARY_PUBLISH" != "true" ]]; then
+            NOVA_SUMMARY_RESULT="🧪 dry run ($NOVA_SUMMARY_RESULT)"
+          fi
+
+          NOVA_SUMMARY_WORK="$(sanitize_summary_value "$NOVA_SUMMARY_WORK")"
+          NOVA_SUMMARY_WORKSPACE="$(sanitize_summary_value "$NOVA_SUMMARY_WORKSPACE")"
+          NOVA_SUMMARY_DESTINATION="$(sanitize_summary_value "$NOVA_SUMMARY_DESTINATION")"
+          NOVA_SUMMARY_RESULT="$(sanitize_summary_value "$NOVA_SUMMARY_RESULT")"
+
+          printf -v NOVA_SUMMARY_ROW "| %s | %s | %s | %s |\\n" "$NOVA_SUMMARY_WORK" "$NOVA_SUMMARY_WORKSPACE" "$NOVA_SUMMARY_DESTINATION" "$NOVA_SUMMARY_RESULT"
+          NOVA_SUMMARY_ROWS+="$NOVA_SUMMARY_ROW"
+
           count_job_result "$NOVA_SUMMARY_JOB_0_RESULT"
           count_job_result "$NOVA_SUMMARY_JOB_1_RESULT"
           count_job_result "$NOVA_SUMMARY_JOB_2_RESULT"
           count_job_result "$NOVA_SUMMARY_JOB_3_RESULT"
+          count_job_result "$NOVA_SUMMARY_JOB_4_RESULT"
 
           if (( NOVA_SUMMARY_JOBS_FAILED > 0 )); then
             NOVA_SUMMARY_STATUS='❌ Failed'

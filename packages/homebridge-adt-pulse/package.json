@@ -1,7 +1,7 @@
 {
   "name": "homebridge-adt-pulse",
   "displayName": "ADT Pulse for Homebridge",
-  "version": "3.5.13",
+  "version": "3.5.14",
   "description": "Control your ADT Pulse security system and view sensor status through the Home app",
   "keywords": [
     "homebridge",
@@ -108,8 +108,8 @@
     "node": "^22 || ^24 || ^26"
   },
   "dependencies": {
-    "@cbnventures/nova": "0.61.1",
-    "@faker-js/faker": "9.3.0",
+    "@cbnventures/nova": "0.62.1",
+    "@faker-js/faker": "10.6.0",
     "@homebridge/plugin-ui-utils": "2.2.6",
     "axios": "1.20.0",
     "axios-cookiejar-support": "5.0.5",
@@ -121,7 +121,7 @@
     "serialize-error": "12.0.0",
     "tough-cookie": "5.1.2",
     "ua-parser-js": "2.0.10",
-    "zod": "4.4.3"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "homebridge-adt-pulse-app-config-ui": "*",

@@ -1,5 +1,11 @@
 # homebridge-adt-pulse
 
+## 3.5.14 - 2026-12-12
+
+### UPDATED
+- Dependency pins for @faker-js/faker (10.6.0), zod (4.6.7), vite (7.3.8), and glob (15.0.3) to address security advisories.
+- Nova 0.62.1 and Docusaurus Preset Nova 0.62.1, raising publish workflow timeouts to 60 minutes and refreshing documentation conventions.
+
 ## 3.5.13 - 2026-12-09
 
 ### UPDATED

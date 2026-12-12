@@ -28,8 +28,8 @@
     "node": "^22 || ^24 || ^26"
   },
   "dependencies": {
-    "@cbnventures/docusaurus-preset-nova": "0.61.1",
-    "@cbnventures/nova": "0.61.1",
+    "@cbnventures/docusaurus-preset-nova": "0.62.1",
+    "@cbnventures/nova": "0.62.1",
     "@docusaurus/core": "3.10.2",
     "@iconify/react": "6.0.2",
     "react": "19.2.8",
@@ -42,7 +42,7 @@
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.4",
     "eslint": "9.39.5",
-    "glob": "13.0.6",
+    "glob": "15.0.3",
     "portless": "0.15.5",
     "shx": "0.4.0",
     "typescript": "6.0.3",

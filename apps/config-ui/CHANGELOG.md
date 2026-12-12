@@ -1,5 +1,11 @@
 # homebridge-adt-pulse-app-config-ui
 
+## 3.5.14 - 2026-12-12
+
+### UPDATED
+- Dependency pins for zod (4.6.7) and vite (7.3.8) to address security advisories.
+- Nova 0.62.1 across the configuration UI workspace.
+
 ## 3.5.13 - 2026-12-09
 
 No changes.

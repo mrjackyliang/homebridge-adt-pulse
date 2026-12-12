@@ -49,42 +49,51 @@ Keeps your imports organized so you can find modules at a glance.
 You must organize your imports. Failure to do so will result in messy code.
 ```
 
+### Writing Quality (Anti-Slop)
+
+Apply these rules across documentation pages, READMEs, changelogs, and blog posts:
+
+- **Plain words and verbs:** Prefer "is" and "has" over "serves as", "boasts", or "holds the distinction of being"; use plain words ("use", "help", "simplify", "lets you") over inflated buzzwords ("utilize", "leverage", "facilitate", "streamline", "delve", "pivotal", "testament").
+- **State concrete facts:** Cut warm-up filler ("In today's fast-paced world", "Let's dive in", "It's worth noting") and importance puffery ("marks a pivotal moment", trailing ", ensuring…" / ", showcasing…" clauses). Verify every flag, command, default, and file path against the code.
+- **Skip repetitive AI frames:** Avoid repeated "it's not X, it's Y" / "not just X, but Y" contrasts, vague abstract triads ("fast, flexible, and scalable"), unnamed authority claims ("studies show", "experts agree"), heavy em-dash density (keep under roughly one per 150 words of prose), emoji in headings or bullets, and robotic closing recaps ("In summary", "In conclusion", "Overall").
+- **Keep docs timeless:** Omit "currently", "now", "new", "soon", and "latest" in evergreen docs.
+- **Match the reader's audience:** Decide who reads each specific page (not just the repository as a whole), watch for jargon, acronyms, or internal phrases those visitors might not recognize, and replace them with plain words, explain them briefly on first use, or wrap them in the site's glossary component (`<Terminology>` / `<Term>`) when the project uses one.
+- **Blog posts:** Apply the same anti-slop rules above, while keeping the author's narrative voice, concrete stories or examples, real opening paragraphs, and dated references.
+
 ## Audience and Technical Depth
 
-Every page has a primary audience. Pick it before writing, then calibrate vocabulary, examples, and assumed prerequisites to match.
+Every page has a primary audience. Pick it per page rather than for the repository as a whole, then calibrate vocabulary, examples, and assumed prerequisites to match.
 
-The right reader should feel informed; the wrong reader should not feel talked down to or scared off.
+One site can serve different audiences on different pages (for example, an everyday user guide alongside an IT/MDM or network admin guide). The right reader should feel informed; the wrong reader should not feel talked down to or scared off.
 
 ### Tiers
 
-| Tier                     | Reader profile                                                          | Assumed knowledge                                            | Jargon policy                                                               |
-|--------------------------|-------------------------------------------------------------------------|--------------------------------------------------------------|-----------------------------------------------------------------------------|
-| End user                 | Interacts with the final product — UI, generated output, deployed site. | None beyond the product's own surface.                       | No implementation terms. Describe outcomes and visible behavior only.       |
-| Moderately technical     | Runs commands, edits config files, follows setup steps.                 | Terminal basics, JSON/YAML, environment variables.           | Domain terms allowed if wrapped in `<Term>`. No internal module names.      |
-| Developer                | Consumes the public API in their own code.                              | The host language and framework. Reads types and signatures. | Public API names, types, and framework terms expected. No internals.        |
-| Contributor / Maintainer | Modifies the source of the project or package the page describes.       | Repository layout, build tooling, testing conventions.       | Internal architecture, private modules, and build pipeline details allowed. |
+| Tier                            | Reader profile                                                                                                                | Assumed knowledge                                                                         | Jargon policy                                                                                                      |
+|---------------------------------|-------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
+| End user                        | Everyday consumer or personal app user, family member, student, employee, or public/B2B visitor using the product or site.    | None beyond everyday device and web use.                                                  | No implementation terms, acronyms, or internal jargon. Use plain words and describe outcomes and visible behavior. |
+| Moderately technical / Operator | Homeowner, community or domain owner, self-hoster, or IT/MDM/network admin who installs, configures, or operates the service. | Setup basics for the page's domain (settings, DNS, terminal, JSON/YAML, env vars, or IT). | Explain unfamiliar terms on first use or wrap them in `<Term>` / `<Terminology>`. No internal module names.        |
+| Developer                       | Consumes the public API, CLI, rules, or presets in their own code or repository.                                              | The host language and framework. Reads types and signatures.                              | Public API names, types, and framework terms expected. No internals.                                               |
+| Contributor / Maintainer        | Modifies the source of the project or package the page describes.                                                             | Repository layout, build tooling, testing conventions.                                    | Internal architecture, private modules, and build pipeline details allowed.                                        |
 
 ### Page Type → Default Tier
 
-| Page Type                | Default Tier             |
-|--------------------------|--------------------------|
-| Landing / overview       | End user                 |
-| Quickstart               | Moderately technical     |
-| Installation / setup     | Moderately technical     |
-| CLI command              | Developer                |
-| ESLint rule              | Developer                |
-| Toolkit battery          | Developer                |
-| Preset                   | Developer                |
-| Configuration reference  | Developer                |
-| Architecture / internals | Contributor / Maintainer |
-| Contributing guide       | Contributor / Maintainer |
+| Page Type                                    | Default Tier                    |
+|----------------------------------------------|---------------------------------|
+| Landing / overview                           | End user                        |
+| User guide / everyday how-to                 | End user                        |
+| Quickstart / installation / setup            | Moderately technical / Operator |
+| Admin / IT / MDM / self-hosting guide        | Moderately technical / Operator |
+| CLI command / ESLint rule / toolkit / preset | Developer                       |
+| API / configuration reference                | Developer                       |
+| Architecture / internals / contributing      | Contributor / Maintainer        |
 
 ### Rules
 
+- **Pick the tier per page, not per repository.** A single documentation site often serves different audiences across sections (such as an everyday user guide and an IT/MDM admin guide).
 - **Signal the tier through vocabulary, not a header.** Readers should never have to be told "this page is for developers" — the prose tells them.
 - **Do not mix tiers within a section.** If a page must serve two tiers, lead with the higher-level framing and push lower-level detail into a later section (e.g., "How It Works") or an `:::info` admonition.
 - **Implementation detail a reader cannot touch stays out.** Private classes, non-exported helpers, internal build steps, and paths outside the public surface do not appear on End-user or Moderately-technical pages. On Developer pages, mention them only when they affect observable behavior, and label them as internal when you do.
-- **Do not punch up or down.** Developer pages should not explain what a terminal is; End-user pages should not assume familiarity with package managers.
+- **Do not punch up or down.** Developer and network-admin pages should not over-explain normal domain terms; End-user pages should not assume familiarity with package managers, terminals, MDM, VLANs, or internal feature names.
 - **When a feature spans tiers, split it.** Prefer two focused pages over one sprawling page that tries to be everything to everyone.
 
 ## Frontmatter
