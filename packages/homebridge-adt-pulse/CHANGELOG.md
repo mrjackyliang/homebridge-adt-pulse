@@ -1,5 +1,13 @@
 # homebridge-adt-pulse
 
+## 3.5.15 - 2026-12-16
+
+### UPDATED
+- Nova 0.65.0 and Docusaurus Preset Nova 0.65.0, adding a 15-minute startup budget to the Docker health check conventions.
+
+### ADDED
+- The documentation site now shows a CookieGate cookie consent banner.
+
 ## 3.5.14 - 2026-12-12
 
 ### UPDATED

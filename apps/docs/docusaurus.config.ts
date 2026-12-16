@@ -223,6 +223,12 @@ const config: DocusaurusNovaConfig = {
         },
       },
 
+      // CookieGate.
+      cookieGate: {
+        endpoint: 'https://crumbs.liang.casa',
+        bannerId: 'mrjackyliang-github-io',
+      },
+
       // Analytics.
       analytics: {
         googleAnalytics: {

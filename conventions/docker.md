@@ -68,11 +68,13 @@ COPY . .
 
 ### HEALTHCHECK Directive
 
-Always include a `HEALTHCHECK` instruction for services that accept connections.
+Always include a `HEALTHCHECK` instruction for services that accept connections. Use a 15-minute startup budget (`--interval=30s --timeout=10s --start-period=810s --retries=3`, giving 810s of start period plus three 30s retries).
+
+Keep HTTP `/health` endpoints lightweight and bind the HTTP listener before slow database, migration, or network startup work so probes respond promptly during boot.
 
 ```dockerfile
-# GOOD — explicit health check
-HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+# GOOD — explicit health check with 15-minute startup budget
+HEALTHCHECK --interval=30s --timeout=10s --start-period=810s --retries=3 \
   CMD ["wget", "--spider", "--quiet", "http://localhost:3000/health"]
 ```
 
