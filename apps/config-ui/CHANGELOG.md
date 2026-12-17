@@ -1,5 +1,10 @@
 # homebridge-adt-pulse-app-config-ui
 
+## 3.5.17 - 2026-12-17
+
+### UPDATED
+- Nova 0.66.0 across the configuration UI workspace.
+
 ## 3.5.16 - 2026-12-17
 
 ### UPDATED

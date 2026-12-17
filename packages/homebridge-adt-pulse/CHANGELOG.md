@@ -1,5 +1,10 @@
 # homebridge-adt-pulse
 
+## 3.5.17 - 2026-12-17
+
+### UPDATED
+- Nova 0.66.0 and Docusaurus Preset Nova 0.66.0, adding embedded CookieGate privacy policy pass-through support in the documentation preset.
+
 ## 3.5.16 - 2026-12-17
 
 ### UPDATED
