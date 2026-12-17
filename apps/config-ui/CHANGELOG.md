@@ -1,5 +1,11 @@
 # homebridge-adt-pulse-app-config-ui
 
+## 3.5.16 - 2026-12-17
+
+### UPDATED
+- Nova 0.65.1 across the configuration UI workspace.
+- PayPal donation links in the configuration UI README to https://liang.casa/paypal.
+
 ## 3.5.15 - 2026-12-16
 
 ### UPDATED

@@ -479,7 +479,7 @@
     "npm": "https://www.npmjs.com/package/homebridge-adt-pulse",
     "fundSources": [
       "https://github.com/sponsors/mrjackyliang",
-      "https://liang.nyc/paypal"
+      "https://liang.casa/paypal"
     ],
     "privacyPolicy": "https://mrjackyliang.github.io/mrjackyliang/privacy/",
     "termsOfUse": "https://mrjackyliang.github.io/mrjackyliang/terms/"

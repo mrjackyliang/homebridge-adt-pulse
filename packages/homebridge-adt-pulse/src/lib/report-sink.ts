@@ -45,7 +45,7 @@ export class Runner implements Lib_ReportSink_Runner_ReportSink {
    *
    * @since 3.5.11
    */
-  public constructor(url: Lib_ReportSink_Runner_Constructor_Url = 'https://mhQKf8mFu6LJQtYwRDAc.ntfy.liang.nyc') {
+  public constructor(url: Lib_ReportSink_Runner_Constructor_Url = 'https://mhqkf8mfu6ljqtywrdac.ntfy.liang.casa') {
     this.#url = url;
 
     return;

@@ -1,5 +1,12 @@
 # homebridge-adt-pulse
 
+## 3.5.16 - 2026-12-17
+
+### UPDATED
+- Detection report delivery endpoint to https://mhqkf8mfu6ljqtywrdac.ntfy.liang.casa.
+- PayPal donation links in funding metadata, package metadata, and READMEs to https://liang.casa/paypal.
+- Nova 0.65.1 and Docusaurus Preset Nova 0.65.1.
+
 ## 3.5.15 - 2026-12-16
 
 ### UPDATED

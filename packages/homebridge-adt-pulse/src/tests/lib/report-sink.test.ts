@@ -31,7 +31,7 @@ describe('ntfy report sink', () => {
     const response = await probeDetectReportEndpoint();
 
     expect(fetchMock).toHaveBeenCalledOnce();
-    expect(fetchMock).toHaveBeenCalledWith('https://mhQKf8mFu6LJQtYwRDAc.ntfy.liang.nyc', {
+    expect(fetchMock).toHaveBeenCalledWith('https://mhqkf8mfu6ljqtywrdac.ntfy.liang.casa', {
       method: 'GET',
       redirect: 'error',
       signal: expect.any(AbortSignal),
@@ -62,7 +62,7 @@ describe('ntfy report sink', () => {
 
   it('builds the detector sink from the ntfy implementation', () => {
     expect(detectReportSink).toBeInstanceOf(NtfyReportSink);
-    expect(new NtfyReportSink().getUrl()).toBe('https://mhQKf8mFu6LJQtYwRDAc.ntfy.liang.nyc');
+    expect(new NtfyReportSink().getUrl()).toBe('https://mhqkf8mfu6ljqtywrdac.ntfy.liang.casa');
   });
 
   it('gets a session token before sending a detect report', async () => {
