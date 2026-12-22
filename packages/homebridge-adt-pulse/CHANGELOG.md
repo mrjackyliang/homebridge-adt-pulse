@@ -1,5 +1,13 @@
 # homebridge-adt-pulse
 
+## 3.5.18 - 2026-12-22
+
+### UPDATED
+- Nova 0.70.0 and Docusaurus Preset Nova 0.70.0, adding test coverage reporting for the documentation site, self-hosted documentation fonts, Gemini agent conventions, and lint-clean GitHub workflows.
+
+### ADDED
+- The documentation site's cookie window now links to a Website Privacy Addendum.
+
 ## 3.5.17 - 2026-12-17
 
 ### UPDATED

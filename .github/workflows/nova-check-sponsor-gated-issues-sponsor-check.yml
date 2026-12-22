@@ -74,6 +74,13 @@ jobs:
             fi
           }
 
+          check_nova_required() {
+            if [[ -z "$2" ]]; then
+              printf '::error::%s is empty or not set; set it in the repository settings.\n' "$1"
+              NOVA_PLACEHOLDER_FOUND="true"
+            fi
+          }
+
           check_nova_placeholder "SGS_ISSUE_LABELS" "$SGS_ISSUE_LABELS"
           check_nova_placeholder "SGS_ISSUE_LIMIT_COMMENTER" "$SGS_ISSUE_LIMIT_COMMENTER"
           check_nova_placeholder "SGS_ISSUE_LOCK_ON_CLOSE" "$SGS_ISSUE_LOCK_ON_CLOSE"
@@ -81,6 +88,7 @@ jobs:
           check_nova_placeholder "SGS_ISSUE_MESSAGE_WELCOME" "$SGS_ISSUE_MESSAGE_WELCOME"
           check_nova_placeholder "SGS_IS_ORGANIZATION" "$SGS_IS_ORGANIZATION"
           check_nova_placeholder "SGS_PERSONAL_ACCESS_TOKEN" "$SGS_PERSONAL_ACCESS_TOKEN"
+          check_nova_required "SGS_PERSONAL_ACCESS_TOKEN" "$SGS_PERSONAL_ACCESS_TOKEN"
           check_nova_placeholder "SGS_SPONSOR_ACTIVE_ONLY" "$SGS_SPONSOR_ACTIVE_ONLY"
           check_nova_placeholder "SGS_SPONSOR_EXEMPT_FILE_LOCATION" "$SGS_SPONSOR_EXEMPT_FILE_LOCATION"
           check_nova_placeholder "SGS_SPONSOR_MINIMUM" "$SGS_SPONSOR_MINIMUM"
@@ -143,7 +151,7 @@ jobs:
         env:
           NOVA_SUMMARY_PROJECT: "${{ github.repository }}"
           NOVA_SUMMARY_PUBLISH: "${{ env.PUBLISH || 'false' }}"
-          NOVA_SUMMARY_VERSION: "${{ github.event.release.tag_name || inputs.tag || github.event.workflow_run.head_branch || github.ref || github.sha }}"
+          NOVA_SUMMARY_VERSION: "${{ github.event.release.tag_name || github.event.workflow_run.head_branch || github.ref || github.sha }}"
           NOVA_SUMMARY_ROW_0_WORK: "Check support issues"
           NOVA_SUMMARY_ROW_0_WORK_OUTPUT: "${{ needs['check-issues'].outputs.summary_work_0 || '' }}"
           NOVA_SUMMARY_ROW_0_WORKSPACE: "-"

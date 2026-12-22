@@ -87,7 +87,7 @@ jobs:
         env:
           NOVA_SUMMARY_PROJECT: "${{ github.repository }}"
           NOVA_SUMMARY_PUBLISH: "${{ env.PUBLISH || 'false' }}"
-          NOVA_SUMMARY_VERSION: "${{ github.event.release.tag_name || inputs.tag || github.event.workflow_run.head_branch || github.ref || github.sha }}"
+          NOVA_SUMMARY_VERSION: "${{ github.event.release.tag_name || github.event.workflow_run.head_branch || github.ref || github.sha }}"
           NOVA_SUMMARY_ROW_0_WORK: "Lock inactive threads"
           NOVA_SUMMARY_ROW_0_WORK_OUTPUT: "${{ needs['lock-inactive-issues'].outputs.summary_work_0 || '' }}"
           NOVA_SUMMARY_ROW_0_WORKSPACE: "-"

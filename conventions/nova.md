@@ -30,7 +30,7 @@ repository. Keep both files current whenever structure or behavior changes.
   the Key Files table.
 - Do not write counts of files, tests, locales, presets, apps, or other
   collections. Name the collection and point to where it is defined.
-- Do not restate rules owned by `CLAUDE.md`, `AGENTS.md`, or `conventions/*.md`.
+- Do not restate rules owned by `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, or `conventions/*.md`.
   Record only rules unique to the repository.
 - Record a deliberate departure from a convention only after the user approves
   it, as "Exception to `conventions/<file>.md`:" followed by the rule and the

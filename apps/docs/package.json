@@ -13,7 +13,7 @@
     "check:types-app": "nova utility type-check --project tsconfig.app.json",
     "check:types-config": "nova utility type-check --project tsconfig.config.json",
     "check:types-tests": "nova utility type-check --project tsconfig.tests.json",
-    "check:test": "vitest run",
+    "check:coverage": "vitest run --coverage",
     "build": "nova utility run-scripts --sequential --node-env production \"build:*\"",
     "build:build": "docusaurus build --out-dir build",
     "clean": "nova utility run-scripts --parallel \"clean:*\"",
@@ -28,8 +28,8 @@
     "node": "^22 || ^24 || ^26"
   },
   "dependencies": {
-    "@cbnventures/docusaurus-preset-nova": "0.66.0",
-    "@cbnventures/nova": "0.66.0",
+    "@cbnventures/docusaurus-preset-nova": "0.70.0",
+    "@cbnventures/nova": "0.70.0",
     "@docusaurus/core": "3.10.2",
     "@iconify/react": "6.0.2",
     "react": "19.2.8",
@@ -41,6 +41,7 @@
     "@types/node": "24.9.1",
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.4",
+    "@vitest/coverage-v8": "4.1.11",
     "eslint": "9.39.5",
     "glob": "15.0.3",
     "portless": "0.15.5",

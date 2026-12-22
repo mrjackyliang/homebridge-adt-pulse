@@ -12,7 +12,7 @@
     "check:types-config": "nova utility type-check --project tsconfig.config.json",
     "check:types-scripts": "nova utility type-check --project tsconfig.scripts.json --pass-with-no-inputs",
     "check:types-tests": "nova utility type-check --project tsconfig.tests.json",
-    "check:test": "vitest run",
+    "check:coverage": "vitest run --coverage",
     "build": "nova utility run-workspaces --node-env production build",
     "deploy": "nova utility run-workspaces --node-env production deploy",
     "clean": "nova utility run-workspaces clean",
@@ -36,10 +36,11 @@
     "node": "^22 || ^24 || ^26"
   },
   "dependencies": {
-    "@cbnventures/nova": "0.66.0"
+    "@cbnventures/nova": "0.70.0"
   },
   "devDependencies": {
     "@types/node": "24.9.1",
+    "@vitest/coverage-v8": "4.1.11",
     "eslint": "9.39.5",
     "jiti": "2.7.0",
     "typescript": "6.0.3",

@@ -55,4 +55,5 @@ These files are managed by Nova's agent-conventions generator (`nova generate mu
 
 - `CLAUDE.md`
 - `AGENTS.md`
+- `GEMINI.md`
 - `conventions/*.md`
