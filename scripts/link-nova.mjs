@@ -25,6 +25,12 @@ import { dirname, join } from 'node:path';
  * @since 0.0.0
  */
 function linkNova() {
+  if (process.env['NOVA_SKIP_LINK'] === '1') {
+    process.stdout.write('link-nova: Skipped linking because NOVA_SKIP_LINK=1 is set.\n');
+
+    return;
+  }
+
   const projectRoot = process.cwd();
   const rootPackageJsonPath = join(projectRoot, 'package.json');
   const rootPackageJson = JSON.parse(readFileSync(rootPackageJsonPath, 'utf-8'));

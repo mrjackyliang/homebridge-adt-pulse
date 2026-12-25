@@ -1,5 +1,10 @@
 # homebridge-adt-pulse
 
+## 3.5.19 - 2026-12-25
+
+### UPDATED
+- Nova 0.70.1 and Docusaurus Preset Nova 0.70.1, removing the hardcoded privacy policy date from the documentation CookieGate configuration and adding NOVA_SKIP_LINK support to link-nova.
+
 ## 3.5.18 - 2026-12-22
 
 ### UPDATED

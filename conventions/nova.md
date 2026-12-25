@@ -166,7 +166,11 @@ not a scaffold default or a requirement for third-party consumers.
 - Before cutting a consumer release, publish `@cbnventures/nova` first and
   update the version pin in `package.json` to that published version, keeping
   local `link-nova` development linkage intact on maintainer machines (do not
-  unlink `node_modules/@cbnventures/nova` or delete `scripts/link-nova.mjs`).
+  unlink `node_modules/@cbnventures/nova` or delete the `link-nova.mjs` script).
+- To test against the published npm packages instead of the local checkout, set
+  `NOVA_SKIP_LINK=1` for the install (for example, `NOVA_SKIP_LINK=1 npm ci`).
+  `link-nova` prints one line saying linking was skipped and leaves the
+  installed packages in place.
 
 ## Verification
 
