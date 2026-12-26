@@ -1,5 +1,13 @@
 # homebridge-adt-pulse
 
+## 3.5.20 - 2026-12-26
+
+### UPDATED
+- Nova 0.70.2 and Docusaurus Preset Nova 0.70.2.
+
+### ADDED
+- Terms of Use Addendum (/terms/) and unified Privacy Policy Addendum (/privacy/) pages on the documentation site, with footer and cookie window links updated and /website-privacy/ redirected to /privacy/.
+
 ## 3.5.19 - 2026-12-25
 
 ### UPDATED

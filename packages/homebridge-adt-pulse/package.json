@@ -1,7 +1,7 @@
 {
   "name": "homebridge-adt-pulse",
   "displayName": "ADT Pulse for Homebridge",
-  "version": "3.5.19",
+  "version": "3.5.20",
   "description": "Control your ADT Pulse security system and view sensor status through the Home app",
   "keywords": [
     "homebridge",
@@ -107,7 +107,7 @@
     "node": "^22 || ^24 || ^26"
   },
   "dependencies": {
-    "@cbnventures/nova": "0.70.1",
+    "@cbnventures/nova": "0.70.2",
     "@faker-js/faker": "10.6.0",
     "@homebridge/plugin-ui-utils": "2.2.6",
     "axios": "1.20.0",

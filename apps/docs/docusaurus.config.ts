@@ -1,6 +1,7 @@
 import { NovaIdentity } from '@cbnventures/nova/toolkit';
 
 import type { DocusaurusNovaConfig } from '@cbnventures/docusaurus-preset-nova/types/config';
+import type { Options as ClientRedirectsOptions } from '@docusaurus/plugin-client-redirects';
 
 /**
  * Identity.
@@ -13,6 +14,24 @@ const identity = new NovaIdentity().forDocsWithDefaults({
   baseUrl: '/',
   metaDescription: '',
 });
+
+/**
+ * Client Redirects Options.
+ *
+ * @since 0.0.0
+ */
+const clientRedirectsOptions: ClientRedirectsOptions = {
+  createRedirects(existingPath) {
+    if (existingPath.endsWith('/privacy/') === true) {
+      return existingPath.replace(
+        '/privacy/',
+        '/website-privacy/',
+      );
+    }
+
+    return undefined;
+  },
+};
 
 /**
  * Docusaurus Configuration.
@@ -233,8 +252,8 @@ const config: DocusaurusNovaConfig = {
         endpoint: 'https://crumbs.liang.casa',
         bannerId: 'mrjackyliang-github-io',
         privacyPolicy: {
-          path: 'src/pages/website-privacy.mdx',
-          title: 'Website Privacy Addendum',
+          path: 'src/pages/privacy.mdx',
+          title: 'Privacy Policy Addendum',
         },
       },
 
@@ -269,7 +288,10 @@ const config: DocusaurusNovaConfig = {
   ]],
 
   // Plugins.
-  plugins: [],
+  plugins: [[
+    '@docusaurus/plugin-client-redirects',
+    clientRedirectsOptions,
+  ]],
 
   // Theme Config.
   themeConfig: {
@@ -528,11 +550,11 @@ const config: DocusaurusNovaConfig = {
           },
           {
             label: 'Terms of Use',
-            href: 'https://mrjackyliang.github.io/mrjackyliang/terms/',
+            href: '/terms/',
           },
           {
             label: 'Privacy Policy',
-            href: 'https://mrjackyliang.github.io/mrjackyliang/privacy/',
+            href: '/privacy/',
           },
         ],
       },

@@ -28,9 +28,10 @@
     "node": "^22 || ^24 || ^26"
   },
   "dependencies": {
-    "@cbnventures/docusaurus-preset-nova": "0.70.1",
-    "@cbnventures/nova": "0.70.1",
+    "@cbnventures/docusaurus-preset-nova": "0.70.2",
+    "@cbnventures/nova": "0.70.2",
     "@docusaurus/core": "3.10.2",
+    "@docusaurus/plugin-client-redirects": "3.10.2",
     "@iconify/react": "6.0.2",
     "react": "19.2.8",
     "react-dom": "19.2.8"
