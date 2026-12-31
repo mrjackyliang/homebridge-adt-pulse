@@ -1,5 +1,10 @@
 # homebridge-adt-pulse
 
+## 3.5.21 - 2026-12-31
+
+### UPDATED
+- Runtime, CLI, and documentation diagnostic-report privacy notices to clarify that known sensitive fields are redacted while parser-anomaly reports may include unfiltered portal HTML and HTTP requests expose the client IP address, with direct links to the Privacy Policy.
+
 ## 3.5.20 - 2026-12-26
 
 ### UPDATED

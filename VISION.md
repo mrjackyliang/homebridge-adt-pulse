@@ -63,7 +63,7 @@ homebridge-adt-pulse is a verified Homebridge plugin that drives the ADT Pulse W
 | Explicitly declared sensors keep accessories stable through portal irregularities       | Automatic sensor detection, which can silently remove every sensor when the portal misreports devices |
 | Emulates a real browser session, including fabricated Dynatrace instrumentation headers | Naive scripted requests get flagged as automated clients                                              |
 | Debug mode activates only when Homebridge debug mode is on                              | A separate plugin debug flag that has to be paired with Homebridge logs by hand                       |
-| Undocumented portal states are auto-reported (PII redacted, no user tracking)           | Waiting for users to notice breakage and file GitHub issues                                           |
+| Undocumented portal states are auto-reported (known sensitive fields redacted; parser-anomaly reports may include unfiltered portal HTML; no user tracking) | Waiting for users to notice breakage and file GitHub issues                                           |
 
 ## Risks and Future
 
@@ -100,7 +100,7 @@ homebridge-adt-pulse brings your ADT Pulse security system into the Apple Home a
 - **Guided setup wizard** - A custom config UI logs into the portal, handles SMS or email verification, registers a trusted device, retrieves the device fingerprint, and generates the plugin configuration.
 - **Alarm Ringing switch** - A dedicated switch for silencing a ringing alarm while the system is in "Disarmed" mode, removable through advanced options.
 - **Operational modes and speed control** - "Normal", "Paused", and "Reset" modes plus selectable synchronization speeds to accommodate older hardware and constrained networks.
-- **Anomaly detection with privacy redaction** - Undocumented portal statuses are reported to the plugin author so support can be added, with personally identifiable information automatically redacted.
+- **Anomaly detection with privacy redaction** - Undocumented portal statuses are reported to the plugin author so support can be added, with known sensitive fields automatically redacted (parser-anomaly reports may include unfiltered portal HTML).
 - **Troubleshooting scripts** - `hap-test-api` exercises the portal end to end with your own credentials; `hap-repl` opens an interactive playground over the API and auth helpers.
 
 ### Voice
@@ -129,7 +129,7 @@ homebridge-adt-pulse brings your ADT Pulse security system into the Apple Home a
 | Do submit handler     | A portal JavaScript handler scraped from the summary page; carries the relative URLs, arm states, and `sat` token needed to issue arm/disarm commands.           |
 | sat                   | A session token the portal embeds in request URLs and scraped handlers; portal commands must include it (`paramSat`, `objectKeySat` in `src/lib/regex.ts`).      |
 | Force arm             | The plugin's automatic bypass of open or active sensors when arming, required because the HAP protocol cannot prompt the user (`forceArmHandler`).               |
-| Detect report         | A redacted anomaly payload sent to the plugin author when unknown devices or statuses are parsed (`src/lib/detect.ts`, `removePersonalIdentifiableInformation`). |
+| Detect report         | An anomaly payload sent to the plugin author when unknown devices or statuses are parsed (`src/lib/detect.ts`, `removePersonalIdentifiableInformation`); known sensitive fields are redacted, while parser-anomaly reports may include unfiltered portal HTML. |
 | Operational mode      | The `mode` setting: `normal`, `paused` (devices non-responsive), or `reset` (removes plugin accessories after an approximately 40-second warning window).        |
 
 ## Additional Vision Notes

@@ -13,7 +13,7 @@ tags:
 
 # ADT Pulse for Homebridge: Privacy Policy Addendum
 
-**Effective Date:** December 25, 2026
+**Effective Date:** December 28, 2026
 
 This Privacy Policy Addendum ("Addendum") supplements my personal Privacy Policy at [mrjackyliang.github.io/mrjackyliang/privacy](https://mrjackyliang.github.io/mrjackyliang/privacy/) (the "General Policy"). It covers both **ADT Pulse for Homebridge** (the "Software") and its documentation website at `https://mrjackyliang.github.io/homebridge-adt-pulse/` (the "Site"), which I, Jacky Liang, publish individually as a personal open-source project.
 
@@ -21,13 +21,20 @@ Where this Addendum is silent, the General Policy applies. If this Addendum conf
 
 ## Part A: The Software (ADT Pulse for Homebridge)
 
-### 1. Self-Hosted Operation and Data Not Collected
+### 1. Self-Hosted Operation and Automatic Anomaly Telemetry
 
-ADT Pulse for Homebridge runs locally on your own Homebridge server. I do not operate any cloud bridge, relay, or account server for ADT Pulse for Homebridge, and the plugin does not send telemetry, credentials, sensor states, or arm/disarm events to me.
+ADT Pulse for Homebridge runs locally on your own Homebridge server. I do not operate any cloud bridge, relay, or account server for ADT Pulse for Homebridge, and the plugin does not send your ADT Pulse login credentials, routine usage analytics, or ongoing arm/disarm history to me.
+
+Because ADT Pulse for Homebridge relies on reverse-engineering the third-party ADT Pulse web portal (which is outside my control and can change without notice), the plugin includes automatic anomaly-detection telemetry so I can identify undocumented portal changes and release fixes promptly:
+
+- **When reports are sent:** A report is sent automatically only when the plugin confirms it is running the latest release and encounters an undocumented gateway, panel, or sensor status, an unknown sensor action, or a portal HTML parsing anomaly (at most once per new finding per run). Outdated installations, or installations where the version check fails, do not send reports.
+- **What is sent and what may identify you:** Structured anomaly reports automatically redact known identifying fields before sending (broadband, device, and router IP and MAC addresses, gateway serial numbers, update timestamps, the panel master code, and `sat` session tokens). However, **parser-anomaly reports may include unfiltered HTML from the signed-in ADT Pulse portal page**, and anomaly reports (as well as the network request itself) **may incidentally contain information that could identify you or reflect your ADT Pulse portal, gateway, panel, or sensor configuration**.
+- **Destination, use, and non-sale:** Reports are sent to my self-hosted notification receiver on `ntfy.liang.casa` and are used solely to diagnose ADT Pulse portal changes and maintain compatibility in the Software. They are not sold, shared for advertising, or used to train AI models.
+- **Opting out and deletion:** You can prevent the plugin from sending anomaly reports by blocking the notification endpoint on your network as described in [Detection and Privacy](/docs/operations/detection-and-privacy/) (blocking the endpoint may prevent me from diagnosing undocumented statuses for your setup). If you believe a diagnostic report contained personal information and want it deleted, email [privacy@liang.casa](mailto:privacy@liang.casa).
 
 ### 2. Local Data, Third-Party Connections, and Deletion
 
-Your ADT Pulse credentials and plugin settings are stored locally in your Homebridge configuration on your own device. The plugin communicates directly between your Homebridge server, your ADT Pulse portal/account, and your local Apple HomeKit network. ADT handles your account data under ADT's privacy policy. Remove credentials and settings at any time through your Homebridge configuration.
+Your ADT Pulse credentials and plugin settings are stored locally in your Homebridge configuration on your own device. The plugin communicates directly between your Homebridge server, your ADT Pulse portal/account, and your local Apple HomeKit network (and, when a qualifying anomaly occurs, sends the diagnostic report described in Section 1). ADT handles your account data under ADT's privacy policy. Remove credentials and settings at any time through your Homebridge configuration.
 
 ## Part B: The Documentation Website (`mrjackyliang.github.io/homebridge-adt-pulse`)
 

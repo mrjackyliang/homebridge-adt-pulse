@@ -312,6 +312,25 @@ describe('ADTPulsePlatform', () => {
     expect(apiConstructor).not.toHaveBeenCalled();
   });
 
+  it('logs an accurate diagnostic-report privacy notice on launch', async () => {
+    const loggerMock = createLoggerMock();
+    const apiMock = createApiMock();
+
+    new ADTPulsePlatform(loggerMock.logger, createPausedConfig(), apiMock.api);
+
+    const didFinishLaunching = apiMock.getDidFinishLaunching();
+
+    if (didFinishLaunching === undefined) {
+      throw new Error('Expected the didFinishLaunching handler to be registered.');
+    }
+
+    await didFinishLaunching();
+
+    expect(loggerMock.methods.info).toHaveBeenCalledWith(
+      'The plugin sends automatic diagnostic reports when it detects undocumented portal statuses or parser anomalies. Known sensitive fields are redacted, but parser-anomaly reports may include unfiltered portal HTML and incidental identifying details, and HTTP requests expose your IP address. Privacy Policy: https://mrjackyliang.github.io/homebridge-adt-pulse/privacy/',
+    );
+  });
+
   it('restores and unregisters a cached accessory', () => {
     const loggerMock = createLoggerMock();
     const apiMock = createApiMock();

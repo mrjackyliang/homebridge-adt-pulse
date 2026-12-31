@@ -101,7 +101,7 @@ The plugin adheres to the [verified Homebridge plugin](https://github.com/homebr
 
 ### What information is sent, and is it redacted?
 
-Personally identifiable details are redacted before any <Terminology title="A redacted note to the author about unknown devices" to="/docs/reference/terminology#troubleshooting-and-maintenance">report</Terminology> leaves your system, replaced with the literal string `*** REDACTED FOR PRIVACY ***`. Redacted fields include IP addresses, MAC addresses, serial numbers, update timestamps, the security panel's master code, and session tokens. The exception is a parser anomaly report, which sends the raw portal HTML unfiltered.
+Known identifying details are redacted before any structured <Terminology title="A redacted note to the author about unknown devices" to="/docs/reference/terminology#troubleshooting-and-maintenance">report</Terminology> leaves your system, replaced with the literal string `*** REDACTED FOR PRIVACY ***`. Redacted fields include IP addresses, MAC addresses, serial numbers, update timestamps, the security panel's master code, and session tokens. The exception is a parser anomaly report, which sends the raw portal HTML unfiltered.
 
 A privacy notice is shown when you run the included <Terminology title="Command-line tools to test the portal connection" to="/docs/reference/terminology#troubleshooting-and-maintenance">scripts</Terminology>, when the plugin starts, and when it is about to notify the author.
 

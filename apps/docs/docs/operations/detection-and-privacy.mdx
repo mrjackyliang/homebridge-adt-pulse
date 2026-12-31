@@ -1,7 +1,7 @@
 ---
 id: detection-and-privacy
 title: Detection and Privacy
-description: Report undocumented sensor and panel statuses back to the plugin author automatically, with personally identifiable fields redacted before anything is sent.
+description: Report undocumented sensor and panel statuses back to the plugin author automatically, with known identifying fields redacted (except raw portal HTML in parser-anomaly reports).
 sidebar_position: 3
 keywords:
   - homebridge adt pulse
@@ -17,7 +17,7 @@ tags:
 
 import { Terminology } from '@cbnventures/docusaurus-preset-nova/blocks';
 
-Report undocumented <Terminology title="A portal device you list in config so it shows up in Home" to="/docs/reference/terminology#plugin-configuration">sensor</Terminology> and <Terminology title="The Home tile you use to arm and disarm" to="/docs/reference/terminology#accessories-and-arming">panel</Terminology> statuses back to the author so support for new devices can be added, with personally identifiable fields automatically redacted before anything is sent.
+Report undocumented <Terminology title="A portal device you list in config so it shows up in Home" to="/docs/reference/terminology#plugin-configuration">sensor</Terminology> and <Terminology title="The Home tile you use to arm and disarm" to="/docs/reference/terminology#accessories-and-arming">panel</Terminology> statuses back to the author so support for new devices can be added, with known identifying fields automatically redacted before structured reports are sent (parser-anomaly reports may include unfiltered portal HTML).
 
 ## How Detection Works
 
@@ -50,7 +50,7 @@ Redacted fields are replaced with the literal string `*** REDACTED FOR PRIVACY *
 A reminder appears each time you might send a <Terminology title="A redacted note to the author about unknown devices" to="/docs/reference/terminology#troubleshooting-and-maintenance">report</Terminology>, so the redaction behavior is never a surprise.
 
 - A privacy notice appears when you use the included <Terminology title="Command-line tools to test the portal connection" to="/docs/reference/terminology#troubleshooting-and-maintenance">scripts</Terminology> and when the plugin starts, and a warning is logged when the plugin is about to notify the author.
-- The reminder restates that identifying fields are redacted before any information is sent.
+- The notice explains that known sensitive fields are redacted, parser-anomaly reports may include unfiltered portal HTML and incidental identifying details, and HTTP requests expose your IP address, with a link to the [Privacy Policy](/privacy/).
 
 ## Example Report
 

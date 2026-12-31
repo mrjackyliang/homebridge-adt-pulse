@@ -278,7 +278,7 @@ function Home(): Pages_Index_Home_Returns {
               }),
               description: translate({
                 id: 'home.features.anomalyDetection.description',
-                message: 'Undocumented portal statuses are reported so support can be added, with personally identifiable information automatically redacted.',
+                message: 'Undocumented portal statuses are reported so support can be added, with known sensitive fields automatically redacted (parser-anomaly reports may include unfiltered portal HTML).',
                 description: 'Front page Features card description for Anomaly Detection',
               }),
             },

@@ -86,6 +86,13 @@ describe('API tester', () => {
     expect(testMocks.login).toHaveBeenCalledOnce();
     expect(testMocks.other).not.toHaveBeenCalled();
     expect(testMocks.question).toHaveBeenCalledWith(expect.stringContaining('\n\nBefore you begin, please make sure of the following:'));
+    expect(testMocks.question).toHaveBeenCalledWith(expect.stringContaining('The API sends automatic diagnostic reports when it detects undocumented'));
+    expect(testMocks.question).toHaveBeenCalledWith(expect.stringContaining('Known sensitive fields are redacted,'));
+    expect(testMocks.question).toHaveBeenCalledWith(expect.stringContaining('parser-anomaly reports may include unfiltered portal HTML and'));
+    expect(testMocks.question).toHaveBeenCalledWith(expect.stringContaining('incidental identifying details, and HTTP requests expose your IP address.'));
+    expect(testMocks.question).toHaveBeenCalledWith(expect.stringContaining('Privacy Policy: https://mrjackyliang.github.io/homebridge-adt-pulse/privacy/'));
+    expect(testMocks.question).not.toHaveBeenCalledWith(expect.stringContaining('anonymous analytics'));
+    expect(testMocks.question).not.toHaveBeenCalledWith(expect.stringContaining('All personally identifiable information will be redacted'));
     expect(header).toHaveBeenCalledWith(
       expect.arrayContaining([
         expect.stringContaining('ADT Pulse for Homebridge Plugin Test'),

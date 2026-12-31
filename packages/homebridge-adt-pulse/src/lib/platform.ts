@@ -385,8 +385,8 @@ export class Runner implements Lib_Platform_Runner_Plugin {
       // Print the system information into logs.
       this.printSystemInformation();
 
-      // Give notice to users this plugin is being anonymously tracked.
-      this.#log.info('The API gathers anonymous analytics to detect potential bugs or issues. All personally identifiable information will be redacted.');
+      // Give notice to users about automatic diagnostic anomaly reports.
+      this.#log.info('The plugin sends automatic diagnostic reports when it detects undocumented portal statuses or parser anomalies. Known sensitive fields are redacted, but parser-anomaly reports may include unfiltered portal HTML and incidental identifying details, and HTTP requests expose your IP address. Privacy Policy: https://mrjackyliang.github.io/homebridge-adt-pulse/privacy/');
 
       // If the config specifies that plugin should be paused.
       if (this.#config['mode'] === 'paused') {
