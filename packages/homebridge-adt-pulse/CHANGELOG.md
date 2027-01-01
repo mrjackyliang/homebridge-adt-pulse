@@ -1,5 +1,12 @@
 # homebridge-adt-pulse
 
+## 3.5.23 - 2027-01-01
+
+### FIXED
+- Recognize the ADT Pulse portal button group containing Clear Alarm, Arm Away, and Arm Stay without sending a parser anomaly.
+- Prevent false HomeKit alarms during and after disarm. Sensor trouble remains visible as fault and tamper, and the legacy ignoreSensorProblemStatus option is deprecated.
+- Send each diagnostic report as a single JSON attachment using ntfy-json.
+
 ## 3.5.22 - 2027-01-01
 
 ### UPDATED

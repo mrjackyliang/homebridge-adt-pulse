@@ -8,6 +8,7 @@ import type {
   Pages_SettingsGeneral_SettingsGeneral_HandleOptionsChange_Returns,
   Pages_SettingsGeneral_SettingsGeneral_HandleOptionsChange_UpdatedValues,
   Pages_SettingsGeneral_SettingsGeneral_HandleOptionsChange_Value,
+  Pages_SettingsGeneral_SettingsGeneral_HasDeprecatedIgnoreSensorProblem,
   Pages_SettingsGeneral_SettingsGeneral_OptionsCheckboxes,
   Pages_SettingsGeneral_SettingsGeneral_Props,
   Pages_SettingsGeneral_SettingsGeneral_Props_Control,
@@ -34,19 +35,22 @@ function SettingsGeneral(props: Pages_SettingsGeneral_SettingsGeneral_Props): Pa
   const getValues: Pages_SettingsGeneral_SettingsGeneral_Props_GetValues = props['getValues'];
   const setValue: Pages_SettingsGeneral_SettingsGeneral_Props_SetValue = props['setValue'];
 
+  const hasDeprecatedIgnoreSensorProblem: Pages_SettingsGeneral_SettingsGeneral_HasDeprecatedIgnoreSensorProblem = (getValues('options') ?? []).includes('ignoreSensorProblemStatus');
+
   // Checkboxes for "Advanced Options".
-  const optionsCheckboxes: Pages_SettingsGeneral_SettingsGeneral_OptionsCheckboxes = [
-    {
-      id: 'disable-alarm-ringing-switch',
-      label: 'Disable "Alarm Ringing" switch',
-      value: 'disableAlarmRingingSwitch',
-    },
-    {
+  const optionsCheckboxes: Pages_SettingsGeneral_SettingsGeneral_OptionsCheckboxes = [{
+    id: 'disable-alarm-ringing-switch',
+    label: 'Disable "Alarm Ringing" switch',
+    value: 'disableAlarmRingingSwitch',
+  }];
+
+  if (hasDeprecatedIgnoreSensorProblem === true) {
+    optionsCheckboxes.push({
       id: 'ignore-sensor-problem-status',
-      label: 'Ignore "Sensor Problem" Panel Status',
+      label: 'Ignore "Sensor Problem" Panel Status (Deprecated — no effect)',
       value: 'ignoreSensorProblemStatus',
-    },
-  ];
+    });
+  }
 
   /**
    * Pages - Settings General - Settings General - Handle Options Change.

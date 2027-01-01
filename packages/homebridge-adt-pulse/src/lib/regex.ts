@@ -39,6 +39,37 @@ export const LIB_REGEX_PATTERN_CHARACTER_HTML_LINE_BREAK = /<br( ?\/)?>/;
 export const LIB_REGEX_PATTERN_CHARACTER_WHITESPACE = /\s+/;
 
 /**
+ * Lib - Regex - Pattern Character Control.
+ *
+ * Matches Unicode control characters (U+0000 through U+001F and U+007F through
+ * U+009F). Constructed with the Unicode flag to strip unsafe control bytes from
+ * report titles and validate session tokens.
+ *
+ * @since 3.5.23
+ */
+export const LIB_REGEX_PATTERN_CHARACTER_CONTROL = '\\p{Cc}';
+
+/**
+ * Lib - Regex - Pattern Character Non Alphanumeric.
+ *
+ * Matches runs of characters outside lowercase ASCII letters and digits so
+ * report titles can be normalized into safe attachment filename slugs.
+ *
+ * @since 3.5.23
+ */
+export const LIB_REGEX_PATTERN_CHARACTER_NON_ALPHANUMERIC = /[^a-z0-9]+/;
+
+/**
+ * Lib - Regex - Pattern Character Edge Hyphens.
+ *
+ * Matches leading or trailing hyphens on a normalized filename slug so sliced
+ * attachment filenames never start or end with a dangling hyphen.
+ *
+ * @since 3.5.23
+ */
+export const LIB_REGEX_PATTERN_CHARACTER_EDGE_HYPHENS = /^-+|-+$/;
+
+/**
  * Lib - Regex - Pattern Function Do Submit.
  *
  * Captures the arguments of the inline doSubmit() handler embedded in portal markup.

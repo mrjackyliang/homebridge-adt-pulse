@@ -121,9 +121,6 @@ import type {
   Lib_Utility_IsMaintenancePeriod_Now,
   Lib_Utility_IsMaintenancePeriod_Returns,
   Lib_Utility_IsMaintenancePeriod_StartTime,
-  Lib_Utility_IsPanelAlarmActive_ArmActions,
-  Lib_Utility_IsPanelAlarmActive_HasDisarmedTroubleButtons,
-  Lib_Utility_IsPanelAlarmActive_IgnoreSensorProblem,
   Lib_Utility_IsPanelAlarmActive_PanelStatuses,
   Lib_Utility_IsPanelAlarmActive_Returns,
   Lib_Utility_IsPluginOutdated_CurrentVersion,
@@ -1075,38 +1072,19 @@ export function isMaintenancePeriod(): Lib_Utility_IsMaintenancePeriod_Returns {
  * Lib - Utility - Is Panel Alarm Active.
  *
  * Determines whether the panel is actively alarming by checking the scraped
- * panel statuses, optionally treating sensor problems as active alarms.
+ * panel statuses for active siren alarms.
  *
- * @param {Lib_Utility_IsPanelAlarmActive_PanelStatuses}       panelStatuses       - Panel statuses.
- * @param {Lib_Utility_IsPanelAlarmActive_ArmActions}          armActions          - Arm actions.
- * @param {Lib_Utility_IsPanelAlarmActive_IgnoreSensorProblem} ignoreSensorProblem - Ignore sensor problem.
+ * @param {Lib_Utility_IsPanelAlarmActive_PanelStatuses} panelStatuses - Panel statuses.
  *
  * @returns {Lib_Utility_IsPanelAlarmActive_Returns}
  *
  * @since 3.5.11
  */
-export function isPanelAlarmActive(panelStatuses: Lib_Utility_IsPanelAlarmActive_PanelStatuses, armActions: Lib_Utility_IsPanelAlarmActive_ArmActions, ignoreSensorProblem: Lib_Utility_IsPanelAlarmActive_IgnoreSensorProblem): Lib_Utility_IsPanelAlarmActive_Returns {
-  const hasDisarmedTroubleButtons: Lib_Utility_IsPanelAlarmActive_HasDisarmedTroubleButtons = armActions.filter((armAction) => [
-    'disarm',
-    'arm-away',
-    'arm-stay',
-  ].includes(armAction)).length === 3;
-
+export function isPanelAlarmActive(panelStatuses: Lib_Utility_IsPanelAlarmActive_PanelStatuses): Lib_Utility_IsPanelAlarmActive_Returns {
   return (
     panelStatuses.includes('BURGLARY ALARM')
     || panelStatuses.includes('Carbon Monoxide Alarm')
     || panelStatuses.includes('FIRE ALARM')
-    || (
-      ignoreSensorProblem === false
-      && panelStatuses.includes('Sensor Problem')
-      && hasDisarmedTroubleButtons
-    )
-    || (
-      ignoreSensorProblem === false
-      && panelStatuses.includes('Sensor Problems')
-      && hasDisarmedTroubleButtons
-    )
-    || panelStatuses.includes('Uncleared Alarm')
     || panelStatuses.includes('WATER ALARM')
   );
 }

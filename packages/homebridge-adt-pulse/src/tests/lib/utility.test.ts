@@ -413,8 +413,30 @@ describe('device and collection helpers', () => {
         loadingText: 'Arming Stay',
       },
     ] as Parameters<typeof isUnknownOrbSecurityButtonCollection>[0];
+    const singleClearAlarm = [
+      {
+        ...createReadyButton('Clear Alarm', 'disarmed+with+alarm'),
+        loadingText: 'Disarming',
+      },
+    ] as Parameters<typeof isUnknownOrbSecurityButtonCollection>[0];
+    const threeButtonClearAlarm = [
+      {
+        ...createReadyButton('Clear Alarm', 'disarmed+with+alarm'),
+        loadingText: 'Disarming',
+      },
+      {
+        ...createReadyButton('Arm Away', 'disarmed+with+alarm'),
+        loadingText: 'Arming Away',
+      },
+      {
+        ...createReadyButton('Arm Stay', 'disarmed+with+alarm'),
+        loadingText: 'Arming Stay',
+      },
+    ] as Parameters<typeof isUnknownOrbSecurityButtonCollection>[0];
 
     expect(isUnknownOrbSecurityButtonCollection(known)).toBe(false);
+    expect(isUnknownOrbSecurityButtonCollection(singleClearAlarm)).toBe(false);
+    expect(isUnknownOrbSecurityButtonCollection(threeButtonClearAlarm)).toBe(false);
     expect(isUnknownOrbSecurityButtonCollection([
       createReadyButton('Unknown'),
     ] as Parameters<typeof isUnknownOrbSecurityButtonCollection>[0])).toBe(true);
@@ -472,27 +494,16 @@ describe('status and environment helpers', () => {
     'BURGLARY ALARM',
     'Carbon Monoxide Alarm',
     'FIRE ALARM',
-    'Uncleared Alarm',
     'WATER ALARM',
   ] as const)('treats %s as an active alarm', (status) => {
-    expect(isPanelAlarmActive(
-      [status],
-      [],
-      false,
-    )).toBe(true);
+    expect(isPanelAlarmActive([status])).toBe(true);
   });
 
-  it('only treats sensor problems as alarms with trouble buttons', () => {
-    const troubleActions: Parameters<typeof isPanelAlarmActive>[1] = [
-      'disarm',
-      'arm-away',
-      'arm-stay',
-    ];
-
-    expect(isPanelAlarmActive(['Sensor Problem'], troubleActions, false)).toBe(true);
-    expect(isPanelAlarmActive(['Sensor Problem'], troubleActions, true)).toBe(false);
-    expect(isPanelAlarmActive(['All Quiet'], troubleActions, false)).toBe(false);
-    expect(isPanelAlarmActive(['Sensor Problem'], ['disarm', 'arm-away'], false)).toBe(false);
+  it('does not treat sensor problems or uncleared alarms as active ringing alarms', () => {
+    expect(isPanelAlarmActive(['Sensor Problem'])).toBe(false);
+    expect(isPanelAlarmActive(['Sensor Problems'])).toBe(false);
+    expect(isPanelAlarmActive(['All Quiet'])).toBe(false);
+    expect(isPanelAlarmActive(['Uncleared Alarm'])).toBe(false);
   });
 
   it.each([

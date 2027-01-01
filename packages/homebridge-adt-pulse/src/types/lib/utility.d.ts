@@ -33,7 +33,6 @@ import type {
   AxiosResponseNodeJs,
   Shared_ApiResponseAction,
   Shared_ApiResponseFail,
-  Shared_ArmActions,
   Shared_DebugParserMarkup,
   Shared_DebugParserRawHtml,
   Shared_DoSubmitHandlers,
@@ -361,13 +360,7 @@ export type Lib_Utility_IsMaintenancePeriod_EndTime = DateTimeMaybeValid;
  */
 export type Lib_Utility_IsPanelAlarmActive_PanelStatuses = Shared_PanelStatus_PanelStatuses;
 
-export type Lib_Utility_IsPanelAlarmActive_ArmActions = Shared_ArmActions;
-
-export type Lib_Utility_IsPanelAlarmActive_IgnoreSensorProblem = boolean;
-
 export type Lib_Utility_IsPanelAlarmActive_Returns = boolean;
-
-export type Lib_Utility_IsPanelAlarmActive_HasDisarmedTroubleButtons = boolean;
 
 /**
  * Lib - Utility - Is Plugin Outdated.

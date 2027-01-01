@@ -128,7 +128,7 @@
       "options": {
         "title": "Advanced Options",
         "type": "array",
-        "description": "Customize the features of this plugin. Please note these advanced options will disable expected functionality. Only enable them if necessary.",
+        "description": "Customize the features of this plugin. Please note these advanced options will disable expected functionality. Only enable them if necessary. \"ignoreSensorProblemStatus\" is deprecated and has no effect; sensor trouble statuses no longer trigger HomeKit active alarms and remain reported via StatusFault and StatusTampered.",
         "items": {
           "type": "string",
           "enum": [
@@ -271,7 +271,7 @@
                 },
                 {
                   "value": "ignoreSensorProblemStatus",
-                  "name": "Ignore \"Sensor Problem\" Panel Status"
+                  "name": "Ignore \"Sensor Problem\" Panel Status (Deprecated — no effect)"
                 }
               ]
             }

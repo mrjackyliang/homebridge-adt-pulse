@@ -13,11 +13,11 @@ import type {
   Lib_Accessory_Runner_Activity,
   Lib_Accessory_Runner_Api,
   Lib_Accessory_Runner_Characteristic,
-  Lib_Accessory_Runner_Config,
+  Lib_Accessory_Runner_ClearStalePanelAlarmStatuses_RemainingStatuses,
+  Lib_Accessory_Runner_ClearStalePanelAlarmStatuses_Returns,
   Lib_Accessory_Runner_Constructor_Accessory,
   Lib_Accessory_Runner_Constructor_Api,
   Lib_Accessory_Runner_Constructor_Characteristic,
-  Lib_Accessory_Runner_Constructor_Config,
   Lib_Accessory_Runner_Constructor_Context,
   Lib_Accessory_Runner_Constructor_Firmware,
   Lib_Accessory_Runner_Constructor_Hardware,
@@ -75,6 +75,7 @@ import type {
   Lib_Accessory_Runner_ProcessPanelStatus_Id,
   Lib_Accessory_Runner_ProcessPanelStatus_IsAlarmActive,
   Lib_Accessory_Runner_ProcessPanelStatus_Name,
+  Lib_Accessory_Runner_ProcessPanelStatus_PanelStatusBeforeRequest,
   Lib_Accessory_Runner_ProcessPanelStatus_RequestRevision,
   Lib_Accessory_Runner_ProcessPanelStatus_ResponseMessage,
   Lib_Accessory_Runner_ProcessPanelStatus_Result,
@@ -88,6 +89,7 @@ import type {
   Lib_Accessory_Runner_ReconcilePanelStatusFailure_Returns,
   Lib_Accessory_Runner_ReconcilePanelStatusFailure_TargetCharacteristic,
   Lib_Accessory_Runner_ReconcilePanelStatusFailure_TargetValue,
+  Lib_Accessory_Runner_ReconcilePanelStatusFailure_WasDisarming,
   Lib_Accessory_Runner_Services,
   Lib_Accessory_Runner_SetPanelStatus_Arm,
   Lib_Accessory_Runner_SetPanelStatus_BackgroundErrorMessage,
@@ -105,11 +107,13 @@ import type {
   Lib_Accessory_Runner_SetPanelSwitchStatus_CondensedPanelStates,
   Lib_Accessory_Runner_SetPanelSwitchStatus_Context,
   Lib_Accessory_Runner_SetPanelSwitchStatus_HapStatus,
+  Lib_Accessory_Runner_SetPanelSwitchStatus_HasUnclearedAlarm,
   Lib_Accessory_Runner_SetPanelSwitchStatus_Id,
   Lib_Accessory_Runner_SetPanelSwitchStatus_IsAlarmActive,
   Lib_Accessory_Runner_SetPanelSwitchStatus_Name,
   Lib_Accessory_Runner_SetPanelSwitchStatus_On,
   Lib_Accessory_Runner_SetPanelSwitchStatus_PanelStates,
+  Lib_Accessory_Runner_SetPanelSwitchStatus_PanelStatusBeforeRequest,
   Lib_Accessory_Runner_SetPanelSwitchStatus_Result,
   Lib_Accessory_Runner_SetPanelSwitchStatus_Returns,
   Lib_Accessory_Runner_SetPanelSwitchStatus_Type,
@@ -182,18 +186,6 @@ export class Runner {
   readonly #characteristic: Lib_Accessory_Runner_Characteristic;
 
   /**
-   * Lib - Accessory - Config.
-   *
-   * Keeps the parsed plugin configuration available so behavior toggles like
-   * "ignoreSensorProblemStatus" can be honored at runtime.
-   *
-   * @private
-   *
-   * @since 1.0.0
-   */
-  readonly #config: Lib_Accessory_Runner_Config;
-
-  /**
    * Lib - Accessory - Instance.
    *
    * Holds the alarm panel backend used to send arm and disarm requests
@@ -261,7 +253,6 @@ export class Runner {
    *
    * @param {Lib_Accessory_Runner_Constructor_Accessory}      accessory      - Accessory.
    * @param {Lib_Accessory_Runner_Constructor_State}          state          - State.
-   * @param {Lib_Accessory_Runner_Constructor_Config}         config         - Config.
    * @param {Lib_Accessory_Runner_Constructor_Instance}       instance       - Instance.
    * @param {Lib_Accessory_Runner_Constructor_Service}        service        - Service.
    * @param {Lib_Accessory_Runner_Constructor_Characteristic} characteristic - Characteristic.
@@ -270,7 +261,7 @@ export class Runner {
    *
    * @since 1.0.0
    */
-  public constructor(accessory: Lib_Accessory_Runner_Constructor_Accessory, state: Lib_Accessory_Runner_Constructor_State, config: Lib_Accessory_Runner_Constructor_Config, instance: Lib_Accessory_Runner_Constructor_Instance, service: Lib_Accessory_Runner_Constructor_Service, characteristic: Lib_Accessory_Runner_Constructor_Characteristic, api: Lib_Accessory_Runner_Constructor_Api, log: Lib_Accessory_Runner_Constructor_Log) {
+  public constructor(accessory: Lib_Accessory_Runner_Constructor_Accessory, state: Lib_Accessory_Runner_Constructor_State, instance: Lib_Accessory_Runner_Constructor_Instance, service: Lib_Accessory_Runner_Constructor_Service, characteristic: Lib_Accessory_Runner_Constructor_Characteristic, api: Lib_Accessory_Runner_Constructor_Api, log: Lib_Accessory_Runner_Constructor_Log) {
     this.#accessory = accessory;
     this.#activity = {
       isBusy: false,
@@ -280,7 +271,6 @@ export class Runner {
     };
     this.#api = api;
     this.#characteristic = characteristic;
-    this.#config = config;
     this.#instance = instance;
     this.#log = log;
     this.#panelRequestRevision = 0;
@@ -839,6 +829,42 @@ export class Runner {
   }
 
   /**
+   * Lib - Accessory - Clear Stale Panel Alarm Statuses.
+   *
+   * Removes stale active or uncleared alarm statuses and pre-transition arm
+   * actions after ADT confirms a disarm so HomeKit does not re-trigger before
+   * the next sync poll arrives.
+   *
+   * @private
+   *
+   * @returns {Lib_Accessory_Runner_ClearStalePanelAlarmStatuses_Returns}
+   *
+   * @since 3.5.23
+   */
+  private clearStalePanelAlarmStatuses(): Lib_Accessory_Runner_ClearStalePanelAlarmStatuses_Returns {
+    if (this.#state['data']['panelStatus'] !== null) {
+      const remainingStatuses: Lib_Accessory_Runner_ClearStalePanelAlarmStatuses_RemainingStatuses = this.#state['data']['panelStatus']['panelStatuses'].filter((panelStatus) => [
+        'BURGLARY ALARM',
+        'Carbon Monoxide Alarm',
+        'FIRE ALARM',
+        'Uncleared Alarm',
+        'WATER ALARM',
+      ].includes(panelStatus) === false);
+
+      Reflect.set(
+        this.#state['data']['panelStatus'],
+        'panelStatuses',
+        (remainingStatuses.length > 0) ? remainingStatuses : ['All Quiet'],
+      );
+    }
+
+    this.#state['data'].armActions = [];
+    this.#state['data'].syncCode = null;
+
+    return;
+  }
+
+  /**
    * Lib - Accessory - Get Panel Characteristic Values.
    *
    * Converts a portal-confirmed arm value into the matching HomeKit current
@@ -942,11 +968,15 @@ export class Runner {
 
     // Find the state for "Security System Alarm Type" (optional characteristic).
     if (mode === 'alarmType') {
-      if (isPanelAlarmActive(
-        panelStatuses,
-        this.#state['data']['armActions'],
-        (this.#config !== null) ? this.#config['options'].includes('ignoreSensorProblemStatus') : false,
-      ) === true) {
+      if (this.#state['activity']['isPanelDisarming'] === true) {
+        return 0;
+      }
+
+      if (this.#activity['isBusy'] === true && this.#activity['setCurrentValue'] !== null) {
+        return (this.#activity['setCurrentValue'] === this.#characteristic.SecuritySystemCurrentState.ALARM_TRIGGERED) ? 1 : 0;
+      }
+
+      if (isPanelAlarmActive(panelStatuses) === true) {
         return 1;
       }
 
@@ -987,11 +1017,7 @@ export class Runner {
         return this.#activity['setCurrentValue'];
       }
 
-      case mode === 'current' && isPanelAlarmActive(
-        panelStatuses,
-        this.#state['data']['armActions'],
-        (this.#config !== null) ? this.#config['options'].includes('ignoreSensorProblemStatus') : false,
-      ): {
+      case mode === 'current' && isPanelAlarmActive(panelStatuses): {
         return this.#characteristic.SecuritySystemCurrentState.ALARM_TRIGGERED;
       }
 
@@ -1101,17 +1127,18 @@ export class Runner {
 
     const panelStatuses: Lib_Accessory_Runner_GetPanelSwitchStatus_PanelStatuses = this.#state['data']['panelStatus']['panelStatuses'];
 
+    // Guard against false-positive alarm ringing while a panel disarm is in flight.
+    if (this.#state['activity']['isPanelDisarming'] === true) {
+      return false;
+    }
+
     // If system is busy setting the state.
     if (this.#activity['isBusy'] === true && this.#activity['setValue'] !== null) {
       return this.#activity['setValue'];
     }
 
     // Only show as "On" if alarm is ringing.
-    return isPanelAlarmActive(
-      panelStatuses,
-      this.#state['data']['armActions'],
-      (this.#config !== null) ? this.#config['options'].includes('ignoreSensorProblemStatus') : false,
-    );
+    return isPanelAlarmActive(panelStatuses);
   }
 
   /**
@@ -1138,6 +1165,7 @@ export class Runner {
     const targetValue: Lib_Accessory_Runner_ProcessPanelStatus_TargetValue = this.#activity['setTargetValue'];
 
     if (targetValue === null) {
+      this.#state['activity'].isPanelDisarming = false;
       this.#activity = {
         isBusy: false,
         setCurrentValue: null,
@@ -1187,6 +1215,7 @@ export class Runner {
       return;
     }
 
+    const panelStatusBeforeRequest: Lib_Accessory_Runner_ProcessPanelStatus_PanelStatusBeforeRequest = this.#state['data']['panelStatus'];
     const result: Lib_Accessory_Runner_ProcessPanelStatus_Result = await this.#instance.setPanelStatus(armFrom, armTo, isAlarmActive);
     const confirmedArmValue: Lib_Accessory_Runner_ProcessPanelStatus_ConfirmedArmValue = (result['info'] !== undefined) ? result['info']['confirmedArmValue'] : undefined;
     let characteristicValues: Lib_Accessory_Runner_ProcessPanelStatus_CharacteristicValues = undefined;
@@ -1206,11 +1235,20 @@ export class Runner {
 
       Reflect.set(this.#activity, 'setCurrentValue', characteristicValues['current']);
 
-      if (this.#state['data']['panelStatus'] !== null) {
+      if (this.#state['data']['panelStatus'] !== null && this.#state['data']['panelStatus'] === panelStatusBeforeRequest) {
         Reflect.set(this.#state['data']['panelStatus'], 'panelStates', [
           characteristicValues['panelState'],
           ...this.#state['data']['panelStatus']['panelStates'].filter((panelState) => panelState === 'No Entry Delay'),
         ]);
+      }
+
+      if (
+        armTo === 'off'
+        && confirmedArmValue === 'off'
+        && result['success'] === true
+        && this.#state['data']['panelStatus'] === panelStatusBeforeRequest
+      ) {
+        this.clearStalePanelAlarmStatuses();
       }
 
       this.#services['Primary']!.getCharacteristic(this.#characteristic.SecuritySystemCurrentState)
@@ -1252,12 +1290,16 @@ export class Runner {
     this.#services['Primary']!.getCharacteristic(this.#characteristic.SecuritySystemTargetState)
       .updateValue(characteristicValues['target']);
 
+    this.#state['activity'].isPanelDisarming = false;
     this.#activity = {
       isBusy: false,
       setCurrentValue: null,
       setTargetValue: null,
       setValue: null,
     };
+
+    this.#services['Primary']!.getCharacteristic(this.#characteristic.SecuritySystemAlarmType)
+      .updateValue(this.getPanelStatus('alarmType'));
 
     return;
   }
@@ -1277,6 +1319,8 @@ export class Runner {
    * @since 3.5.8
    */
   private reconcilePanelStatusFailure(hapStatus: Lib_Accessory_Runner_ReconcilePanelStatusFailure_HapStatus): Lib_Accessory_Runner_ReconcilePanelStatusFailure_Returns {
+    const wasDisarming: Lib_Accessory_Runner_ReconcilePanelStatusFailure_WasDisarming = this.#state['activity']['isPanelDisarming'];
+
     try {
       const currentCharacteristic: Lib_Accessory_Runner_ReconcilePanelStatusFailure_CurrentCharacteristic = this.#services['Primary']!.getCharacteristic(this.#characteristic.SecuritySystemCurrentState);
       const targetCharacteristic: Lib_Accessory_Runner_ReconcilePanelStatusFailure_TargetCharacteristic = this.#services['Primary']!.getCharacteristic(this.#characteristic.SecuritySystemTargetState);
@@ -1300,12 +1344,19 @@ export class Runner {
 
       this.#log.error(`Failed to reconcile HomeKit panel characteristics after an ADT error: ${errorMessage}.`);
     } finally {
+      this.#state['activity'].isPanelDisarming = false;
       this.#activity = {
         isBusy: false,
         setCurrentValue: null,
         setTargetValue: null,
         setValue: null,
       };
+    }
+
+    if (wasDisarming === true) {
+      this.#state['data'].syncCode = null;
+      this.#services['Primary']!.getCharacteristic(this.#characteristic.SecuritySystemAlarmType)
+        .updateValue(this.getPanelStatus('alarmType'));
     }
 
     return;
@@ -1358,6 +1409,7 @@ export class Runner {
     if (this.#activity['isBusy'] === true) {
       if (this.#activity['setTargetValue'] !== arm) {
         this.#panelRequestRevision += 1;
+        this.#state['activity'].isPanelDisarming = (arm === this.#characteristic.SecuritySystemTargetState.DISARM);
 
         Reflect.set(this.#activity, 'setTargetValue', arm);
       }
@@ -1394,11 +1446,10 @@ export class Runner {
 
     const isAlarmActive: Lib_Accessory_Runner_SetPanelStatus_IsAlarmActive = isPanelAlarmActive(
       this.#state['data']['panelStatus']['panelStatuses'],
-      this.#state['data']['armActions'],
-      (this.#config !== null) ? this.#config['options'].includes('ignoreSensorProblemStatus') : false,
     );
 
     this.#panelRequestRevision += 1;
+    this.#state['activity'].isPanelDisarming = (arm === this.#characteristic.SecuritySystemTargetState.DISARM);
     this.#activity = {
       isBusy: true,
       setCurrentValue: condensedPanelStates['characteristicValue']['current'],
@@ -1484,8 +1535,10 @@ export class Runner {
     const condensedPanelStates: Lib_Accessory_Runner_SetPanelSwitchStatus_CondensedPanelStates = condensePanelStates(this.#characteristic, panelStates);
     const isAlarmActive: Lib_Accessory_Runner_SetPanelSwitchStatus_IsAlarmActive = isPanelAlarmActive(
       this.#state['data']['panelStatus']['panelStatuses'],
-      this.#state['data']['armActions'],
-      (this.#config !== null) ? this.#config['options'].includes('ignoreSensorProblemStatus') : false,
+    );
+    const hasUnclearedAlarm: Lib_Accessory_Runner_SetPanelSwitchStatus_HasUnclearedAlarm = (
+      this.#state['data']['panelStatus']['panelStatuses'].includes('Uncleared Alarm')
+      || this.#state['data']['armActions'].includes('clear-alarm')
     );
 
     // If panel status cannot be found or most likely "Status Unavailable".
@@ -1499,9 +1552,14 @@ export class Runner {
 
     if (
       this.#activity['isBusy'] === false // The system isn't busy setting a state.
-      && isAlarmActive === true // If system alarm is ringing.
+      && this.#state['activity']['isPanelDisarming'] === false // The security panel is not already disarming.
+      && (
+        isAlarmActive === true
+        || hasUnclearedAlarm === true
+      ) // If system alarm is ringing or needs clearing.
     ) {
       // Set accessory activity to "busy" before arming.
+      this.#state['activity'].isPanelDisarming = true;
       this.#activity = {
         isBusy: true,
         setCurrentValue: null,
@@ -1510,10 +1568,23 @@ export class Runner {
       };
 
       // Set the panel status.
+      const panelStatusBeforeRequest: Lib_Accessory_Runner_SetPanelSwitchStatus_PanelStatusBeforeRequest = this.#state['data']['panelStatus'];
+
       try {
         switch (on) {
           case false: {
-            result = await this.#instance.setPanelStatus(condensedPanelStates['armValue'], 'off', isAlarmActive);
+            result = await this.#instance.setPanelStatus(condensedPanelStates['armValue'], 'off', true);
+
+            if (result['success'] === true && this.#state['data']['panelStatus'] === panelStatusBeforeRequest) {
+              if (this.#state['data']['panelStatus'] !== null) {
+                Reflect.set(this.#state['data']['panelStatus'], 'panelStates', [
+                  'Disarmed',
+                  ...this.#state['data']['panelStatus']['panelStates'].filter((panelState) => panelState === 'No Entry Delay'),
+                ]);
+              }
+
+              this.clearStalePanelAlarmStatuses();
+            }
 
             break;
           }
@@ -1526,6 +1597,7 @@ export class Runner {
         }
       } finally {
         // Set accessory activity to "not busy" after arming.
+        this.#state['activity'].isPanelDisarming = false;
         this.#activity = {
           isBusy: false,
           setCurrentValue: null,
@@ -1545,6 +1617,7 @@ export class Runner {
 
       // If request was not successful.
       if (result['success'] === false) {
+        this.#state['data'].syncCode = null;
         hapStatus = new this.#api.hap.HapStatusError(this.#api.hap.HAPStatus.OPERATION_TIMED_OUT);
 
         this.#log.error(`Attempted to set panel switch status on ${chalk.underline(name)} (id: ${id}, uuid: ${uuid}) accessory but request was not successful.`);

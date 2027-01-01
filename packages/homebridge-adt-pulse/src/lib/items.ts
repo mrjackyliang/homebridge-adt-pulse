@@ -103,6 +103,26 @@ export const collectionOrbSecurityButtons: Lib_Items_CollectionOrbSecurityButton
     }],
   },
   {
+    description: 'System disarmed / Uncleared alarm (with arming buttons)',
+    buttons: [
+      {
+        buttonDisabled: false,
+        buttonText: 'Clear Alarm',
+        loadingText: 'Disarming',
+      },
+      {
+        buttonDisabled: false,
+        buttonText: 'Arm Away',
+        loadingText: 'Arming Away',
+      },
+      {
+        buttonDisabled: false,
+        buttonText: 'Arm Stay',
+        loadingText: 'Arming Stay',
+      },
+    ],
+  },
+  {
     description: 'System armed',
     buttons: [{
       buttonDisabled: false,

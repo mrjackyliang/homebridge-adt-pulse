@@ -7,7 +7,6 @@ import {
 } from 'vitest';
 
 import { Runner as ADTPulseAccessory } from '../../lib/accessory.js';
-import { platformConfig } from '../../lib/schema.js';
 
 import type { CharacteristicValue } from 'homebridge';
 import type {
@@ -19,7 +18,10 @@ import type {
   Lib_Accessory_Runner_Constructor_Service,
   Lib_Accessory_Runner_Constructor_State,
 } from '../../types/lib/accessory.d.ts';
-import type { Shared_Device_Type } from '../../types/shared.d.ts';
+import type {
+  Shared_ArmActions,
+  Shared_Device_Type,
+} from '../../types/shared.d.ts';
 import type {
   Constant_PortalPanelState,
   Constant_PortalPanelStatus,
@@ -137,10 +139,12 @@ type Tests_Lib_Accessory_CreateHarness_RecordFor_Returns = Tests_Lib_Accessory_C
 type Tests_Lib_Accessory_CreateHarness_Type = Shared_Device_Type;
 
 type Tests_Lib_Accessory_CreateHarness_Options = {
+  armActions?: Shared_ArmActions;
   icon?: Constant_PortalSensorStatusIcon;
   panelStates?: Constant_PortalPanelState[];
   panelStatuses?: Constant_PortalPanelStatus[];
   sensorStatuses?: Constant_PortalSensorStatusText[];
+  state?: Lib_Accessory_Runner_Constructor_State;
 };
 
 function createHarness(type: Tests_Lib_Accessory_CreateHarness_Type, options: Tests_Lib_Accessory_CreateHarness_Options = {}) {
@@ -197,15 +201,16 @@ function createHarness(type: Tests_Lib_Accessory_CreateHarness_Type, options: Te
     },
     getService: vi.fn(() => undefined),
   } as unknown as Lib_Accessory_Runner_Constructor_Accessory;
-  const state = {
+  const state = options.state ?? ({
     activity: {
       isAdtKeepingAlive: false,
       isAdtSyncChecking: false,
       isLoggingIn: false,
+      isPanelDisarming: false,
       isSyncing: false,
     },
     data: {
-      armActions: [],
+      armActions: options.armActions ?? [],
       gatewayInfo: null,
       panelInfo: null,
       panelStatus: {
@@ -240,7 +245,7 @@ function createHarness(type: Tests_Lib_Accessory_CreateHarness_Type, options: Te
       adtSyncCheck: 0,
     },
     reportedHashes: [],
-  } as unknown as Lib_Accessory_Runner_Constructor_State;
+  } as unknown as Lib_Accessory_Runner_Constructor_State);
   const instanceMethods = {
     setPanelStatus: vi.fn().mockImplementation((_armFrom, armTo) => Promise.resolve({
       info: {
@@ -260,18 +265,6 @@ function createHarness(type: Tests_Lib_Accessory_CreateHarness_Type, options: Te
   const handler = new ADTPulseAccessory(
     accessory,
     state,
-    platformConfig.parse({
-      fingerprint: 'fixture-fingerprint',
-      mode: 'normal',
-      name: 'ADT Pulse',
-      options: [],
-      password: 'fixture-password',
-      platform: 'ADTPulse',
-      sensors: [],
-      speed: 1,
-      subdomain: 'portal',
-      username: 'fixture-user',
-    }),
     instanceMethods as unknown as Lib_Accessory_Runner_Constructor_Instance,
     service as unknown as Lib_Accessory_Runner_Constructor_Service,
     characteristic as unknown as Lib_Accessory_Runner_Constructor_Characteristic,
@@ -967,5 +960,333 @@ describe('ADTPulseAccessory', () => {
     harness.handler.updater();
 
     expect(harness.loggerMethods.error).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    'Sensor Problem',
+    'Sensor Problems',
+  ] as const)('does not trigger an active alarm when disarmed with %s and trouble buttons', (problemStatus) => {
+    const panel = createHarness('panel', {
+      armActions: ['disarm', 'arm-away', 'arm-stay'],
+      panelStates: ['Disarmed'],
+      panelStatuses: [problemStatus],
+    });
+    const panelSwitch = createHarness('panelSwitch', {
+      state: panel.state,
+    });
+
+    panel.handler.updater();
+    panelSwitch.handler.updater();
+
+    expect(panel.recordFor(characteristic.SecuritySystemCurrentState).updateValue).toHaveBeenCalledWith(
+      characteristic.SecuritySystemCurrentState.DISARMED,
+    );
+    expect(panel.recordFor(characteristic.SecuritySystemAlarmType).updateValue).toHaveBeenCalledWith(0);
+    expect(panel.recordFor(characteristic.StatusFault).updateValue).toHaveBeenCalledWith(
+      characteristic.StatusFault.GENERAL_FAULT,
+    );
+    expect(panel.recordFor(characteristic.StatusTampered).updateValue).toHaveBeenCalledWith(
+      characteristic.StatusTampered.TAMPERED,
+    );
+    expect(panelSwitch.recordFor(characteristic.On).updateValue).toHaveBeenCalledWith(false);
+  });
+
+  it('does not trigger alarm ringing on a disarmed Uncleared Alarm while still allowing Clear Alarm', async () => {
+    const panel = createHarness('panel', {
+      armActions: ['clear-alarm'],
+      panelStates: ['Disarmed'],
+      panelStatuses: ['Uncleared Alarm'],
+    });
+    const panelSwitch = createHarness('panelSwitch', {
+      state: panel.state,
+    });
+
+    panel.handler.updater();
+    panelSwitch.handler.updater();
+
+    expect(panel.recordFor(characteristic.SecuritySystemCurrentState).updateValue).toHaveBeenCalledWith(
+      characteristic.SecuritySystemCurrentState.DISARMED,
+    );
+    expect(panel.recordFor(characteristic.SecuritySystemAlarmType).updateValue).toHaveBeenCalledWith(0);
+    expect(panel.recordFor(characteristic.StatusFault).updateValue).toHaveBeenCalledWith(
+      characteristic.StatusFault.GENERAL_FAULT,
+    );
+    expect(panelSwitch.recordFor(characteristic.On).updateValue).toHaveBeenCalledWith(false);
+
+    await panelSwitch.recordFor(characteristic.On).setter?.(false);
+
+    expect(panelSwitch.instanceMethods.setPanelStatus).toHaveBeenCalledWith('off', 'off', true);
+  });
+
+  it('clears stale alarm panelStatuses and armActions after disarming before the next sync poll', async () => {
+    vi.useFakeTimers();
+
+    const panel = createHarness('panel', {
+      armActions: ['disarm'],
+      panelStates: ['Armed Away'],
+      panelStatuses: ['BURGLARY ALARM'],
+    });
+    const panelSwitch = createHarness('panelSwitch', {
+      state: panel.state,
+    });
+
+    panel.handler.updater();
+    panelSwitch.handler.updater();
+
+    await expect(panel.recordFor(characteristic.SecuritySystemTargetState).setter?.(
+      characteristic.SecuritySystemTargetState.DISARM,
+    )).resolves.toBeUndefined();
+    await vi.advanceTimersByTimeAsync(0);
+
+    // Simulate an updater poll before the next syncCode refresh arrives.
+    panel.handler.updater();
+    panelSwitch.handler.updater();
+
+    expect(panel.state.data.panelStatus?.panelStates).toEqual(['Disarmed']);
+    expect(panel.state.data.panelStatus?.panelStatuses).toEqual(['All Quiet']);
+    expect(panel.state.data.armActions).toEqual([]);
+    expect(panel.recordFor(characteristic.SecuritySystemCurrentState).updateValue.mock.calls.at(-1)?.[0]).toBe(
+      characteristic.SecuritySystemCurrentState.DISARMED,
+    );
+    expect(panel.recordFor(characteristic.SecuritySystemAlarmType).updateValue.mock.calls.at(-1)?.[0]).toBe(0);
+    expect(panelSwitch.recordFor(characteristic.On).updateValue.mock.calls.at(-1)?.[0]).toBe(false);
+  });
+
+  it('keeps alarmType and Alarm Ringing off while a HomeKit panel disarm transition is in flight', async () => {
+    vi.useFakeTimers();
+
+    const panel = createHarness('panel', {
+      armActions: ['disarm'],
+      panelStates: ['Armed Away'],
+      panelStatuses: ['All Quiet'],
+    });
+    const panelSwitch = createHarness('panelSwitch', {
+      state: panel.state,
+    });
+
+    panel.instanceMethods.setPanelStatus.mockImplementationOnce(() => new Promise((resolve) => {
+      setTimeout(() => resolve({
+        info: {
+          confirmedArmValue: 'off',
+        },
+        success: true,
+      }), 5000);
+    }));
+    panel.handler.updater();
+    panelSwitch.handler.updater();
+
+    await expect(panel.recordFor(characteristic.SecuritySystemTargetState).setter?.(
+      characteristic.SecuritySystemTargetState.DISARM,
+    )).resolves.toBeUndefined();
+    await vi.advanceTimersByTimeAsync(0);
+
+    // Simulate a transitional portal poll arriving while disarm is still in flight.
+    panel.state.data.panelStatus = {
+      panelNotes: [],
+      panelStates: ['Armed Away'],
+      panelStatuses: ['BURGLARY ALARM'],
+      rawData: { node: 'Armed Away. BURGLARY ALARM.', unknownPieces: [] },
+    };
+
+    panel.handler.updater();
+    panelSwitch.handler.updater();
+
+    expect(panel.recordFor(characteristic.SecuritySystemCurrentState).updateValue.mock.calls.at(-1)?.[0]).toBe(
+      characteristic.SecuritySystemCurrentState.AWAY_ARM,
+    );
+    expect(panel.recordFor(characteristic.SecuritySystemAlarmType).updateValue.mock.calls.at(-1)?.[0]).toBe(0);
+    expect(panelSwitch.recordFor(characteristic.On).updateValue.mock.calls.at(-1)?.[0]).toBe(false);
+
+    await vi.advanceTimersByTimeAsync(5000);
+  });
+
+  it('clears stale alarm state after silencing an alarm via the panel switch', async () => {
+    const panelSwitch = createHarness('panelSwitch', {
+      armActions: ['disarm'],
+      panelStates: ['Armed Away'],
+      panelStatuses: ['BURGLARY ALARM'],
+    });
+
+    panelSwitch.handler.updater();
+    expect(panelSwitch.recordFor(characteristic.On).updateValue).toHaveBeenCalledWith(true);
+
+    await panelSwitch.recordFor(characteristic.On).setter?.(false);
+
+    panelSwitch.handler.updater();
+
+    expect(panelSwitch.state.data.panelStatus?.panelStates).toEqual(['Disarmed']);
+    expect(panelSwitch.state.data.panelStatus?.panelStatuses).toEqual(['All Quiet']);
+    expect(panelSwitch.state.data.armActions).toEqual([]);
+    expect(panelSwitch.recordFor(characteristic.On).updateValue.mock.calls.at(-1)?.[0]).toBe(false);
+  });
+
+  it('preserves non-alarm panel statuses when clearing stale alarms on disarm', async () => {
+    vi.useFakeTimers();
+
+    const panel = createHarness('panel', {
+      armActions: ['disarm'],
+      panelStates: ['Armed Away'],
+      panelStatuses: ['BURGLARY ALARM', 'Sensor Problem'],
+    });
+    const panelSwitch = createHarness('panelSwitch', {
+      state: panel.state,
+    });
+
+    panel.handler.updater();
+    panelSwitch.handler.updater();
+
+    await expect(panel.recordFor(characteristic.SecuritySystemTargetState).setter?.(
+      characteristic.SecuritySystemTargetState.DISARM,
+    )).resolves.toBeUndefined();
+    await vi.advanceTimersByTimeAsync(0);
+
+    panel.handler.updater();
+    panelSwitch.handler.updater();
+
+    expect(panel.state.data.panelStatus?.panelStates).toEqual(['Disarmed']);
+    expect(panel.state.data.panelStatus?.panelStatuses).toEqual(['Sensor Problem']);
+    expect(panel.state.data.armActions).toEqual([]);
+    expect(panel.recordFor(characteristic.SecuritySystemCurrentState).updateValue.mock.calls.at(-1)?.[0]).toBe(
+      characteristic.SecuritySystemCurrentState.DISARMED,
+    );
+    expect(panel.recordFor(characteristic.SecuritySystemAlarmType).updateValue.mock.calls.at(-1)?.[0]).toBe(0);
+    expect(panel.recordFor(characteristic.StatusFault).updateValue.mock.calls.at(-1)?.[0]).toBe(
+      characteristic.StatusFault.GENERAL_FAULT,
+    );
+    expect(panel.recordFor(characteristic.StatusTampered).updateValue.mock.calls.at(-1)?.[0]).toBe(
+      characteristic.StatusTampered.TAMPERED,
+    );
+    expect(panelSwitch.recordFor(characteristic.On).updateValue.mock.calls.at(-1)?.[0]).toBe(false);
+  });
+
+  it('does not wipe active alarms on successful or failed arming requests', async () => {
+    vi.useFakeTimers();
+
+    const successfulArm = createHarness('panel', {
+      armActions: ['disarm'],
+      panelStates: ['Disarmed'],
+      panelStatuses: ['BURGLARY ALARM'],
+    });
+    successfulArm.state.data.syncCode = '2-0-0';
+    successfulArm.handler.updater();
+
+    await expect(successfulArm.recordFor(characteristic.SecuritySystemTargetState).setter?.(
+      characteristic.SecuritySystemTargetState.AWAY_ARM,
+    )).resolves.toBeUndefined();
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(successfulArm.state.data.panelStatus?.panelStatuses).toEqual(['BURGLARY ALARM']);
+    expect(successfulArm.state.data.syncCode).toBe('2-0-0');
+
+    const failedArm = createHarness('panel', {
+      armActions: ['disarm'],
+      panelStates: ['Disarmed'],
+      panelStatuses: ['BURGLARY ALARM'],
+    });
+    failedArm.state.data.syncCode = '3-0-0';
+    failedArm.instanceMethods.setPanelStatus.mockResolvedValueOnce({
+      info: {
+        confirmedArmValue: 'off',
+        message: 'ADT rejected arming',
+      },
+      success: false,
+    });
+    failedArm.handler.updater();
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+
+    await expect(failedArm.recordFor(characteristic.SecuritySystemTargetState).setter?.(
+      characteristic.SecuritySystemTargetState.AWAY_ARM,
+    )).resolves.toBeUndefined();
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(failedArm.state.data.panelStatus?.panelStatuses).toEqual(['BURGLARY ALARM']);
+    expect(failedArm.state.data.syncCode).toBe('3-0-0');
+
+    consoleError.mockRestore();
+  });
+
+  it('does not wipe a newer active alarm polled mid-flight during disarm and invalidates syncCode on optimistic clear', async () => {
+    vi.useFakeTimers();
+
+    // Case 1: No newer poll arrives -> optimistic clear runs and invalidates syncCode.
+    const cleanDisarm = createHarness('panel', {
+      armActions: ['disarm'],
+      panelStates: ['Armed Away'],
+      panelStatuses: ['BURGLARY ALARM'],
+    });
+    cleanDisarm.state.data.syncCode = '2-0-0';
+    cleanDisarm.handler.updater();
+
+    await expect(cleanDisarm.recordFor(characteristic.SecuritySystemTargetState).setter?.(
+      characteristic.SecuritySystemTargetState.DISARM,
+    )).resolves.toBeUndefined();
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(cleanDisarm.state.data.panelStatus?.panelStatuses).toEqual(['All Quiet']);
+    expect(cleanDisarm.state.data.syncCode).toBeNull();
+
+    // Case 2: Newer poll replaces panelStatus mid-flight with a fresh FIRE ALARM -> must NOT be wiped.
+    const racedDisarm = createHarness('panel', {
+      armActions: ['disarm'],
+      panelStates: ['Armed Away'],
+      panelStatuses: ['BURGLARY ALARM'],
+    });
+    racedDisarm.state.data.syncCode = '4-0-0';
+    racedDisarm.instanceMethods.setPanelStatus.mockImplementationOnce(() => new Promise((resolve) => {
+      setTimeout(() => resolve({
+        info: {
+          confirmedArmValue: 'off',
+        },
+        success: true,
+      }), 1000);
+    }));
+    racedDisarm.handler.updater();
+
+    await expect(racedDisarm.recordFor(characteristic.SecuritySystemTargetState).setter?.(
+      characteristic.SecuritySystemTargetState.DISARM,
+    )).resolves.toBeUndefined();
+    await vi.advanceTimersByTimeAsync(0);
+
+    // A newer sync poll replaces panelStatus while disarm is in flight.
+    racedDisarm.state.data.panelStatus = {
+      panelNotes: [],
+      panelStates: ['Disarmed'],
+      panelStatuses: ['FIRE ALARM'],
+      rawData: { node: 'Disarmed. FIRE ALARM.', unknownPieces: [] },
+    };
+
+    await vi.advanceTimersByTimeAsync(1000);
+
+    expect(racedDisarm.state.data.panelStatus?.panelStatuses).toEqual(['FIRE ALARM']);
+    expect(racedDisarm.recordFor(characteristic.SecuritySystemAlarmType).updateValue.mock.calls.at(-1)?.[0]).toBe(1);
+  });
+
+  it('restores SecuritySystemAlarmType and invalidates syncCode when a disarm fails', async () => {
+    vi.useFakeTimers();
+
+    const panel = createHarness('panel', {
+      armActions: ['disarm'],
+      panelStates: ['Armed Away'],
+      panelStatuses: ['BURGLARY ALARM'],
+    });
+    panel.state.data.syncCode = '5-0-0';
+    panel.instanceMethods.setPanelStatus.mockResolvedValueOnce({
+      info: {
+        message: 'ADT disarm timed out',
+      },
+      success: false,
+    });
+    panel.handler.updater();
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+
+    await expect(panel.recordFor(characteristic.SecuritySystemTargetState).setter?.(
+      characteristic.SecuritySystemTargetState.DISARM,
+    )).resolves.toBeUndefined();
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(panel.state.data.syncCode).toBeNull();
+    expect(panel.recordFor(characteristic.SecuritySystemAlarmType).updateValue.mock.calls.at(-1)?.[0]).toBe(1);
+
+    consoleError.mockRestore();
   });
 });

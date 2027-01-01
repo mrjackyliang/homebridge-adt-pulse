@@ -140,7 +140,7 @@ export type Shared_CachedState_SensorStatus = Shared_SensorStatus;
 
 export type Shared_CachedState_SensorsStatus = Shared_CachedState_SensorStatus[];
 
-export type Shared_CachedState_SyncCode = Constant_PortalSyncCode;
+export type Shared_CachedState_SyncCode = Constant_PortalSyncCode | null;
 
 export type Shared_CachedState = {
   armActions: Shared_CachedState_ArmActions;

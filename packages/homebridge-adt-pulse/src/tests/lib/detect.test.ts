@@ -293,6 +293,63 @@ describe('detect', () => {
     expect(detectorMocks.sendDetectReport).not.toHaveBeenCalled();
   });
 
+  it('does not trigger a parser anomaly for the 3-button Clear Alarm collection', async () => {
+    await expect(detectGlobalDebugParser({
+      method: 'getOrbSecurityButtons',
+      rawHtml: '<html></html>',
+      response: [
+        {
+          buttonDisabled: false,
+          buttonId: 'security_button_0',
+          buttonIndex: 0,
+          buttonText: 'Clear Alarm',
+          loadingText: 'Disarming',
+          relativeUrl: 'quickcontrol/armDisarm.jsp',
+          urlParams: {
+            arm: 'off',
+            armState: 'disarmed+with+alarm',
+            href: 'rest/adt/ui/client/security/setArmState',
+            sat: 'fixture-sat',
+          },
+        },
+        {
+          buttonDisabled: false,
+          buttonId: 'security_button_1',
+          buttonIndex: 1,
+          buttonText: 'Arm Away',
+          loadingText: 'Arming Away',
+          relativeUrl: 'quickcontrol/armDisarm.jsp',
+          urlParams: {
+            arm: 'away',
+            armState: 'disarmed+with+alarm',
+            href: 'rest/adt/ui/client/security/setArmState',
+            sat: 'fixture-sat',
+          },
+        },
+        {
+          buttonDisabled: false,
+          buttonId: 'security_button_2',
+          buttonIndex: 2,
+          buttonText: 'Arm Stay',
+          loadingText: 'Arming Stay',
+          relativeUrl: 'quickcontrol/armDisarm.jsp',
+          urlParams: {
+            arm: 'stay',
+            armState: 'disarmed+with+alarm',
+            href: 'rest/adt/ui/client/security/setArmState',
+            sat: 'fixture-sat',
+          },
+        },
+      ],
+    } as unknown as Parameters<typeof detectGlobalDebugParser>[0], {
+      hasArmingForm: false,
+      hasSensorsList: false,
+      hasStatusUnavailable: false,
+    }, null, false)).resolves.toBe(false);
+
+    expect(detectorMocks.sendDetectReport).not.toHaveBeenCalled();
+  });
+
   it('retries later when report delivery fails', async () => {
     detectorMocks.sendDetectReport.mockRejectedValueOnce(new Error('report endpoint unavailable'));
 

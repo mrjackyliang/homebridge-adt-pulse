@@ -15,6 +15,7 @@ import type {
 } from '../constant.d.ts';
 import type {
   Shared_AlarmPanel,
+  Shared_CachedState_PanelStatus,
   Shared_Device,
   Shared_Device_Firmware,
   Shared_Device_Hardware,
@@ -34,10 +35,7 @@ import type {
   Shared_SensorStatus_Icon,
   Shared_SensorStatus_Statuses,
 } from '../shared.d.ts';
-import type {
-  Lib_Platform_Runner_Config,
-  Lib_Platform_Runner_State,
-} from './platform.d.ts';
+import type { Lib_Platform_Runner_State } from './platform.d.ts';
 
 /**
  * Lib - Accessory - Accessory.
@@ -81,11 +79,13 @@ export type Lib_Accessory_Runner_Api = API;
 export type Lib_Accessory_Runner_Characteristic = typeof Characteristic;
 
 /**
- * Lib - Accessory - Config.
+ * Lib - Accessory - Clear Stale Panel Alarm Statuses.
  *
- * @since 1.0.0
+ * @since 3.5.23
  */
-export type Lib_Accessory_Runner_Config = Lib_Platform_Runner_Config;
+export type Lib_Accessory_Runner_ClearStalePanelAlarmStatuses_Returns = void;
+
+export type Lib_Accessory_Runner_ClearStalePanelAlarmStatuses_RemainingStatuses = Shared_PanelStatus_PanelStatuses;
 
 /**
  * Lib - Accessory - Constructor.
@@ -95,8 +95,6 @@ export type Lib_Accessory_Runner_Config = Lib_Platform_Runner_Config;
 export type Lib_Accessory_Runner_Constructor_Accessory = PlatformAccessory<Shared_Device>;
 
 export type Lib_Accessory_Runner_Constructor_State = Lib_Platform_Runner_State;
-
-export type Lib_Accessory_Runner_Constructor_Config = Lib_Platform_Runner_Config;
 
 export type Lib_Accessory_Runner_Constructor_Instance = Shared_AlarmPanel;
 
@@ -268,6 +266,8 @@ export type Lib_Accessory_Runner_ProcessPanelStatus_ArmTo = Constant_PortalPanel
 
 export type Lib_Accessory_Runner_ProcessPanelStatus_HapStatus = HapStatusError | undefined;
 
+export type Lib_Accessory_Runner_ProcessPanelStatus_PanelStatusBeforeRequest = Shared_CachedState_PanelStatus;
+
 export type Lib_Accessory_Runner_ProcessPanelStatus_Result_Fail_Success = false;
 
 export type Lib_Accessory_Runner_ProcessPanelStatus_Result_Fail_Info_ConfirmedArmValue = Constant_PortalPanelArmValue;
@@ -328,6 +328,8 @@ export type Lib_Accessory_Runner_ProcessPanelStatus_ResponseMessage = string;
 export type Lib_Accessory_Runner_ReconcilePanelStatusFailure_HapStatus = HapStatusError;
 
 export type Lib_Accessory_Runner_ReconcilePanelStatusFailure_Returns = void;
+
+export type Lib_Accessory_Runner_ReconcilePanelStatusFailure_WasDisarming = boolean;
 
 export type Lib_Accessory_Runner_ReconcilePanelStatusFailure_CurrentCharacteristic = Characteristic;
 
@@ -446,6 +448,10 @@ export type Lib_Accessory_Runner_SetPanelSwitchStatus_CondensedPanelStates = {
 } | undefined;
 
 export type Lib_Accessory_Runner_SetPanelSwitchStatus_IsAlarmActive = boolean;
+
+export type Lib_Accessory_Runner_SetPanelSwitchStatus_HasUnclearedAlarm = boolean;
+
+export type Lib_Accessory_Runner_SetPanelSwitchStatus_PanelStatusBeforeRequest = Shared_CachedState_PanelStatus;
 
 /**
  * Lib - Accessory - State.

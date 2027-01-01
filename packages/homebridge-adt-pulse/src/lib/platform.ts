@@ -327,6 +327,7 @@ export class Runner implements Lib_Platform_Runner_Plugin {
         isAdtKeepingAlive: false,
         isAdtSyncChecking: false,
         isLoggingIn: false,
+        isPanelDisarming: false,
         isSyncing: false,
       },
       data: {
@@ -561,7 +562,6 @@ export class Runner implements Lib_Platform_Runner_Plugin {
       Reflect.set(this.#handlers, device['id'], new ADTPulseAccessory(
         typedAccessory,
         this.#state,
-        this.#config,
         this.#instance,
         this.#service,
         this.#characteristic,
@@ -631,7 +631,6 @@ export class Runner implements Lib_Platform_Runner_Plugin {
       Reflect.set(this.#handlers, device['id'], new ADTPulseAccessory(
         value,
         this.#state,
-        this.#config,
         this.#instance,
         this.#service,
         this.#characteristic,
@@ -1108,12 +1107,14 @@ export class Runner implements Lib_Platform_Runner_Plugin {
         this.#state['data'].sensorsStatus = sensorsStatus;
       }
 
-      // Cache arm actions.
+      // Cache arm actions, clearing stale buttons when the request fails.
       if (requests[5]['success'] === true) {
         const armActions: Lib_Platform_Runner_FetchUpdatedInformation_ArmActions = requests[5]['info'];
 
         // Set arm actions into memory.
         this.#state['data'].armActions = armActions;
+      } else {
+        this.#state['data'].armActions = [];
       }
 
       // Check if device statuses have changed.

@@ -1,7 +1,7 @@
 ---
 id: advanced-options
 title: Advanced Options
-description: Disable the Alarm Ringing switch or ignore Sensor Problem statuses through the options array in your platform configuration, with caveats for each toggle.
+description: Disable the Alarm Ringing switch through the options array in your platform configuration, and see deprecation details for ignoreSensorProblemStatus.
 sidebar_position: 3
 keywords:
   - homebridge adt pulse
@@ -28,10 +28,10 @@ These options remove functionality on purpose, so it is recommended to exercise 
 
 The `options` field is an array of strings. Each string you include enables one advanced option.
 
-| Value                       | Behavior                                                                                                                                                                                                                                                             |
-|-----------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `disableAlarmRingingSwitch` | Disables the <Terminology title="Turn it off to silence a ringing alarm" to="/docs/reference/terminology#accessories-and-arming">"Alarm Ringing" switch</Terminology> that the plugin exposes.                                                                       |
-| `ignoreSensorProblemStatus` | Stops "Sensor Problem" and "Sensor Problems" <Terminology title="The Home tile you use to arm and disarm" to="/docs/reference/terminology#accessories-and-arming">panel</Terminology> statuses from counting as an active alarm. Fault and tamper still report them. |
+| Value                       | Behavior                                                                                                                                                                                                                                                                                                                                                               |
+|-----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `disableAlarmRingingSwitch` | Disables the <Terminology title="Turn it off to silence a ringing alarm" to="/docs/reference/terminology#accessories-and-arming">"Alarm Ringing" switch</Terminology> that the plugin exposes.                                                                                                                                                                         |
+| `ignoreSensorProblemStatus` | **Deprecated (no effect).** Still accepted for backwards compatibility. "Sensor Problem" and "Sensor Problems" <Terminology title="The Home tile you use to arm and disarm" to="/docs/reference/terminology#accessories-and-arming">panel</Terminology> statuses no longer trigger HomeKit active alarms; they remain reported via `StatusFault` and `StatusTampered`. |
 
 By default, the array is empty, and every behavior stays enabled.
 
@@ -57,46 +57,11 @@ Enabling this option prevents you from being able to silence a ringing alarm whe
 }
 ```
 
-## Ignore Sensor Problem Statuses
+## Ignore Sensor Problem Statuses (Deprecated)
 
-Include the `"ignoreSensorProblemStatus"` value in the `options` array to ignore "Sensor Problem" statuses.
+The `"ignoreSensorProblemStatus"` value is deprecated and has no effect. It remains accepted in `options` so existing configurations stay valid.
 
-:::warning
-Enabling this option prevents you from being able to silence a ringing alarm triggered by a "Sensor Problem" or "Sensor Problems" status.
-:::
-
-```json title="config.json"
-{
-  "platforms": [
-    {
-      "platform": "ADTPulse",
-      "name": "ADT Pulse",
-      "options": [
-        "ignoreSensorProblemStatus"
-      ]
-    }
-  ]
-}
-```
-
-## Combining Options
-
-You can enable both options at once by listing each value in the `options` array.
-
-```json title="config.json"
-{
-  "platforms": [
-    {
-      "platform": "ADTPulse",
-      "name": "ADT Pulse",
-      "options": [
-        "disableAlarmRingingSwitch",
-        "ignoreSensorProblemStatus"
-      ]
-    }
-  ]
-}
-```
+"Sensor Problem" and "Sensor Problems" <Terminology title="The Home tile you use to arm and disarm" to="/docs/reference/terminology#accessories-and-arming">panel</Terminology> statuses no longer trigger HomeKit active alarms; they remain reported via `StatusFault` and `StatusTampered`. You can safely remove `"ignoreSensorProblemStatus"` from your `options` array to avoid the startup warning.
 
 ## Startup Warning
 

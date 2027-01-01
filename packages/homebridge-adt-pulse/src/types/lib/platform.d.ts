@@ -345,12 +345,15 @@ export type Lib_Platform_Runner_State_Activity_IsAdtSyncChecking = boolean;
 
 export type Lib_Platform_Runner_State_Activity_IsLoggingIn = boolean;
 
+export type Lib_Platform_Runner_State_Activity_IsPanelDisarming = boolean;
+
 export type Lib_Platform_Runner_State_Activity_IsSyncing = boolean;
 
 export type Lib_Platform_Runner_State_Activity = {
   isAdtKeepingAlive: Lib_Platform_Runner_State_Activity_IsAdtKeepingAlive;
   isAdtSyncChecking: Lib_Platform_Runner_State_Activity_IsAdtSyncChecking;
   isLoggingIn: Lib_Platform_Runner_State_Activity_IsLoggingIn;
+  isPanelDisarming: Lib_Platform_Runner_State_Activity_IsPanelDisarming;
   isSyncing: Lib_Platform_Runner_State_Activity_IsSyncing;
 };
 

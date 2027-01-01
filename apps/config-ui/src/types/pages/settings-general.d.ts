@@ -24,6 +24,8 @@ export type Pages_SettingsGeneral_SettingsGeneral_Props = {
 
 export type Pages_SettingsGeneral_SettingsGeneral_Returns = React.JSX.Element;
 
+export type Pages_SettingsGeneral_SettingsGeneral_HasDeprecatedIgnoreSensorProblem = boolean;
+
 export type Pages_SettingsGeneral_SettingsGeneral_OptionsCheckbox_Id = string;
 
 export type Pages_SettingsGeneral_SettingsGeneral_OptionsCheckbox_Label = string;

@@ -1243,4 +1243,80 @@ describe('ADTPulsePlatform', () => {
     nowSpy.mockRestore();
     launched.setIntervalSpy.mockRestore();
   });
+
+  it('updates panelStatus and clears stale armActions when getArmActions fails', async () => {
+    const failedResponse = { info: { message: 'summary failed' }, success: false };
+    const getPanelStatus = vi.fn()
+      .mockResolvedValueOnce({
+        info: {
+          panelNotes: [],
+          panelStates: ['Armed Away'],
+          panelStatuses: ['Sensor Problem'],
+          rawData: { node: 'Armed Away. Sensor Problem.', unknownPieces: [] },
+        },
+        success: true,
+      })
+      .mockResolvedValueOnce({
+        info: {
+          panelNotes: [],
+          panelStates: ['Disarmed'],
+          panelStatuses: ['All Quiet'],
+          rawData: { node: 'Disarmed. All Quiet.', unknownPieces: [] },
+        },
+        success: true,
+      })
+      .mockResolvedValueOnce(failedResponse);
+    const getArmActions = vi.fn()
+      .mockResolvedValueOnce({ info: ['disarm'], success: true })
+      .mockResolvedValueOnce(failedResponse)
+      .mockResolvedValueOnce({ info: ['disarm', 'arm-away', 'arm-stay'], success: true });
+    const performSyncCheck = vi.fn()
+      .mockResolvedValueOnce({ info: { syncCode: '2-0-0' }, success: true })
+      .mockResolvedValueOnce({ info: { syncCode: '3-0-0' }, success: true })
+      .mockResolvedValueOnce({ info: { syncCode: '4-0-0' }, success: true });
+    const portalClient = createPortalClient({
+      getArmActions,
+      getPanelStatus,
+      performSyncCheck,
+    });
+    let now = 4_000;
+    const nowSpy = vi.spyOn(Date, 'now').mockImplementation(() => now);
+    const launched = await launchPlatform(createNormalConfig(), portalClient);
+    const synchronize = launched.intervalCallbacks[0]!;
+
+    // First sync: both succeed -> seeds Armed Away + ['disarm'].
+    await synchronize();
+    await vi.waitFor(() => expect(accessoryMocks.constructor).toHaveBeenCalled());
+
+    const sharedState = accessoryMocks.constructor.mock.calls[0]?.[1] as {
+      data: {
+        armActions: string[];
+        panelStatus: { panelStates: string[]; panelStatuses: string[] } | null;
+      };
+    };
+
+    expect(sharedState.data.panelStatus?.panelStates).toEqual(['Armed Away']);
+    expect(sharedState.data.armActions).toEqual(['disarm']);
+
+    // Second sync: panelStatus succeeds, armActions fails -> panelStatus still updates and stale armActions is cleared.
+    now += 4_000;
+    await synchronize();
+    await vi.waitFor(() => expect(getArmActions).toHaveBeenCalledTimes(2));
+    await vi.waitFor(() => expect(accessoryMocks.updater).toHaveBeenCalledTimes(6));
+
+    expect(sharedState.data.panelStatus?.panelStates).toEqual(['Disarmed']);
+    expect(sharedState.data.armActions).toEqual([]);
+
+    // Third sync: panelStatus fails, armActions succeeds -> panelStatus stays Disarmed and armActions updates.
+    now += 4_000;
+    await synchronize();
+    await vi.waitFor(() => expect(getArmActions).toHaveBeenCalledTimes(3));
+    await vi.waitFor(() => expect(accessoryMocks.updater).toHaveBeenCalledTimes(9));
+
+    expect(sharedState.data.panelStatus?.panelStates).toEqual(['Disarmed']);
+    expect(sharedState.data.armActions).toEqual(['disarm', 'arm-away', 'arm-stay']);
+
+    nowSpy.mockRestore();
+    launched.setIntervalSpy.mockRestore();
+  });
 });
