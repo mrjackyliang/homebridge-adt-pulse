@@ -1,5 +1,11 @@
 # homebridge-adt-pulse
 
+## 3.5.22 - 2027-01-01
+
+### UPDATED
+- Markdown table alignment in VISION.md and the documentation privacy page.
+- Nova 0.71.1 and Docusaurus Preset Nova 0.71.1.
+
 ## 3.5.21 - 2026-12-31
 
 ### UPDATED

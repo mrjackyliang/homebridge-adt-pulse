@@ -56,13 +56,13 @@ homebridge-adt-pulse is a verified Homebridge plugin that drives the ADT Pulse W
 
 ### Differentiators
 
-| This project                                                                            | Alternatives                                                                                          |
-|-----------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------|
-| Controls the panel and reads sensors from the Home app via the HAP protocol             | No official ADT Pulse API or HomeKit integration exists                                               |
-| Setup wizard retrieves the 2FA device fingerprint for you                               | External fingerprint-extraction tools operated by hand                                                |
-| Explicitly declared sensors keep accessories stable through portal irregularities       | Automatic sensor detection, which can silently remove every sensor when the portal misreports devices |
-| Emulates a real browser session, including fabricated Dynatrace instrumentation headers | Naive scripted requests get flagged as automated clients                                              |
-| Debug mode activates only when Homebridge debug mode is on                              | A separate plugin debug flag that has to be paired with Homebridge logs by hand                       |
+| This project                                                                                                                                                | Alternatives                                                                                          |
+|-------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------|
+| Controls the panel and reads sensors from the Home app via the HAP protocol                                                                                 | No official ADT Pulse API or HomeKit integration exists                                               |
+| Setup wizard retrieves the 2FA device fingerprint for you                                                                                                   | External fingerprint-extraction tools operated by hand                                                |
+| Explicitly declared sensors keep accessories stable through portal irregularities                                                                           | Automatic sensor detection, which can silently remove every sensor when the portal misreports devices |
+| Emulates a real browser session, including fabricated Dynatrace instrumentation headers                                                                     | Naive scripted requests get flagged as automated clients                                              |
+| Debug mode activates only when Homebridge debug mode is on                                                                                                  | A separate plugin debug flag that has to be paired with Homebridge logs by hand                       |
 | Undocumented portal states are auto-reported (known sensitive fields redacted; parser-anomaly reports may include unfiltered portal HTML; no user tracking) | Waiting for users to notice breakage and file GitHub issues                                           |
 
 ## Risks and Future
@@ -109,28 +109,28 @@ homebridge-adt-pulse brings your ADT Pulse security system into the Apple Home a
 
 ## Glossary
 
-| Term                  | Definition                                                                                                                                                       |
-|-----------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ADT Pulse             | The ADT home security service this plugin integrates with.                                                                                                       |
-| Portal                | The ADT Pulse Web Portal (powered by Icontrol One), the plugin's only data source. The `subdomain` setting selects `portal` (US) or `portal-ca` (Canada).        |
-| HAP                   | HomeKit Accessory Protocol, the protocol the Home app speaks. Homebridge exposes this plugin's accessories over it.                                              |
-| Homebridge            | The Node.js server that hosts this plugin; supported versions are declared by the package `engines` field.                                                       |
-| Platform              | The Homebridge plugin type this project registers: `ADTPulse`, implemented by the platform class in `packages/homebridge-adt-pulse/src/lib/platform.ts`.         |
-| Gateway               | The ADT Pulse gateway device; exposed by default alongside the panel and switch.                                                                                 |
-| Security panel        | The alarm panel accessory; supports Arm Away, Arm Stay, Arm Night, and Disarm.                                                                                   |
-| Alarm Ringing switch  | The `panelSwitch` accessory used to silence a ringing alarm while the system is in "Disarmed" mode.                                                              |
-| Sensor                | A portal device declared explicitly in config via `name`, `adtName`, `adtZone`, and `adtType`. Zones 1 through 99 are supported.                                 |
-| Condensed sensor type | An `adtType` slug from the `platformConfig` schema: `co`, `doorWindow`, `fire`, `flood`, `glass`, `heat`, `motion`, `shock`, `temperature`.                      |
-| Fingerprint           | The base64 device fingerprint the portal requires for 2-factor logins. Retrieved by the setup wizard; components can be fabricated by `src/lib/fake.ts`.         |
-| MFA / Trusted device  | The portal's 2-factor flow: request an SMS or email one-time passcode, validate it, and register a trusted device (`src/lib/auth.ts`).                           |
-| Sync check            | The periodic portal signal that reports whether device state changed. Dispatched on the platform's interval, scaled by the `speed` setting.                      |
-| Keep-alive            | The periodic portal signal that keeps the logged-in session from expiring.                                                                                       |
-| Orb                   | The portal summary page's status area. The plugin scrapes its security buttons (arm/disarm) and sensor rows (`getOrbSecurityButtons`, `textOrbSensorZone`).      |
-| Do submit handler     | A portal JavaScript handler scraped from the summary page; carries the relative URLs, arm states, and `sat` token needed to issue arm/disarm commands.           |
-| sat                   | A session token the portal embeds in request URLs and scraped handlers; portal commands must include it (`paramSat`, `objectKeySat` in `src/lib/regex.ts`).      |
-| Force arm             | The plugin's automatic bypass of open or active sensors when arming, required because the HAP protocol cannot prompt the user (`forceArmHandler`).               |
+| Term                  | Definition                                                                                                                                                                                                                                                     |
+|-----------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ADT Pulse             | The ADT home security service this plugin integrates with.                                                                                                                                                                                                     |
+| Portal                | The ADT Pulse Web Portal (powered by Icontrol One), the plugin's only data source. The `subdomain` setting selects `portal` (US) or `portal-ca` (Canada).                                                                                                      |
+| HAP                   | HomeKit Accessory Protocol, the protocol the Home app speaks. Homebridge exposes this plugin's accessories over it.                                                                                                                                            |
+| Homebridge            | The Node.js server that hosts this plugin; supported versions are declared by the package `engines` field.                                                                                                                                                     |
+| Platform              | The Homebridge plugin type this project registers: `ADTPulse`, implemented by the platform class in `packages/homebridge-adt-pulse/src/lib/platform.ts`.                                                                                                       |
+| Gateway               | The ADT Pulse gateway device; exposed by default alongside the panel and switch.                                                                                                                                                                               |
+| Security panel        | The alarm panel accessory; supports Arm Away, Arm Stay, Arm Night, and Disarm.                                                                                                                                                                                 |
+| Alarm Ringing switch  | The `panelSwitch` accessory used to silence a ringing alarm while the system is in "Disarmed" mode.                                                                                                                                                            |
+| Sensor                | A portal device declared explicitly in config via `name`, `adtName`, `adtZone`, and `adtType`. Zones 1 through 99 are supported.                                                                                                                               |
+| Condensed sensor type | An `adtType` slug from the `platformConfig` schema: `co`, `doorWindow`, `fire`, `flood`, `glass`, `heat`, `motion`, `shock`, `temperature`.                                                                                                                    |
+| Fingerprint           | The base64 device fingerprint the portal requires for 2-factor logins. Retrieved by the setup wizard; components can be fabricated by `src/lib/fake.ts`.                                                                                                       |
+| MFA / Trusted device  | The portal's 2-factor flow: request an SMS or email one-time passcode, validate it, and register a trusted device (`src/lib/auth.ts`).                                                                                                                         |
+| Sync check            | The periodic portal signal that reports whether device state changed. Dispatched on the platform's interval, scaled by the `speed` setting.                                                                                                                    |
+| Keep-alive            | The periodic portal signal that keeps the logged-in session from expiring.                                                                                                                                                                                     |
+| Orb                   | The portal summary page's status area. The plugin scrapes its security buttons (arm/disarm) and sensor rows (`getOrbSecurityButtons`, `textOrbSensorZone`).                                                                                                    |
+| Do submit handler     | A portal JavaScript handler scraped from the summary page; carries the relative URLs, arm states, and `sat` token needed to issue arm/disarm commands.                                                                                                         |
+| sat                   | A session token the portal embeds in request URLs and scraped handlers; portal commands must include it (`paramSat`, `objectKeySat` in `src/lib/regex.ts`).                                                                                                    |
+| Force arm             | The plugin's automatic bypass of open or active sensors when arming, required because the HAP protocol cannot prompt the user (`forceArmHandler`).                                                                                                             |
 | Detect report         | An anomaly payload sent to the plugin author when unknown devices or statuses are parsed (`src/lib/detect.ts`, `removePersonalIdentifiableInformation`); known sensitive fields are redacted, while parser-anomaly reports may include unfiltered portal HTML. |
-| Operational mode      | The `mode` setting: `normal`, `paused` (devices non-responsive), or `reset` (removes plugin accessories after an approximately 40-second warning window).        |
+| Operational mode      | The `mode` setting: `normal`, `paused` (devices non-responsive), or `reset` (removes plugin accessories after an approximately 40-second warning window).                                                                                                      |
 
 ## Additional Vision Notes
 
