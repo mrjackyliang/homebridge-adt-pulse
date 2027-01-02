@@ -3,12 +3,14 @@ import { createRequire } from 'node:module';
 import os from 'node:os';
 import util from 'node:util';
 
+import { isAxiosError } from 'axios';
 import chalk from 'chalk';
 import { Categories } from 'homebridge';
 import { JSDOM } from 'jsdom';
 import _ from 'lodash';
 import { DateTime } from 'luxon';
 import semver from 'semver';
+import { isErrorLike, serializeError } from 'serialize-error';
 
 import {
   collectionDoSubmitHandlers,
@@ -245,6 +247,11 @@ import type {
   Lib_Utility_RemovePersonalIdentifiableInformation_ReplaceValue_Returns,
   Lib_Utility_RemovePersonalIdentifiableInformation_ReplaceValue_Value,
   Lib_Utility_RemovePersonalIdentifiableInformation_Returns,
+  Lib_Utility_SerializePortalSignInError_Code,
+  Lib_Utility_SerializePortalSignInError_Diagnostic,
+  Lib_Utility_SerializePortalSignInError_Error,
+  Lib_Utility_SerializePortalSignInError_Returns,
+  Lib_Utility_SerializePortalSignInError_Status,
   Lib_Utility_Sleep_Milliseconds,
   Lib_Utility_Sleep_Returns,
   Lib_Utility_StackTracer_Error,
@@ -1855,6 +1862,34 @@ export function removePersonalIdentifiableInformation(data: Lib_Utility_RemovePe
   }
 
   return replaceValue(data);
+}
+
+/**
+ * Lib - Utility - Serialize Portal Sign In Error.
+ *
+ * Keeps Axios request bodies, cookies, and response details out of sign-in
+ * errors that are returned to the settings UI or written to Homebridge logs.
+ *
+ * @param {Lib_Utility_SerializePortalSignInError_Error} error - Error.
+ *
+ * @returns {Lib_Utility_SerializePortalSignInError_Returns}
+ *
+ * @since 3.5.24
+ */
+export function serializePortalSignInError(error: Lib_Utility_SerializePortalSignInError_Error): Lib_Utility_SerializePortalSignInError_Returns {
+  if (isAxiosError(error) === false) {
+    return (isErrorLike(error) === true) ? serializeError(error) : serializeError(new Error('Unknown error'));
+  }
+
+  const code: Lib_Utility_SerializePortalSignInError_Code = (typeof error.code === 'string' && error.code !== '') ? error.code : undefined;
+  const status: Lib_Utility_SerializePortalSignInError_Status = (error.response !== undefined) ? error.response.status : undefined;
+  const diagnostic: Lib_Utility_SerializePortalSignInError_Diagnostic = (typeof status === 'number') ? `HTTP ${status}` : code;
+
+  return {
+    message: (diagnostic === undefined) ? 'Portal sign-in request failed' : `Portal sign-in request failed (${diagnostic})`,
+    name: 'AxiosError',
+    ...((code === undefined) ? {} : { code }),
+  };
 }
 
 /**

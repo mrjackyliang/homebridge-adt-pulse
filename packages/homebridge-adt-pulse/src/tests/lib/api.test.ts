@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 
+import { AxiosError, AxiosHeaders } from 'axios';
 import chalk from 'chalk';
 import {
   beforeEach,
@@ -41,7 +42,8 @@ const detectMocks = vi.hoisted(() => ({
   detectGlobalPortalVersion: vi.fn().mockResolvedValue(false),
 }));
 
-vi.mock('axios', () => ({
+vi.mock('axios', async (importOriginal) => ({
+  ...await importOriginal<typeof import('axios')>(),
   default: {
     create: httpMocks.create,
   },
@@ -366,6 +368,39 @@ describe('ADTPulseAPI', () => {
 
     expect(api.isAuthenticated()).toBe(true);
     expect(logger.warn).toHaveBeenCalled();
+  });
+
+  it('returns only safe diagnostics for a transport failure during login', async () => {
+    httpMocks.get.mockResolvedValueOnce(createHtmlResponse('', '/myhome/30.0.0-61/access/signin.jsp'));
+    httpMocks.post.mockImplementationOnce((_url, form) => {
+      const config = {
+        data: String(form),
+        headers: new AxiosHeaders(),
+      };
+
+      throw new AxiosError('Request failed', 'ERR_BAD_RESPONSE', config, undefined, {
+        config,
+        data: 'fixture-private-response',
+        headers: {},
+        status: 502,
+        statusText: 'Bad Gateway',
+      });
+    });
+
+    const result = await createApi().login();
+
+    expect(JSON.stringify(result)).not.toMatch(/passwordForm|fingerprint=/);
+    expect(result).toEqual({
+      action: 'LOGIN',
+      success: false,
+      info: {
+        error: {
+          message: 'Portal sign-in request failed (HTTP 502)',
+          name: 'AxiosError',
+          code: 'ERR_BAD_RESPONSE',
+        },
+      },
+    });
   });
 
   it.each([

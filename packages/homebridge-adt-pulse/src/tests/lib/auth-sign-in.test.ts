@@ -1,3 +1,4 @@
+import { AxiosError, AxiosHeaders } from 'axios';
 import {
   afterEach,
   beforeEach,
@@ -15,7 +16,8 @@ const httpMocks = vi.hoisted(() => ({
   post: vi.fn(),
 }));
 
-vi.mock('axios', () => ({
+vi.mock('axios', async (importOriginal) => ({
+  ...await importOriginal<typeof import('axios')>(),
   default: {
     create: httpMocks.create,
   },
@@ -403,6 +405,35 @@ describe('ADTPulseAuth sign-in failures', () => {
       });
     }
   });
+
+  it.each([false, true])('keeps portal sign-in credentials out of errors and logs (debug %s)', async (debug) => {
+    const consoleSpies = silenceConsole();
+
+    httpMocks.get.mockResolvedValueOnce(signInPage);
+    httpMocks.post.mockImplementationOnce((_url, form) => {
+      throw new AxiosError('socket hang up', 'ECONNRESET', {
+        data: String(form),
+        headers: new AxiosHeaders({ Cookie: 'fixture-session' }),
+      });
+    });
+
+    const result = await createAuth(debug).getVerificationMethods();
+
+    expect(JSON.stringify(result)).not.toContain('fixture-password');
+    expect(result).toEqual({
+      action: 'GET_VERIFICATION_METHODS',
+      success: false,
+      info: {
+        error: {
+          message: 'Portal sign-in request failed (ECONNRESET)',
+          name: 'AxiosError',
+          code: 'ECONNRESET',
+        },
+      },
+    });
+    expect(JSON.stringify(consoleSpies.error.mock.calls)).not.toMatch(/passwordForm|fingerprint=|fixture-session/);
+    expect(consoleSpies.error.mock.calls.flat().some((entry) => String(entry).includes('Portal sign-in request failed (ECONNRESET)'))).toBe(debug);
+  });
 });
 
 describe('ADTPulseAuth verification codes', () => {
@@ -459,6 +490,35 @@ describe('ADTPulseAuth verification codes', () => {
       },
     },
   ];
+
+  it.each([false, true])('keeps verification details out of failed code submissions (debug %s)', async (debug) => {
+    const consoleSpies = silenceConsole();
+    queueVerificationMethods();
+
+    const auth = createAuth(debug);
+
+    expect((await auth.getVerificationMethods()).success).toBe(true);
+
+    httpMocks.post.mockImplementationOnce((_url, form) => {
+      throw new AxiosError('socket hang up', 'ECONNRESET', {
+        data: String(form),
+        headers: new AxiosHeaders({ 'X-preAuthToken': 'fixture-token' }),
+      });
+    });
+
+    expect(await auth.validateCode('123456')).toEqual({
+      action: 'VALIDATE_CODE',
+      success: false,
+      info: {
+        error: {
+          message: 'Portal sign-in request failed (ECONNRESET)',
+          name: 'AxiosError',
+          code: 'ECONNRESET',
+        },
+      },
+    });
+    expect(JSON.stringify([consoleSpies.info.mock.calls, consoleSpies.error.mock.calls])).not.toMatch(/fixture-sat|fixture-token|123456/);
+  });
 
   for (const debug of [
     false,
@@ -608,7 +668,7 @@ describe('ADTPulseAuth verification codes', () => {
         action: 'VALIDATE_CODE',
         success: false,
         info: {
-          message: '"12345" is an invalid verification code format',
+          message: 'The verification code format is invalid',
         },
       });
 

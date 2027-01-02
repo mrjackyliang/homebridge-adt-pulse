@@ -1,5 +1,11 @@
 # homebridge-adt-pulse
 
+## 3.5.24 - 2027-01-02
+
+### FIXED
+- Keep credentials, cookies, and portal response data out of ADT Pulse sign-in and multi-factor authentication transport errors.
+- Hide portal session parameters and entered verification codes from Homebridge setup diagnostics.
+
 ## 3.5.23 - 2027-01-01
 
 ### FIXED

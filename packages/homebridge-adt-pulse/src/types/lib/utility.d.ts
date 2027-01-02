@@ -748,6 +748,21 @@ export type Lib_Utility_RemovePersonalIdentifiableInformation_ReplaceValue_Modif
 export type Lib_Utility_RemovePersonalIdentifiableInformation_ReplaceValue_Value = unknown;
 
 /**
+ * Lib - Utility - Serialize Portal Sign In Error.
+ * @since 3.5.24
+ */
+
+export type Lib_Utility_SerializePortalSignInError_Error = unknown;
+
+export type Lib_Utility_SerializePortalSignInError_Returns = ErrorObject;
+
+export type Lib_Utility_SerializePortalSignInError_Code = string | undefined;
+
+export type Lib_Utility_SerializePortalSignInError_Status = number | undefined;
+
+export type Lib_Utility_SerializePortalSignInError_Diagnostic = string | undefined;
+
+/**
  * Lib - Utility - Sleep.
  *
  * @since 1.0.0

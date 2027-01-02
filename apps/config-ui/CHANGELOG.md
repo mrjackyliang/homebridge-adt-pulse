@@ -1,5 +1,9 @@
 # homebridge-adt-pulse-app-config-ui
 
+## 3.5.24 - 2027-01-02
+
+No changes.
+
 ## 3.5.23 - 2027-01-01
 
 No changes.

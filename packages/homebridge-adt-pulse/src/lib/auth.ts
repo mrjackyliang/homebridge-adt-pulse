@@ -38,6 +38,7 @@ import {
   parseMultiFactorMethods,
   parseMultiFactorTrustedDevices,
   parseSensorsTable,
+  serializePortalSignInError,
   stackTracer,
 } from './utility.js';
 
@@ -652,14 +653,14 @@ export class Runner {
       const axiosMethodsRequestPathValid: Lib_Auth_Runner_GetVerificationMethods_AxiosMethodsRequestPathValid = LIB_REGEX_PATTERN_REQUEST_PATH_NGA_SERV_RUN_RRA_PROXY_HREF_REST_ICONTROL_UI_CLIENT_MULTI_FACTOR_AUTH_SAT_XX.test(axiosMethodsRequestPath);
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'info', `Request path ➜ ${axiosMethodsRequestPath}`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'info', `Request path ➜ ${axiosMethodsRequestPath.split('?')[0]}`);
         debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'info', `Request path valid ➜ ${axiosMethodsRequestPathValid}`);
       }
 
       // If the final URL of sessions.axiosMethods is not the MFA auth page.
       if (axiosMethodsRequestPathValid === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'error', `"${axiosMethodsRequestPath}" is not the MFA auth page`);
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.getVerificationMethods()', 'error', `"${axiosMethodsRequestPath.split('?')[0]}" is not the MFA auth page`);
         }
 
         // Check if "this instance" was not signed in during this time.
@@ -669,7 +670,7 @@ export class Runner {
           action: 'GET_VERIFICATION_METHODS',
           success: false,
           info: {
-            message: `"${axiosMethodsRequestPath}" is not the MFA auth page`,
+            message: `"${axiosMethodsRequestPath.split('?')[0]}" is not the MFA auth page`,
           },
         };
       }
@@ -737,7 +738,7 @@ export class Runner {
         },
       };
     } catch (error) {
-      errorObject = (isErrorLike(error) === true) ? serializeError(error) : serializeError(new Error('Unknown error'));
+      errorObject = serializePortalSignInError(error);
     }
 
     if (this.#internal['debug'] === true) {
@@ -856,14 +857,14 @@ export class Runner {
       const axiosRequestCodeRequestPathValid: Lib_Auth_Runner_RequestCode_AxiosRequestCodeRequestPathValid = LIB_REGEX_PATTERN_REQUEST_PATH_NGA_SERV_RUN_RRA_PROXY_HREF_REST_ADT_UI_CLIENT_MULTI_FACTOR_AUTH_REQUEST_OTP_FOR_REGISTERED_PROPERTY_SAT_XX.test(axiosRequestCodeRequestPath);
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'auth.ts / Runner.requestCode()', 'info', `Request path ➜ ${axiosRequestCodeRequestPath}`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.requestCode()', 'info', `Request path ➜ ${axiosRequestCodeRequestPath.split('?')[0]}`);
         debugLog(this.#internal['logger'], 'auth.ts / Runner.requestCode()', 'info', `Request path valid ➜ ${axiosRequestCodeRequestPathValid}`);
       }
 
       // If the final URL of sessions.axiosRequestCode is not the request code page.
       if (axiosRequestCodeRequestPathValid === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / Runner.requestCode()', 'error', `"${axiosRequestCodeRequestPath}" is not the request code page`);
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.requestCode()', 'error', `"${axiosRequestCodeRequestPath.split('?')[0]}" is not the request code page`);
         }
 
         // Check if "this instance" was not signed in during this time.
@@ -873,7 +874,7 @@ export class Runner {
           action: 'REQUEST_CODE',
           success: false,
           info: {
-            message: `"${axiosRequestCodeRequestPath}" is not the request code page`,
+            message: `"${axiosRequestCodeRequestPath.split('?')[0]}" is not the request code page`,
           },
         };
       }
@@ -921,7 +922,7 @@ export class Runner {
         info: null,
       };
     } catch (error) {
-      errorObject = (isErrorLike(error) === true) ? serializeError(error) : serializeError(new Error('Unknown error'));
+      errorObject = serializePortalSignInError(error);
     }
 
     if (this.#internal['debug'] === true) {
@@ -960,14 +961,14 @@ export class Runner {
     // Validate the verification code format.
     if (LIB_REGEX_PATTERN_TEXT_ONE_TIME_PASSCODE.test(otpCode) === false) {
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'auth.ts / Runner.validateCode()', 'error', `"${otpCode}" is an invalid verification code format`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.validateCode()', 'error', 'The verification code format is invalid');
       }
 
       return {
         action: 'VALIDATE_CODE',
         success: false,
         info: {
-          message: `"${otpCode}" is an invalid verification code format`,
+          message: 'The verification code format is invalid',
         },
       };
     }
@@ -1040,14 +1041,14 @@ export class Runner {
       const axiosValidateCodeRequestPathValid: Lib_Auth_Runner_ValidateCode_AxiosValidateCodeRequestPathValid = LIB_REGEX_PATTERN_REQUEST_PATH_NGA_SERV_RUN_RRA_PROXY_HREF_REST_ADT_UI_CLIENT_MULTI_FACTOR_AUTH_VALIDATE_OTP_SAT_XX.test(axiosValidateCodeRequestPath);
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'auth.ts / Runner.validateCode()', 'info', `Request path ➜ ${axiosValidateCodeRequestPath}`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.validateCode()', 'info', `Request path ➜ ${axiosValidateCodeRequestPath.split('?')[0]}`);
         debugLog(this.#internal['logger'], 'auth.ts / Runner.validateCode()', 'info', `Request path valid ➜ ${axiosValidateCodeRequestPathValid}`);
       }
 
       // If the final URL of sessions.axiosValidateCode is not the validate code page.
       if (axiosValidateCodeRequestPathValid === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / Runner.validateCode()', 'error', `"${axiosValidateCodeRequestPath}" is not the validate code page`);
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.validateCode()', 'error', `"${axiosValidateCodeRequestPath.split('?')[0]}" is not the validate code page`);
         }
 
         // Check if "this instance" was not signed in during this time.
@@ -1057,7 +1058,7 @@ export class Runner {
           action: 'VALIDATE_CODE',
           success: false,
           info: {
-            message: `"${axiosValidateCodeRequestPath}" is not the validate code page`,
+            message: `"${axiosValidateCodeRequestPath.split('?')[0]}" is not the validate code page`,
           },
         };
       }
@@ -1124,7 +1125,7 @@ export class Runner {
         info: null,
       };
     } catch (error) {
-      errorObject = (isErrorLike(error) === true) ? serializeError(error) : serializeError(new Error('Unknown error'));
+      errorObject = serializePortalSignInError(error);
     }
 
     if (this.#internal['debug'] === true) {
@@ -1218,14 +1219,14 @@ export class Runner {
       const axiosDevicePollRequestPathValid: Lib_Auth_Runner_GetTrustedDevices_AxiosDevicePollRequestPathValid = LIB_REGEX_PATTERN_REQUEST_PATH_NGA_SERV_RUN_RRA_PROXY_ONLY_CLIENT_MULTI_FACTOR_AUTH_EXCLUDE_SAT_XX_HREF_REST_ADT_UI_UPDATES_SAT_XX.test(axiosDevicePollRequestPath);
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'auth.ts / Runner.getTrustedDevices()', 'info', `Request path ➜ ${axiosDevicePollRequestPath}`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.getTrustedDevices()', 'info', `Request path ➜ ${axiosDevicePollRequestPath.split('?')[0]}`);
         debugLog(this.#internal['logger'], 'auth.ts / Runner.getTrustedDevices()', 'info', `Request path valid ➜ ${axiosDevicePollRequestPathValid}`);
       }
 
       // If the final URL of sessions.axiosDevicePoll is not the device polling page.
       if (axiosDevicePollRequestPathValid === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / Runner.getTrustedDevices()', 'error', `"${axiosDevicePollRequestPath}" is not the device polling page`);
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.getTrustedDevices()', 'error', `"${axiosDevicePollRequestPath.split('?')[0]}" is not the device polling page`);
         }
 
         // Check if "this instance" was not signed in during this time.
@@ -1235,7 +1236,7 @@ export class Runner {
           action: 'GET_TRUSTED_DEVICES',
           success: false,
           info: {
-            message: `"${axiosDevicePollRequestPath}" is not the device polling page`,
+            message: `"${axiosDevicePollRequestPath.split('?')[0]}" is not the device polling page`,
           },
         };
       }
@@ -1290,7 +1291,7 @@ export class Runner {
         },
       };
     } catch (error) {
-      errorObject = (isErrorLike(error) === true) ? serializeError(error) : serializeError(new Error('Unknown error'));
+      errorObject = serializePortalSignInError(error);
     }
 
     if (this.#internal['debug'] === true) {
@@ -1424,14 +1425,14 @@ export class Runner {
       const axiosAddDeviceRequestPathValid: Lib_Auth_Runner_AddTrustedDevice_AxiosAddDeviceRequestPathValid = LIB_REGEX_PATTERN_REQUEST_PATH_NGA_SERV_RUN_RRA_PROXY_HREF_REST_ADT_UI_CLIENT_MULTI_FACTOR_AUTH_ADD_TRUSTED_DEVICE_SAT_XX.test(axiosAddDeviceRequestPath);
 
       if (this.#internal['debug'] === true) {
-        debugLog(this.#internal['logger'], 'auth.ts / Runner.addTrustedDevice()', 'info', `Request path ➜ ${axiosAddDeviceRequestPath}`);
+        debugLog(this.#internal['logger'], 'auth.ts / Runner.addTrustedDevice()', 'info', `Request path ➜ ${axiosAddDeviceRequestPath.split('?')[0]}`);
         debugLog(this.#internal['logger'], 'auth.ts / Runner.addTrustedDevice()', 'info', `Request path valid ➜ ${axiosAddDeviceRequestPathValid}`);
       }
 
       // If the final URL of sessions.axiosAddDevice is not the add trusted device page.
       if (axiosAddDeviceRequestPathValid === false) {
         if (this.#internal['debug'] === true) {
-          debugLog(this.#internal['logger'], 'auth.ts / Runner.addTrustedDevice()', 'error', `"${axiosAddDeviceRequestPath}" is not the add trusted device page`);
+          debugLog(this.#internal['logger'], 'auth.ts / Runner.addTrustedDevice()', 'error', `"${axiosAddDeviceRequestPath.split('?')[0]}" is not the add trusted device page`);
         }
 
         // Check if "this instance" was not signed in during this time.
@@ -1441,7 +1442,7 @@ export class Runner {
           action: 'ADD_TRUSTED_DEVICE',
           success: false,
           info: {
-            message: `"${axiosAddDeviceRequestPath}" is not the add trusted device page`,
+            message: `"${axiosAddDeviceRequestPath.split('?')[0]}" is not the add trusted device page`,
           },
         };
       }
@@ -1489,7 +1490,7 @@ export class Runner {
         info: null,
       };
     } catch (error) {
-      errorObject = (isErrorLike(error) === true) ? serializeError(error) : serializeError(new Error('Unknown error'));
+      errorObject = serializePortalSignInError(error);
     }
 
     if (this.#internal['debug'] === true) {
@@ -1615,7 +1616,7 @@ export class Runner {
         info: null,
       };
     } catch (error) {
-      errorObject = (isErrorLike(error) === true) ? serializeError(error) : serializeError(new Error('Unknown error'));
+      errorObject = serializePortalSignInError(error);
     }
 
     if (this.#internal['debug'] === true) {

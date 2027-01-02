@@ -57,6 +57,7 @@ import {
   parseOrbSensors,
   parseOrbTextSummary,
   parseSensorsTable,
+  serializePortalSignInError,
   sleep,
   stackTracer,
 } from './utility.js';
@@ -672,7 +673,7 @@ export class Runner implements Lib_Api_Runner_AlarmPanel {
         },
       };
     } catch (error) {
-      errorObject = (isErrorLike(error) === true) ? serializeError(error) : serializeError(new Error('Unknown error'));
+      errorObject = serializePortalSignInError(error);
     }
 
     if (this.#internal['debug'] === true) {

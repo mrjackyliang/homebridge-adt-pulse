@@ -736,7 +736,9 @@ export async function detectGlobalDebugParser(data: Lib_Detect_DetectGlobalDebug
     || getSensorsInformationAnomaly === true
     || getSensorsStatusAnomaly === true
   ) {
-    // Unfortunately, modifying "data.rawHtml", which may include PII, would cause more unnecessary complexity.
+    // Parser-anomaly reports intentionally send unfiltered rawHtml to preserve markup for parser fixes.
+    // The "Raw HTML Reports" section in apps/docs/docs/operations/detection-and-privacy.mdx discloses this
+    // exception to structured-field redaction. Keep rawHtml out of local logs.
     const cleanedData: Lib_Detect_DetectGlobalDebugParser_CleanedData = removePersonalIdentifiableInformation(data);
     const loggedData: Lib_Detect_DetectGlobalDebugParser_LoggedData = _.omit(cleanedData, ['rawHtml']);
 
